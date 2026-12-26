@@ -105,15 +105,62 @@ const clues=by("darkroom-clues");clues.onclick=()=>{const on=clues.getAttribute(
 const motionButton=by("darkroom-motion");let motion=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 function motionUpdate(){motionButton.setAttribute("aria-pressed",String(motion));motionButton.textContent=motion?"Pause motion":"Resume motion";scene.classList.toggle("motion-paused",!motion)}
 motionButton.onclick=()=>{motion=!motion;motionUpdate()};motionUpdate();
-// Audio controls are installed only for files actually included in this release.
+// Real recordings, played in brief, separated excerpts. Music can be added independently.
 const tracks=[];
-function addTrack(label,filename,initial){const audio=new Audio(filename);audio.loop=true;audio.preload="none";audio.volume=initial/100;let on=false,pending=false;
- const wrap=by("darkroom-audio-controls"),button=btn(label+": off",async()=>{if(pending)return;if(on){stop();return}pending=true;try{await audio.play();if(room.hidden){stop();return}on=true;button.textContent=label+": on";button.setAttribute("aria-pressed","true");vol.hidden=false}catch{button.textContent=label+" unavailable";button.setAttribute("aria-pressed","false")}finally{pending=false}});
- button.className="scene-clues";button.setAttribute("aria-pressed","false");const vol=el("label",label+" volume ","darkroom-volume"),range=el("input");range.type="range";range.min=0;range.max=100;range.value=initial;range.setAttribute("aria-label",label+" volume");range.oninput=()=>audio.volume=Number(range.value)/100;vol.append(range);vol.hidden=true;
- function stop(){audio.pause();on=false;button.textContent=label+": off";button.setAttribute("aria-pressed","false");vol.hidden=true}
+function addEffects(){
+ const sources=[new Audio("darkroom-camera.mp3"),new Audio("darkroom-water.mp3")];
+ sources.forEach(a=>{a.preload="metadata";a.loop=false});
+ const wrap=by("darkroom-audio-controls"),button=btn("Darkroom sounds: off",()=>enabled?stop():start());
+ button.className="scene-clues";button.setAttribute("aria-pressed","false");
+ const vol=el("label","Effects volume ","darkroom-volume"),range=el("input");
+ range.type="range";range.min=0;range.max=100;range.value=48;range.setAttribute("aria-label","Darkroom sound effects volume");vol.append(range);vol.hidden=true;
+ let enabled=false,serial=0,nextTimer=0,fadeTimer=0,endTimer=0,current=null,gain=1,kind=0;
+ const level=()=>Number(range.value)/100;
+ function update(){button.textContent=enabled?"Darkroom sounds: on":"Darkroom sounds: off";button.setAttribute("aria-pressed",String(enabled));vol.hidden=!enabled}
+ function clear(){clearTimeout(nextTimer);clearTimeout(endTimer);clearInterval(fadeTimer);nextTimer=endTimer=fadeTimer=0}
+ function stop(){enabled=false;serial++;clear();sources.forEach(a=>{a.pause()});current=null;update()}
+ function later(){if(enabled&&!room.hidden)nextTimer=setTimeout(()=>play(),14000+Math.random()*17000)}
+ function fadeOut(token){if(token!==serial||!current)return;const a=current,started=performance.now();clearInterval(fadeTimer);fadeTimer=setInterval(()=>{if(token!==serial||current!==a){clearInterval(fadeTimer);return}gain=Math.max(0,1-(performance.now()-started)/400);a.volume=level()*gain;if(gain<=0){clearInterval(fadeTimer);a.pause();current=null;later()}},40)}
+ async function play(first=false){
+  if(!enabled||room.hidden)return;
+  clear();const token=++serial,a=sources[kind];kind=1-kind;sources.forEach(x=>x.pause());current=a;gain=1;a.volume=level();
+  // The first burst begins immediately. Later bursts vary the excerpt position.
+  const duration=Number.isFinite(a.duration)?a.duration:0;
+  const excerpt=kind===1?5.5:7;
+  try{a.currentTime=first?0:Math.max(0,Math.random()*Math.max(0,duration-excerpt-1));await a.play();
+   if(token!==serial||!enabled||room.hidden){if(current!==a||!enabled||room.hidden)a.pause();return}
+   endTimer=setTimeout(()=>fadeOut(token),excerpt*1000);
+  }catch{if(token!==serial)return;stop();button.textContent="Darkroom sounds unavailable"}
+ }
+ function start(){enabled=true;kind=0;update();play(true)}
+ range.oninput=()=>{if(current)current.volume=level()*gain};
+ sources.forEach(a=>a.addEventListener("ended",()=>{if(enabled&&current===a){clear();current=null;later()}}));
+ wrap.append(button,vol);tracks.push(stop);
+}
+addEffects();
+// Independent, user-selected full-length music layer; stream rather than decode
+// the entire six-minute file at once. Native loop avoids a second playback gesture.
+function addMusic(){
+ const music=new Audio("darkroom-music.mp3");music.preload="none";music.loop=true;
+ const wrap=by("darkroom-audio-controls"),button=btn("Music: off",()=>enabled?stop():start());
+ button.className="scene-clues";button.setAttribute("aria-pressed","false");
+ button.title="Moonlight on Your Shoulder by Icsilviu";
+ const vol=el("label","Music volume ","darkroom-volume"),range=el("input");
+ range.type="range";range.min=0;range.max=100;range.value=30;range.setAttribute("aria-label","Darkroom music volume");vol.append(range);vol.hidden=true;
+ let enabled=false,token=0;const level=()=>Number(range.value)/100;
+ function update(){button.textContent=enabled?"Music: on":"Music: off";button.setAttribute("aria-pressed",String(enabled));vol.hidden=!enabled}
+ function stop(){token++;enabled=false;music.pause();update()}
+ async function start(){
+  const t=++token;enabled=true;music.volume=level();update();button.textContent="Loading music…";
+  try{await music.play();if(t!==token||!enabled||room.hidden){if(!enabled||room.hidden)music.pause();return}update()}
+  catch{if(t!==token)return;stop();button.textContent="Music unavailable. Try again."}
+ }
+ range.oninput=()=>{music.volume=level()};
+ music.addEventListener("error",()=>{if(enabled){stop();button.textContent="Music unavailable. Try again."}});
  wrap.append(button,vol);tracks.push(stop)
 }
-// DARKROOM_AUDIO_TRACKS
+addMusic();
+
 function leave(){if(room.hidden){session++;if(dialog.open)dialog.close();tracks.forEach(stop=>stop())}}
 window.addEventListener("hashchange",leave);window.addEventListener("pagehide",()=>{tracks.forEach(stop=>stop());cleanup()});
 })();

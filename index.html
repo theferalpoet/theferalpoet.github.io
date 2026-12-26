@@ -187,6 +187,64 @@ button.hotspot{border:0;background:transparent;padding:0}
  .site.is-home #reflections .scene-header{padding:10px 14px}
 }
 
+/* V9: the rainy artist's atelier */
+.site.is-home #gallery{min-height:100svh;position:relative;isolation:isolate;background:#211814}
+.site.is-home #gallery:before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#160f0b50,#160f0bb0),url("atelier-room-v9.jpg") center/cover;filter:blur(22px) brightness(.72)}
+.site.is-home #atelier-scene{width:min(100vw,177.68svh);height:auto;aspect-ratio:1672/941;display:block}
+.site.is-home #atelier-scene>img{width:100%;height:auto;max-height:none;display:block}
+#atelier-rain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#atelier-cat-breath{position:absolute;inset:0;z-index:1;pointer-events:none;background:url("atelier-room-v9.jpg") center/100% 100% no-repeat;mask-image:radial-gradient(ellipse 4.0% 2.7% at 19.8% 53.7%,#000 55%,transparent 100%);transform-origin:19.8% 53.7%;animation:atelier-breath 4.8s ease-in-out infinite}
+@keyframes atelier-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.035)}}
+#atelier-scene.ambient-paused #atelier-cat-breath{animation-play-state:paused}
+#atelier-scene .hotspot{z-index:2}#atelier-scene .hotspot:hover,#atelier-scene .hotspot:focus-visible{z-index:4}
+#atelier-scene .hotspot-label{white-space:normal;max-width:185px;text-align:center}
+.site.is-home #gallery .scene-controls{justify-content:flex-end;gap:7px}
+#atelier-dialog{width:min(94vw,890px);max-height:90svh;overflow:auto;background:#f2e7d4;color:#35261f;border:2px solid #987b51;padding:25px;box-shadow:0 18px 60px #0009}
+#atelier-dialog h2{font-size:30px;color:#633c3e;padding-right:32px;margin:0 0 6px}
+#atelier-dialog h3{font-size:22px;font-weight:normal;margin:10px 0 5px}
+#atelier-dialog p{white-space:pre-wrap;overflow-wrap:anywhere}
+#atelier-dialog button:not(.close){color:#442e24;background:#f9efde;border:1px solid #b6a17b;padding:8px 12px;border-radius:2px;font:600 12px var(--sans)}
+#atelier-dialog button:disabled{opacity:.45;cursor:default}
+#atelier-dialog button[aria-pressed="true"]{background:#64413c;color:#fff0d6;border-color:#64413c}
+#atelier-dialog select{font:14px var(--sans);padding:9px;border:1px solid #ae9670;background:#fff7e7;color:#36261d;max-width:100%}
+.atelier-crop{position:relative;overflow:hidden;max-width:100%;margin:14px auto;background:#4c3427;isolation:isolate;border-radius:3px}
+.atelier-crop>img{position:absolute;max-width:none!important;height:auto!important;display:block;pointer-events:none}
+.atelier-palette{width:min(100%,670px)}
+#atelier-dialog .palette-dab{position:absolute;transform:translate(-50%,-50%);border:2px solid #f8e8bb80!important;border-radius:50%!important;background:transparent!important;padding:0!important;min-width:36px;min-height:36px}
+#atelier-dialog .palette-dab:hover,#atelier-dialog .palette-dab:focus-visible,#atelier-dialog .palette-dab[aria-pressed="true"]{border-color:#fff!important;box-shadow:0 0 10px #fff9,inset 0 0 12px #fff5}
+.atelier-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+.atelier-toolbar label{font:600 13px var(--sans)}
+.atelier-collection{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:15px}
+.atelier-art-card{padding:12px;background:#f9f0e1;border:1px solid #bba581;min-width:0}
+.atelier-art-card img{display:block;width:100%;max-height:230px;object-fit:contain;background:#e1d2b8}
+.atelier-art-card p{font-size:14px;margin:6px 0}
+.atelier-art-card small{color:#77614a;font:12px var(--sans)}
+.atelier-book{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:15px;background:#74503a;border-radius:4px;box-shadow:0 6px 18px #35261f44}
+.atelier-book-page{position:relative;min-height:260px;background:#f5e6c8;padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:inset 0 0 20px #b69a6255}
+.atelier-book-page img{display:block;max-width:100%;max-height:360px;object-fit:contain}
+.atelier-book-page p{font-size:13px;margin:5px 0}
+.atelier-book-page:first-child{box-shadow:inset -10px 0 16px #a78b5a55}
+.atelier-book.flipping{animation:atelier-turn .24s ease-out}
+@keyframes atelier-turn{from{opacity:.45;transform:perspective(650px) rotateY(-3deg)}to{opacity:1;transform:none}}
+.atelier-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0}
+.atelier-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:20px;padding:20px;background:#8f6d4f;border:7px solid #6e4734}
+.atelier-board .atelier-art-card{box-shadow:3px 5px 8px #33201655;position:relative}
+.atelier-board .atelier-art-card:before{content:"";position:absolute;top:-6px;left:50%;width:8px;height:8px;background:#b8985c;border:1px solid #73563a;border-radius:50%}
+.atelier-prompt{font-size:24px;text-align:center;background:#e8d7b8;border:1px solid #bc9c65;padding:24px;margin:14px 0}
+.atelier-sound-slider{font:12px var(--sans);color:#f1e4c9;background:#21170edb;padding:6px;display:flex;align-items:center;gap:4px}
+.atelier-sound-slider[hidden]{display:none}
+.atelier-sound-slider input{max-width:75px}
+@media(max-width:700px) and (orientation:portrait){
+.site.is-home #atelier-scene{width:177.68svh;min-width:100%;height:100svh}
+.site.is-home #atelier-scene>img{width:100%;height:100%;object-fit:contain}
+.site.is-home #gallery .scene-header{padding:9px;justify-content:flex-end}
+.site.is-home #gallery .scene-controls{gap:4px;max-width:100%}
+.site.is-home #gallery .scene-controls button,.site.is-home #gallery .room-return{font-size:10px;padding:7px}
+#atelier-dialog{padding:17px}
+.atelier-book{padding:8px}.atelier-book-page{min-height:200px;padding:8px}.atelier-book-page img{max-height:210px}
+}
+@media(prefers-reduced-motion:reduce){#atelier-cat-breath,.atelier-book.flipping{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -269,7 +327,37 @@ button.hotspot{border:0;background:transparent;padding:0}
 </section>
 
 <section class="view" id="journal" hidden><div class="room-head"><div><div class="eyebrow">A place to reflect</div><h1>The journal</h1><p>Personal essays, observations, and everyday musings.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>From the pages of my life</h2><p>The first journal entry is still waiting to be written.</p></div></section>
-<section class="view" id="gallery" hidden><div class="room-head"><div><div class="eyebrow">An eye for the details</div><h1>The art gallery</h1><p>Paintings, drawings and creative experiments.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>From the easel</h2><p>Original paintings, drawings and experiments will find their home here.</p></div></section>
+<section class="view" id="gallery" hidden>
+ <div class="scene-header">
+  <div class="scene-heading"><h1>The Artist's Atelier</h1><p>A rainy afternoon among the things I make.</p></div>
+  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button class="scene-clues" type="button" id="atelier-motion" aria-pressed="true" aria-label="Pause studio animation">Pause motion</button><button class="scene-clues" type="button" id="atelier-sound" aria-pressed="false">Rain sound: off</button><button type="button" class="scene-clues" id="atelier-clues" aria-pressed="false" aria-controls="atelier-scene">✧ &nbsp; Show clues</button></div>
+ </div>
+ <div class="scene-shell" aria-label="Explore the rainy artist studio">
+  <div class="scene" id="atelier-scene">
+   <img src="atelier-room-v9.jpg" width="1672" height="941" alt="A working artist's studio with a large rainy garden window, an orange cat sleeping on an upholstered chair, a floral painting on the easel, an inspiration wall, a cabinet of drawers and a worktable with a glass palette, sketchbook, coffee, markers, clay and collage supplies.">
+   <canvas id="atelier-rain" width="1672" height="941" aria-hidden="true"></canvas><div id="atelier-cat-breath" aria-hidden="true"></div>
+   <button type="button" class="hotspot" data-atelier="sketchbook" aria-label="The sketchbook" style="--x:21.3%;--y:77.2%;--w:25.7%;--h:18.4%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The sketchbook</span></button>
+<button type="button" class="hotspot" data-atelier="palette" aria-label="The glass palette" style="--x:45.7%;--y:78.3%;--w:21.8%;--h:18.8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The glass palette</span></button>
+<button type="button" class="hotspot" data-atelier="easel" aria-label="On the easel" style="--x:91.4%;--y:31%;--w:13.3%;--h:32.7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">On the easel</span></button>
+<button type="button" class="hotspot" data-atelier="archive" aria-label="The artist&#39;s archive" style="--x:64.3%;--y:50.8%;--w:16%;--h:18.4%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The artist&#39;s archive</span></button>
+<button type="button" class="hotspot" data-atelier="inspiration" aria-label="The inspiration wall" style="--x:75.2%;--y:21%;--w:19.2%;--h:29.4%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The inspiration wall</span></button>
+<button type="button" class="hotspot" data-atelier="coffee" aria-label="A creative pause" style="--x:6.5%;--y:85.6%;--w:11.2%;--h:14.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A creative pause</span></button>
+<button type="button" class="hotspot" data-atelier="cat" aria-label="The studio companion" style="--x:20.6%;--y:53.6%;--w:8.4%;--h:6.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The studio companion</span></button>
+<button type="button" class="hotspot" data-atelier="clay" aria-label="Clay sculpture" style="--x:57.7%;--y:63.8%;--w:13.3%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Clay sculpture</span></button>
+<button type="button" class="hotspot" data-atelier="digital" aria-label="Digital illustrations" style="--x:68.1%;--y:64%;--w:12.1%;--h:6.7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Digital illustrations</span></button>
+<button type="button" class="hotspot" data-atelier="collage" aria-label="Collage &amp; stickers" style="--x:74.5%;--y:74.5%;--w:17%;--h:13.1%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Collage &amp; stickers</span></button>
+<button type="button" class="hotspot" data-atelier="markers" aria-label="Markers &amp; charcoal" style="--x:39.8%;--y:61.7%;--w:9.3%;--h:14.9%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Markers &amp; charcoal</span></button>
+<button type="button" class="hotspot" data-atelier="paint" aria-label="Acrylic &amp; watercolor" style="--x:60.9%;--y:77.2%;--w:9.4%;--h:10.3%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Acrylic &amp; watercolor</span></button>
+<button type="button" class="hotspot" data-atelier="canvases" aria-label="Paintings" style="--x:76.9%;--y:49.3%;--w:10.5%;--h:24.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Paintings</span></button>
+  </div>
+ </div>
+ <div class="scene-bottom">
+  <div class="scene-bottom-note"><span class="scene-signature">The Artist's Atelier</span><span class="scene-signature-sub">Make something beautiful.</span></div>
+  <span class="scene-scroll-hint">Swipe sideways to explore.</span>
+  <details class="room-directory"><summary>Studio directory</summary><div class="directory-links"><button type="button" data-atelier="sketchbook">The sketchbook</button><button type="button" data-atelier="palette">The glass palette</button><button type="button" data-atelier="easel">On the easel</button><button type="button" data-atelier="archive">The artist&#39;s archive</button><button type="button" data-atelier="inspiration">The inspiration wall</button><button type="button" data-atelier="coffee">A creative pause</button><button type="button" data-atelier="cat">The studio companion</button><button type="button" data-atelier="clay">Clay sculpture</button><button type="button" data-atelier="digital">Digital illustrations</button><button type="button" data-atelier="collage">Collage &amp; stickers</button><button type="button" data-atelier="markers">Markers &amp; charcoal</button><button type="button" data-atelier="paint">Acrylic &amp; watercolor</button><button type="button" data-atelier="canvases">Paintings</button><a href="#home">Return to the manor</a></div></details>
+ </div>
+</section>
+
 <section class="view" id="photography" hidden><div class="room-head"><div><div class="eyebrow">Through my lens</div><h1>Photography</h1><p>Small moments, extraordinary places, and the things I stop to notice.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>Light and little wonders</h2><p>My original photographs will find their home here.</p></div></section>
 <section class="view" id="cats" hidden><div class="room-head"><div><div class="eyebrow">The creatures of the house</div><h1>The cats</h1><p>Every good library needs its keepers.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>The keepers of the library</h2><p>Photographs, introductions and tales of feline mischief to come.</p></div></section>
 
@@ -355,7 +443,7 @@ function route(focus=true){
  const hash=location.hash.slice(1)||"home";
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -503,5 +591,11 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 
 </script>
 <script src="reflections.js"></script>
+<dialog id="atelier-dialog" aria-labelledby="atelier-title">
+ <button class="close" type="button" id="atelier-close" aria-label="Close studio experience">×</button>
+ <h2 id="atelier-title"></h2><div id="atelier-content"></div>
+</dialog>
+
+<script src="atelier.js"></script>
 </body>
 </html>

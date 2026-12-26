@@ -47,12 +47,28 @@ for(const d of drops){d.y+=d.v*dt;d.x-=1.2*dt;if(d.y>500){d.y=-d.length;d.x=130+
 function motion(){const b=by("atelier-motion");b.setAttribute("aria-pressed",String(playing));b.textContent=playing?"Pause motion":"Play motion";b.setAttribute("aria-label",playing?"Pause studio animation":"Play studio animation");scene.classList.toggle("ambient-paused",!playing||room.hidden||document.hidden);if(frame){cancelAnimationFrame(frame);frame=0}if(ctx){ctx.clearRect(0,0,1672,941);if(playing&&!room.hidden&&!document.hidden){last=performance.now();frame=requestAnimationFrame(tick)}}}
 by("atelier-motion").onclick=()=>{playing=!playing;motion()};reduced.addEventListener?.("change",e=>{playing=!e.matches;motion()});
 
-// Original procedural ambience, no music and no autoplay. User starts sound.
-let audio=null,noise=null,gain=null;
-const sound=by("atelier-sound"),slider=make("label","Volume","atelier-sound-slider"),range=make("input");range.type="range";range.min="0";range.max="100";range.value="35";range.setAttribute("aria-label","Rain sound volume");slider.append(range);slider.hidden=true;sound.after(slider);
+// Natural field recording, no music and no autoplay. User starts sound.
+// Source: "Light Rain Distant Thunder July 5th 2016", kvgarlic, CC0 1.0.
+// https://commons.wikimedia.org/wiki/File:Light_Rain_Distant_Thunder_July_5th_2016.wav
+// Trimmed to a 40-second stereo loop with a two-second crossfade and gentle peak limiting.
+let audio=null,noise=null,gain=null,cachedRain=null,soundToken=0;
+const sound=by("atelier-sound"),slider=make("label","Volume","atelier-sound-slider"),range=make("input");range.type="range";range.min="0";range.max="100";range.value="45";range.setAttribute("aria-label","Rain sound volume");slider.append(range);slider.hidden=true;sound.after(slider);
 function setSoundText(on){sound.setAttribute("aria-pressed",String(on));sound.textContent=on?"Rain sound: on":"Rain sound: off";slider.hidden=!on}
-async function stopSound(){if(audio){try{noise?.stop();await audio.close()}catch{}audio=null;noise=null;gain=null}setSoundText(false)}
-async function startSound(){if(audio){await stopSound();return}try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();audio=new Audio();await audio.resume();const buffer=audio.createBuffer(1,audio.sampleRate*8,audio.sampleRate),samples=buffer.getChannelData(0);let brown=0;for(let i=0;i<samples.length;i++){const white=Math.random()*2-1;brown=(brown+.025*white)/1.025;samples[i]=white*.30+brown*2.4}noise=audio.createBufferSource();noise.buffer=buffer;noise.loop=true;const low=audio.createBiquadFilter();low.type="lowpass";low.frequency.value=5100;const high=audio.createBiquadFilter();high.type="highpass";high.frequency.value=110;gain=audio.createGain();gain.gain.value=Number(range.value)/100*.42;noise.connect(low).connect(high).connect(gain).connect(audio.destination);noise.start();setSoundText(true)}catch(e){await stopSound();sound.textContent="Rain unavailable"}}
-sound.onclick=startSound;range.oninput=()=>{if(gain&&audio)gain.gain.setTargetAtTime(Number(range.value)/100*.42,audio.currentTime,.05)};
+async function stopSound(){++soundToken;const current=audio;try{noise?.stop()}catch{}audio=null;noise=null;gain=null;sound.removeAttribute("aria-label");setSoundText(false);if(current)try{await current.close()}catch{}}
+async function startSound(){
+ if(audio){await stopSound();return}
+ const token=++soundToken;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("Audio unavailable");
+  const context=new Audio();audio=context;sound.textContent="Loading rain…";sound.setAttribute("aria-label","Cancel loading rain sound");
+  await context.resume();
+  if(!cachedRain){const response=await fetch("atelier-rain.wav",{cache:"force-cache"});if(!response.ok)throw Error("Rain recording not found");cachedRain=await context.decodeAudioData(await response.arrayBuffer())}
+  if(token!==soundToken||audio!==context||room.hidden){if(audio===context)await stopSound();return}
+  noise=context.createBufferSource();noise.buffer=cachedRain;noise.loop=true;gain=context.createGain();gain.gain.value=0;
+  noise.connect(gain).connect(context.destination);noise.start();gain.gain.setTargetAtTime(Number(range.value)/100*.9,context.currentTime,.10);
+  sound.removeAttribute("aria-label");setSoundText(true);
+ }catch(e){if(token===soundToken){await stopSound();sound.removeAttribute("aria-label");sound.textContent="Rain unavailable. Try again."}}
+}
+sound.onclick=startSound;range.oninput=()=>{if(gain&&audio)gain.gain.setTargetAtTime(Number(range.value)/100*.9,audio.currentTime,.05)};
 window.addEventListener("hashchange",()=>{motion();if(room.hidden)stopSound()});document.addEventListener("visibilitychange",motion);motion();
 })();

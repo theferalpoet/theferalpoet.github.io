@@ -1,0 +1,23 @@
+{
+  "featured": {"title":"Black Hole Sun","artist":"Soundgarden","text":"My all-time favorite song.","spotify":"","apple":""},
+  "records": [
+    {"title":"Don't Worry, Be Happy","artist":"Bobby McFerrin","text":"My very first CD."},
+    {"title":"Pieces of You","artist":"Jewel","text":""},
+    {"title":"Black Hole Sun","artist":"Soundgarden","text":"My all-time favorite song."}
+  ],
+  "artists": [
+    {"title":"Elvis Presley","text":"One of my favorite artists."},
+    {"title":"Jewel","text":""},
+    {"title":"Taylor Swift","text":""},
+    {"title":"Bobby McFerrin","text":""},
+    {"title":"Soundgarden","text":""}
+  ],
+  "playlists": [],
+  "memories": [],
+  "soundtrack": [],
+  "elvis": "A little corner of the Listening Room dedicated to my love of Elvis.",
+  "jazz": "A little corner of the room for jazz, saxophones, and the music that carries us into the night.",
+  "piano": "A little photograph inspired by the joy of making music.",
+  "bracelet": "ADGE, a little piece of home and a nod to Taylor Swift's friendship bracelets.",
+  "pause": "Take a seat, listen to the fire, and let the rest of the world wait."
+}

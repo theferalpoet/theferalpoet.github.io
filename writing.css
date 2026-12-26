@@ -12,20 +12,15 @@
 .writing-volume{font:12px var(--sans);color:#f1e4c9;background:#21170edb;padding:6px;display:flex;align-items:center;gap:4px}
 .writing-volume[hidden]{display:none}
 .writing-volume input{max-width:75px}
-/* The animation is deliberately visible, with motion still localized to the objects. */
-.writing-curtain{position:absolute;inset:0;background:url("writing-room-v10.jpg") center/100% 100% no-repeat;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 5%,transparent 11%);mask-image:linear-gradient(90deg,#000 0%,#000 5%,transparent 11%);transform-origin:0 0;animation:writing-curtain 7.5s ease-in-out infinite;pointer-events:none;z-index:1}
-@keyframes writing-curtain{0%,100%{transform:translateX(0) skewX(0)}50%{transform:translateX(.55%) skewX(.8deg)}}
-.writing-glow{position:absolute;width:13%;height:23%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#ffb64a60 0%,#ef9b343d 25%,transparent 68%);mix-blend-mode:screen;pointer-events:none;animation:writing-flicker 2.8s ease-in-out infinite;z-index:1}
-.writing-glow-one{left:42.5%;top:37.5%}.writing-glow-two{left:79%;top:48%;animation-delay:-1.7s}
-.writing-glow:after{content:"";position:absolute;left:50%;top:45%;width:3.3%;height:8%;background:radial-gradient(ellipse at 50% 63%,#fff9d8 0%,#ffedac 35%,#f7ac58 65%,transparent 78%);border-radius:65% 35% 50% 50%;transform-origin:50% 100%;transform:translate(-50%,-50%);filter:blur(.3px);animation:writing-flame 1.65s ease-in-out infinite alternate}
-.writing-glow-two:after{top:56%;width:5.2%;height:11%;filter:blur(2px);opacity:.65;animation-delay:-.8s}
-@keyframes writing-flame{0%{transform:translate(-50%,-50%) rotate(-7deg) scale(.85,.92)}47%{transform:translate(-50%,-50%) rotate(6deg) scale(1.08,1.17)}100%{transform:translate(-50%,-50%) rotate(-3deg) scale(.94,1.06)}}
-@keyframes writing-flicker{0%,100%{opacity:.25}13%{opacity:.88}24%{opacity:.35}41%{opacity:.9}54%{opacity:.26}65%{opacity:.78}81%{opacity:.45}}
-.writing-steam{position:absolute;left:13.6%;top:39%;width:7%;height:14%;pointer-events:none;z-index:1;overflow:hidden}
-.writing-steam i{display:block;position:absolute;bottom:0;left:37%;width:23%;height:39%;border-radius:50%;border-left:2px solid #f7e5cbad;background:radial-gradient(ellipse,#e7d9c43f,transparent 72%);filter:blur(1.6px);animation:writing-steam 4s linear infinite;opacity:0}
-.writing-steam i:nth-child(2){animation-delay:-1.3s;left:48%;width:28%}.writing-steam i:nth-child(3){animation-delay:-2.6s;left:32%;width:18%}
-@keyframes writing-steam{0%{opacity:0;transform:translate(0,20%) rotate(-16deg) scale(.6,.5)}25%{opacity:.85}53%{opacity:.67;transform:translate(50%,-64%) rotate(18deg) scale(.9,1.1)}100%{opacity:0;transform:translate(20%,-215%) rotate(-15deg) scale(1.5,1.45)}}
-#writing-scene.ambient-paused .writing-curtain,#writing-scene.ambient-paused .writing-glow,#writing-scene.ambient-paused .writing-glow:after,#writing-scene.ambient-paused .writing-steam i{animation-play-state:paused}
+/* Keep the photograph entirely still. Animate only local candlelight and steam. */
+.writing-glow{position:absolute;width:9%;height:16%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#ffc66b65 0%,#eb9e3735 28%,transparent 68%);mix-blend-mode:screen;pointer-events:none;animation:writing-flicker 5.3s ease-in-out infinite;z-index:1}
+.writing-glow-one{left:42.5%;top:36.5%}.writing-glow-two{left:79%;top:48%;animation-delay:-2.4s;animation-duration:4.7s}
+@keyframes writing-flicker{0%,100%{opacity:.40}20%{opacity:.68}38%{opacity:.48}55%{opacity:.76}72%{opacity:.53}87%{opacity:.64}}
+.writing-steam{position:absolute;left:14.6%;top:41%;width:5.5%;height:12%;pointer-events:none;z-index:1;overflow:hidden}
+.writing-steam i{display:block;position:absolute;bottom:0;left:38%;width:32%;height:45%;border-radius:50%;background:radial-gradient(ellipse,#f4e5d365 0%,#f4e5d325 40%,transparent 73%);filter:blur(2.6px);animation:writing-steam 6.5s linear infinite;opacity:0;will-change:transform,opacity}
+.writing-steam i:nth-child(2){animation-delay:-2.17s;left:31%;width:36%}.writing-steam i:nth-child(3){animation-delay:-4.34s;left:42%;width:25%}
+@keyframes writing-steam{0%{opacity:0;transform:translate(0,12%) scale(.65,.42)}16%{opacity:.64}45%{opacity:.52;transform:translate(23%,-52%) scale(.9,.99)}71%{opacity:.26}100%{opacity:0;transform:translate(46%,-180%) scale(1.7,1.4)}}
+#writing-scene.ambient-paused .writing-glow,#writing-scene.ambient-paused .writing-steam i{animation-play-state:paused}
 #writing-dialog{width:min(94vw,920px);max-height:90svh;overflow:auto;background:#f2e7d4;color:#35261f;border:2px solid #987b51;padding:25px;box-shadow:0 18px 60px #0009}
 #writing-dialog h2{font-size:30px;color:#633c3e;padding-right:32px;margin:0 0 6px}
 #writing-dialog h3{font-weight:normal;margin:10px 0 5px}

@@ -73,30 +73,50 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)");let playing=!reduce
 function motion(){const b=by("writing-motion");b.setAttribute("aria-pressed",String(playing));b.textContent=playing?"Pause motion":"Play motion";scene.classList.toggle("ambient-paused",!playing||room.hidden||document.hidden)}
 by("writing-motion").onclick=()=>{playing=!playing;motion()};reduced.addEventListener?.("change",e=>{playing=!e.matches;motion()});
 
-// Original procedural mechanical sound: very short filtered, damped percussive impulses.
-// No continuous noise, no music; occasional groups of soft keys, opt-in only.
-const sound=by("writing-sound"),volume=by("writing-volume"),range=volume.querySelector("input");let audio=null,gain=null,timeout=null,token=0;
-function click(time,accent=false){
- if(!audio||!gain)return;
- const context=audio,length=Math.floor(context.sampleRate*.12),buffer=context.createBuffer(1,length,context.sampleRate),out=buffer.getChannelData(0);
- const pitch=accent?270:390+Math.random()*100;
- // Sharp key strike, resonating metal and the short release of a mechanical key.
- for(let i=0;i<length;i++){
-  const t=i/context.sampleRate;
-  let strike=(Math.random()*2-1)*Math.exp(-t*290)*.9;
-  let metal=(Math.sin(2*Math.PI*pitch*t)*.33+Math.sin(2*Math.PI*(pitch*3.37)*t)*.32+Math.sin(2*Math.PI*(pitch*5.1)*t)*.15)*Math.exp(-t*85);
-  const r=t-.035;
-  let release=r>=0?((Math.random()*2-1)*.42+Math.sin(2*Math.PI*610*r)*.21)*Math.exp(-r*180):0;
-  out[i]=Math.max(-1,Math.min(1,strike+metal+release));
- }
- const source=context.createBufferSource(),filter=context.createBiquadFilter(),amp=context.createGain();
- source.buffer=buffer;filter.type="lowpass";filter.frequency.value=accent?3400:3100+Math.random()*900;filter.Q.value=.5;
- amp.gain.value=accent?.86:.66+Math.random()*.14;source.connect(filter).connect(amp).connect(gain);source.start(time);
- source.onended=()=>{source.disconnect();filter.disconnect();amp.disconnect()};
+// Real Smith Corona typewriter recording by escritor1, CC0 on Freesound.
+// Source: https://freesound.org/people/escritor1/sounds/455044/
+// Downloaded MP3 from https://pixabay.com/sound-effects/film-special-effects-typewriter-typing-68696/
+const sound=by("writing-sound"),volume=by("writing-volume"),range=volume.querySelector("input");
+let audio=null,gain=null,source=null,soundTimer=null,token=0,cached=null,first=true;
+function soundState(on){sound.textContent=on?"Typing sound: on":"Typing sound: off";sound.setAttribute("aria-pressed",String(on));volume.hidden=!on;sound.removeAttribute("aria-label")}
+function stopSound(){
+ token++;clearTimeout(soundTimer);soundTimer=null;
+ const old=audio;try{source?.stop()}catch{}
+ source=null;audio=null;gain=null;first=true;soundState(false);
+ if(old)old.close().catch(()=>{});
 }
-function burst(){if(!audio||room.hidden||document.hidden)return;let t=audio.currentTime+.03,n=5+Math.floor(Math.random()*7);for(let i=0;i<n;i++){click(t,i===n-1&&Math.random()<.5);t+=.09+Math.random()*.22}timeout=setTimeout(burst,6500+Math.random()*9500)}
-function stopSound(){token++;clearTimeout(timeout);timeout=null;const old=audio;audio=null;gain=null;sound.textContent="Typing sound: off";sound.setAttribute("aria-pressed","false");volume.hidden=true;if(old)old.close().catch(()=>{})}
-async function startSound(){if(audio){stopSound();return}const k=++token;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();const c=new Audio();audio=c;await c.resume();if(k!==token||audio!==c||room.hidden||document.hidden){if(audio===c)stopSound();return}gain=c.createGain();gain.gain.value=Number(range.value)/100;gain.connect(c.destination);sound.textContent="Typing sound: on";sound.setAttribute("aria-pressed","true");volume.hidden=false;burst()}catch{if(k===token){stopSound();sound.textContent="Typing sound unavailable. Try again."}}}
-sound.onclick=startSound;range.oninput=()=>{if(gain&&audio)gain.gain.setTargetAtTime(Number(range.value)/100,audio.currentTime,.05)};
+function burst(){
+ if(!audio||!gain||!cached||room.hidden||document.hidden)return;
+ const c=audio,duration=Math.min(cached.duration,5+Math.random()*4);
+ // Start the first burst at the beginning. Subsequent bursts use other parts of the real recording.
+ const offset=first?0:Math.random()*Math.max(0,cached.duration-duration);first=false;
+ const clip=c.createBufferSource(),envelope=c.createGain();source=clip;clip.buffer=cached;
+ let start=c.currentTime+.025,fade=Math.min(.08,duration/4);
+ envelope.gain.setValueAtTime(0,start);
+ envelope.gain.linearRampToValueAtTime(1,start+fade);
+ envelope.gain.setValueAtTime(1,start+duration-fade);
+ envelope.gain.linearRampToValueAtTime(0,start+duration);
+ clip.connect(envelope).connect(gain);clip.start(start,offset,duration);
+ clip.onended=()=>{if(source===clip)source=null;try{clip.disconnect();envelope.disconnect()}catch{}};
+ soundTimer=setTimeout(burst,(duration+9+Math.random()*12)*1000);
+}
+async function startSound(){
+ if(audio){stopSound();return}
+ const k=++token;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error("Audio unavailable");
+  const c=new Audio();audio=c;sound.textContent="Loading typing…";sound.setAttribute("aria-label","Cancel loading typing sound");
+  await c.resume();
+  if(!cached){
+   const response=await fetch("writing-typewriter.mp3",{cache:"force-cache"});if(!response.ok)throw Error("Recording not found");
+   cached=await c.decodeAudioData(await response.arrayBuffer());
+  }
+  if(k!==token||audio!==c||room.hidden||document.hidden){if(audio===c)stopSound();return}
+  gain=c.createGain();gain.gain.value=Number(range.value)/100;gain.connect(c.destination);
+  soundState(true);burst();
+ }catch(e){if(k===token){stopSound();sound.textContent="Typing sound unavailable. Try again."}}
+}
+sound.onclick=startSound;
+range.oninput=()=>{if(gain&&audio)gain.gain.setTargetAtTime(Number(range.value)/100,audio.currentTime,.05)};
 window.addEventListener("hashchange",()=>{motion();if(room.hidden){++openToken;stopSound();clearTimer();if(dialog.open)dialog.close()}});document.addEventListener("visibilitychange",()=>{motion();if(document.hidden)stopSound()});motion();
 })();

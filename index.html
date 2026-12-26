@@ -146,6 +146,47 @@ button.hotspot{border:0;background:transparent;padding:0}
 
 
 .catalog-pages[hidden],#book-dialog [hidden]{display:none!important}
+/* The Inner Sanctum: exact image geometry with independently editable memory prints */
+.site.is-home #reflections{min-height:100svh;position:relative;isolation:isolate;background:#1f110e}
+.site.is-home #reflections:before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#170f0b80,#170f0bb0),url("reflections-room-v8.jpg") center/cover;filter:blur(22px) brightness(.72)}
+.site.is-home #reflection-scene{width:min(100vw,177.68svh);height:auto;aspect-ratio:1672/941;display:block}
+.site.is-home #reflection-scene>img{width:100%;height:auto;max-height:none;display:block}
+#reflection-scene .hotspot-label{max-width:180px;white-space:normal;text-align:center}
+#reflection-scene .hotspot:nth-last-child(1) .hotspot-label{transform:translate(-50%,15%)}
+#reflection-scene .memory-print{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 1px 2px #241209aa;background:#cfc1a3;border:3px solid #d8c8aa;color:#5b4633;text-align:center;font:italic clamp(5px,1.15vw,15px)/1.1 Georgia,serif;pointer-events:none}
+#reflection-scene .memory-print img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+#reflection-scene .memory-print img[hidden]{display:none!important}
+#reflection-scene .memory-print-1{left:39.0%;top:19.0%;width:6.65%;height:13.95%;transform:rotate(-9deg)}
+#reflection-scene .memory-print-2{left:37.7%;top:34.65%;width:8.55%;height:11.25%;transform:rotate(9deg)}
+#reflection-scene .memory-print-3{left:37.2%;top:48.1%;width:8.1%;height:10.1%;transform:rotate(-3deg)}
+#reflection-scene button.hotspot{z-index:2}
+#reflection-scene button.hotspot:hover,#reflection-scene button.hotspot:focus-visible{z-index:4}
+.site.is-home #reflections .scene-header{padding:14px 20px}
+#reflection-dialog{max-height:88svh;overflow:auto;width:min(92vw,690px);background:#f4e9d4;padding:27px}
+#reflection-dialog h2{padding-right:24px;color:#5f3036}
+#reflection-dialog h3{font-size:21px;font-weight:normal;margin:0 0 4px}
+.reflection-entry{border-top:1px solid var(--line);padding:17px 0}
+.reflection-entry p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.reflection-entry time{font:12px var(--sans);color:var(--muted)}
+.reflection-picture{display:block;max-height:55vh;max-width:100%;object-fit:contain;margin:12px auto;border:5px solid #cbbda0}
+.reflection-calendar-nav{display:flex;justify-content:space-between;align-items:center;gap:9px;margin:20px 0 10px}
+.reflection-calendar-nav button,.reflection-timer button{border:1px solid #b49b6c;background:#fff6e5;color:#56352b;padding:7px 12px}
+.reflection-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.reflection-calendar-grid span,.reflection-calendar-grid button{padding:8px 0;font:13px var(--sans)}
+.reflection-calendar-grid button{border:1px solid #b9a482;background:#fff7e8}
+.reflection-calendar-grid button[data-memory="yes"]{background:#703941;color:#fff2d7;border-color:#703941}
+.reflection-calendar-grid button[aria-pressed="true"]{outline:2px solid #b78745;outline-offset:1px}
+.reflection-calendar-detail{padding:14px 0 0;min-height:65px}
+.reflection-timer{text-align:center;padding:15px;background:#e8d9bc;border:1px solid #b7a17a}
+.reflection-timer select{padding:8px;border:1px solid #b49b6c;background:#fff6e5}
+.reflection-clock{font:52px/1.3 Georgia,serif;font-variant-numeric:tabular-nums}
+@media(max-width:700px) and (orientation:portrait){
+ .site.is-home #reflection-scene{width:177.68svh;min-width:100%;height:100svh}
+ .site.is-home #reflection-scene>img{width:100%;height:100%;object-fit:contain}
+ #reflection-scene .memory-print{font-size:12px}
+ .site.is-home #reflections .scene-header{padding:10px 14px}
+}
+
 </style>
 </head>
 <body>
@@ -240,7 +281,46 @@ button.hotspot{border:0;background:transparent;padding:0}
 
 <section class="view" id="music" hidden><div class="room-head"><div><div class="eyebrow">From the little music box</div><h1>The listening room</h1><p>For the songs that carry memories, the albums that feel like home, and the soundtracks to every season of life.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>On repeat</h2><p>Current favorite songs, artists and albums will be collected here.</p></article><article class="content-card"><h2>Playlists for every mood</h2><p>Links to personal playlists: for writing, making, dreaming, or dancing in the kitchen.</p></article><article class="content-card"><h2>The soundtrack of my life</h2><p>A collection of meaningful music, with the stories behind it.</p></article><article class="content-card"><h2>Musical discoveries</h2><p>New artists, unexpected songs and sounds worth remembering.</p></article></div></section>
 
-<section class="view" id="reflections" hidden><div class="room-head"><div><div class="eyebrow">Behind the looking glass</div><h1>Reflections</h1><p>The questions I return to, the things I believe, and what I am still learning about being human.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>Questions worth asking</h2><p>A place for philosophical explorations and unanswered questions.</p></article><article class="content-card"><h2>On becoming</h2><p>Personal reflections and evolving perspectives will be collected here.</p></article></div></section>
+<section class="view" id="reflections" hidden>
+ <div class="scene-header">
+  <div class="scene-heading"><h1>The Inner Sanctum</h1><p>A place for reflections, memories and the questions I carry.</p></div>
+  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button type="button" class="scene-clues" id="reflection-clues" aria-pressed="false" aria-controls="reflection-scene">✧ &nbsp; Show clues</button></div>
+ </div>
+ <div class="scene-shell" aria-label="Explore the illustrated dressing room">
+  <div class="scene" id="reflection-scene">
+   <img src="reflections-room-v8.jpg" width="1672" height="941" alt="Candlelit Victorian vanity with an ornate mirror, handwritten notes, personal photograph spaces, a gallery wall of miniature paintings, a journal, calendar, hourglass, garnet jewelry, crystal ashtray, roses and a little bronze bird.">
+   <div class="memory-print memory-print-1"><span>Childhood</span><img id="reflection-photo1" alt="" hidden></div>
+   <div class="memory-print memory-print-2"><span>My girls</span><img id="reflection-photo2" alt="" hidden></div>
+   <div class="memory-print memory-print-3"><span>Family</span><img id="reflection-photo3" alt="" hidden></div>
+   <button type="button" class="hotspot" data-reflection="identity" aria-label="Identity &amp; Becoming" style="--x:11.2%;--y:15.3%;--w:15.8%;--h:27.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Identity &amp; Becoming</span></button>
+<button type="button" class="hotspot" data-reflection="mortality" aria-label="Mortality &amp; Time" style="--x:12.9%;--y:41.9%;--w:11.6%;--h:19.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Mortality &amp; Time</span></button>
+<button type="button" class="hotspot" data-reflection="motherhood" aria-label="Motherhood" style="--x:56.3%;--y:16.5%;--w:14.8%;--h:27.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Motherhood</span></button>
+<button type="button" class="hotspot" data-reflection="solitude" aria-label="Solitude &amp; Belonging" style="--x:74.8%;--y:16.3%;--w:18.2%;--h:25%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Solitude &amp; Belonging</span></button>
+<button type="button" class="hotspot" data-reflection="consciousness" aria-label="Consciousness &amp; Existence" style="--x:92.2%;--y:15.5%;--w:11.6%;--h:24.1%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Consciousness &amp; Existence</span></button>
+<button type="button" class="hotspot" data-reflection="creativity" aria-label="Creativity &amp; Humanity" style="--x:56.7%;--y:46.3%;--w:11.9%;--h:25%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Creativity &amp; Humanity</span></button>
+<button type="button" class="hotspot" data-reflection="love" aria-label="Love &amp; Beauty" style="--x:69.8%;--y:44.9%;--w:11.6%;--h:25.2%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Love &amp; Beauty</span></button>
+<button type="button" class="hotspot" data-reflection="growth" aria-label="Growth &amp; Resilience" style="--x:80.7%;--y:43.9%;--w:8.2%;--h:23.8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Growth &amp; Resilience</span></button>
+<button type="button" class="hotspot" data-reflection="mirror" aria-label="The looking glass" style="--x:28.1%;--y:40.5%;--w:15.6%;--h:30%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The looking glass</span></button>
+<button type="button" class="hotspot" data-reflection="note1" aria-label="A handwritten note" style="--x:23.6%;--y:5.9%;--w:5.3%;--h:11%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A handwritten note</span></button>
+<button type="button" class="hotspot" data-reflection="note2" aria-label="A handwritten note" style="--x:49%;--y:65.6%;--w:7.6%;--h:8.3%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A handwritten note</span></button>
+<button type="button" class="hotspot" data-reflection="note3" aria-label="A handwritten note" style="--x:87.8%;--y:60.4%;--w:5.9%;--h:7.6%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A handwritten note</span></button>
+<button type="button" class="hotspot" data-reflection="photo1" aria-label="Childhood photograph" style="--x:42.1%;--y:26%;--w:7.8%;--h:15.8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Childhood photograph</span></button>
+<button type="button" class="hotspot" data-reflection="photo2" aria-label="A family photograph" style="--x:42.1%;--y:40.9%;--w:9.5%;--h:13.2%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A family photograph</span></button>
+<button type="button" class="hotspot" data-reflection="photo3" aria-label="A family photograph" style="--x:41.3%;--y:53.1%;--w:8.7%;--h:11.2%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A family photograph</span></button>
+<button type="button" class="hotspot" data-reflection="journal" aria-label="The reflection journal" style="--x:44.4%;--y:84.5%;--w:35.6%;--h:18.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The reflection journal</span></button>
+<button type="button" class="hotspot" data-reflection="calendar" aria-label="Calendar of remembrance" style="--x:91.7%;--y:43%;--w:9.8%;--h:24%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Calendar of remembrance</span></button>
+<button type="button" class="hotspot" data-reflection="hourglass" aria-label="A moment of stillness" style="--x:60.8%;--y:68.2%;--w:6.7%;--h:23%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A moment of stillness</span></button>
+<button type="button" class="hotspot" data-reflection="jewelry" aria-label="The jewelry box" style="--x:72.4%;--y:73.7%;--w:17.6%;--h:27.2%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The jewelry box</span></button>
+<button type="button" class="hotspot" data-reflection="bird" aria-label="A little discovery" style="--x:10.1%;--y:87.8%;--w:8.1%;--h:12.7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A little discovery</span></button>
+  </div>
+ </div>
+ <div class="scene-bottom">
+  <div class="scene-bottom-note"><span class="scene-signature">The Inner Sanctum</span><span class="scene-signature-sub">Behind the looking glass.</span></div>
+  <span class="scene-scroll-hint">Swipe sideways to explore.</span>
+  <details class="room-directory"><summary>Sanctum directory</summary><div class="directory-links"><button type="button" data-reflection="identity">Identity &amp; Becoming</button><button type="button" data-reflection="mortality">Mortality &amp; Time</button><button type="button" data-reflection="motherhood">Motherhood</button><button type="button" data-reflection="solitude">Solitude &amp; Belonging</button><button type="button" data-reflection="consciousness">Consciousness &amp; Existence</button><button type="button" data-reflection="creativity">Creativity &amp; Humanity</button><button type="button" data-reflection="love">Love &amp; Beauty</button><button type="button" data-reflection="growth">Growth &amp; Resilience</button><button type="button" data-reflection="mirror">The looking glass</button><button type="button" data-reflection="journal">The reflection journal</button><button type="button" data-reflection="calendar">Calendar of remembrance</button><button type="button" data-reflection="hourglass">A moment of stillness</button><button type="button" data-reflection="jewelry">The jewelry box</button><button type="button" data-reflection="bird">A little discovery</button><button type="button" data-reflection="note1">Mirror note one</button><button type="button" data-reflection="note2">Mirror note two</button><button type="button" data-reflection="note3">Mirror note three</button><button type="button" data-reflection="photo1">Childhood photograph</button><button type="button" data-reflection="photo2">My girls</button><button type="button" data-reflection="photo3">Family photograph</button><a href="#home">Return to the manor</a></div></details>
+ </div>
+</section>
+
 <section class="view" id="things-i-love" hidden><div class="room-head"><div><div class="eyebrow">A bouquet of little joys</div><h1>Things I love</h1><p>The ordinary treasures, favorite things, and little moments that make a life feel like one's own.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>Collected with love</h2><p>Little joys and treasured discoveries will bloom here.</p></div></section>
 <section class="view" id="beyond" hidden><div class="room-head"><div><div class="eyebrow">Through the window</div><h1>Beyond these walls</h1><p>Journeys near and far, trails taken, and places that call me back.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>Bamberg, Germany</h2><p>Memories from a place I once called home.</p><a class="back" href="#bamberg">Explore Bamberg →</a></article><article class="content-card"><h2>North Carolina</h2><p>Dogwoods, the coast, and memories of life in the South.</p></article><article class="content-card"><h2>Georgia & Florida</h2><p>Family roots, summers, and the places that helped shape me.</p></article><article class="content-card"><h2>Paths not yet taken</h2><p>A place to dream up future adventures.</p></article></div></section>
 <section class="view" id="bamberg" hidden><div class="room-head"><div><div class="eyebrow">Beyond these walls</div><h1>Bamberg, Germany</h1><p>One of the places I once called home.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>A piece of Bamberg</h2><p>The picture above the bust is inspired by a painting of the bridge and old town hall that I bought while living in Bamberg. It is a reminder of a chapter of my life and a place I have carried with me.</p><a class="back" href="#beyond">Explore more places →</a></div></section>
@@ -262,6 +342,12 @@ button.hotspot{border:0;background:transparent;padding:0}
 <dialog id="book-dialog" aria-labelledby="book-title"><button class="close" id="close-book" aria-label="Close book details">×</button><h2 id="book-title"></h2><p class="tiny" id="book-category"></p><div id="book-memory-wrap" hidden><div class="book-section-title">Why it matters to me</div><p id="book-memory" class="book-copy"></p></div><div id="book-review-wrap" hidden><div class="book-section-title">My review</div><p id="book-review" class="book-copy"></p></div><p class="tiny" id="book-no-note" hidden>No personal notes or review added yet.</p><a class="back book-link" id="book-link" hidden target="_blank" rel="noopener noreferrer">View book on StoryGraph ↗</a></dialog>
 <dialog id="library-special" aria-labelledby="library-special-title"><button class="close" id="close-library-special" aria-label="Close discovery">×</button><h2 id="library-special-title"></h2><p id="library-special-text"></p></dialog>
 
+<dialog id="reflection-dialog" aria-labelledby="reflection-title">
+<button type="button" class="close" id="close-reflection" aria-label="Close reflection">×</button>
+<h2 id="reflection-title"></h2>
+<div id="reflection-content"></div>
+</dialog>
+
 <script>
 const $=id=>document.getElementById(id);
 const views=[...document.querySelectorAll(".view")];
@@ -269,7 +355,7 @@ function route(focus=true){
  const hash=location.hash.slice(1)||"home";
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
- document.querySelector(".site").classList.toggle("is-home",active.id==="home"||active.id==="library");
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -414,6 +500,8 @@ letter.addEventListener("click",()=>{
 document.querySelectorAll(".directory-links a").forEach(a=>a.addEventListener("click",()=>{a.closest("details").open=false;}));
 
 $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden;$("cat-message").hidden=!show;$("cat-button").setAttribute("aria-expanded",String(show))});
+
 </script>
+<script src="reflections.js"></script>
 </body>
 </html>

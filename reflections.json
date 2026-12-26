@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "gallery": [
+    {
+      "id": "identity",
+      "title": "Identity & Becoming",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "mortality",
+      "title": "Mortality & Time",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "motherhood",
+      "title": "Motherhood",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "solitude",
+      "title": "Solitude & Belonging",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "consciousness",
+      "title": "Consciousness & Existence",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "creativity",
+      "title": "Creativity & Humanity",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "love",
+      "title": "Love & Beauty",
+      "entries": [
+
+      ]
+    },
+    {
+      "id": "growth",
+      "title": "Growth & Resilience",
+      "entries": [
+
+      ]
+    }
+  ],
+  "journal": [
+
+  ],
+  "notes": [
+    "",
+    "",
+    ""
+  ],
+  "photos": [
+    {
+      "title": "Childhood",
+      "caption": "",
+      "src": ""
+    },
+    {
+      "title": "My girls",
+      "caption": "",
+      "src": ""
+    },
+    {
+      "title": "Family",
+      "caption": "",
+      "src": ""
+    }
+  ],
+  "dates": [
+    {
+      "month": 1,
+      "day": 8,
+      "title": "My birthday",
+      "text": ""
+    }
+  ],
+  "mirror": "",
+  "jewelry": "",
+  "bird": ""
+}

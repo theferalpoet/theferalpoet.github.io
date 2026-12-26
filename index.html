@@ -249,13 +249,14 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="writing.css?v=10.2">
 <link rel="stylesheet" href="listening.css?v=11">
 <link rel="stylesheet" href="darkroom.css?v=12">
+<link rel="stylesheet" href="design.css?v=13">
 </head>
 <body>
 <div class="site">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="#home"><span class="crest" aria-hidden="true">A</span><span><strong>Addrienne</strong><small>A personal archive</small></span></a><span class="top-right">The little things are the big things</span></header>
 <nav class="nav" aria-label="Main navigation">
-<a href="#home">Home</a><a href="#journal">Journal</a><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#workshop">Workshop</a><a href="#about">About</a><a href="#guestbook">Guestbook</a>
+<a href="#home">Home</a><a href="#journal">Journal</a><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#design">Design Studio</a><a href="#workshop">Workshop</a><a href="#about">About</a><a href="#guestbook">Guestbook</a>
 </nav>
 <main id="main" tabindex="-1">
 <section class="view" id="home">
@@ -271,7 +272,7 @@ button.hotspot{border:0;background:transparent;padding:0}
    <a class="hotspot" href="#gallery" aria-label="Explore the painting on the easel: Artwork" style="--x:89.5%;--y:50.6%;--w:13%;--h:25.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Artwork</span></a>
    <a class="hotspot" href="#photography" aria-label="Explore the antique camera: Photography" style="--x:34.3%;--y:47.2%;--w:6.2%;--h:12%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Photography</span></a>
    <a class="hotspot" href="#cats" aria-label="Visit the black cat on the windowsill: The cats" style="--x:25.5%;--y:49.5%;--w:11.5%;--h:9%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The cats</span></a>
-   <a class="hotspot" href="#writing" aria-label="Explore the quill and writing paper: The writing room" style="--x:32%;--y:78%;--w:18%;--h:12%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The writing room</span></a>
+   <a class="hotspot" href="#design" aria-label="Sit at the writing desk chair: The Design Studio" style="--x:45.5%;--y:86.3%;--w:18%;--h:26%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The Design Studio</span></a>
       <a class="hotspot" href="#writing" aria-label="Explore the feather quill: The writing room" style="--x:21.7%;--y:61.5%;--w:5.7%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The writing room</span></a>
    <a class="hotspot" href="#music" aria-label="Open the golden music box: The listening room" style="--x:28.6%;--y:64.8%;--w:9%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The listening room</span></a>
    <a class="hotspot" href="#journal" aria-label="Explore the books at the left of the windowsill: The journal" style="--x:17.1%;--y:45.8%;--w:5.8%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The journal</span></a>
@@ -294,7 +295,7 @@ button.hotspot{border:0;background:transparent;padding:0}
   <span class="scene-scroll-hint">Swipe sideways to explore.</span>
   <details class="room-directory">
    <summary>Room directory</summary>
-   <div class="directory-links"><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#journal">Journal</a><a href="#workshop">Workshop</a><a href="#about">About me</a><a href="#guestbook">Guestbook</a><a href="#currently">Currently</a><a href="#teaching">The classroom</a><a href="#ellie">Ellie</a><a href="#music">Music</a><a href="#reflections">Reflections</a><a href="#things-i-love">Things I love</a><a href="#beyond">Beyond these walls</a><a href="#bamberg">Bamberg</a><a href="#sacred">The sacred space</a><a href="#secret">Hidden compartment</a></div>
+   <div class="directory-links"><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#design">Design Studio</a><a href="#journal">Journal</a><a href="#workshop">Workshop</a><a href="#about">About me</a><a href="#guestbook">Guestbook</a><a href="#currently">Currently</a><a href="#teaching">The classroom</a><a href="#ellie">Ellie</a><a href="#music">Music</a><a href="#reflections">Reflections</a><a href="#things-i-love">Things I love</a><a href="#beyond">Beyond these walls</a><a href="#bamberg">Bamberg</a><a href="#sacred">The sacred space</a><a href="#secret">Hidden compartment</a></div>
   </details>
  </div>
 </section>
@@ -358,6 +359,23 @@ button.hotspot{border:0;background:transparent;padding:0}
   <div class="scene-bottom-note"><span class="scene-signature">The Artist's Atelier</span><span class="scene-signature-sub">Make something beautiful.</span></div>
   <span class="scene-scroll-hint">Swipe sideways to explore.</span>
   <details class="room-directory"><summary>Studio directory</summary><div class="directory-links"><button type="button" data-atelier="sketchbook">The sketchbook</button><button type="button" data-atelier="palette">The glass palette</button><button type="button" data-atelier="easel">On the easel</button><button type="button" data-atelier="archive">The artist&#39;s archive</button><button type="button" data-atelier="inspiration">The inspiration wall</button><button type="button" data-atelier="coffee">A creative pause</button><button type="button" data-atelier="cat">The studio companion</button><button type="button" data-atelier="clay">Clay sculpture</button><button type="button" data-atelier="digital">Digital illustrations</button><button type="button" data-atelier="collage">Collage &amp; stickers</button><button type="button" data-atelier="markers">Markers &amp; charcoal</button><button type="button" data-atelier="paint">Acrylic &amp; watercolor</button><button type="button" data-atelier="canvases">Paintings</button><a href="#home">Return to the manor</a></div></details>
+ </div>
+</section>
+
+<section class="view" id="design" hidden>
+ <div id="design-desktop" class="design-desktop" aria-label="Addrienne's interactive Design Studio desktop">
+  <header class="design-menubar">
+   <div class="design-identity"><span class="design-monogram" aria-hidden="true">A</span><div><h1>The Design Studio</h1><span>Addrienne's workspace</span></div></div>
+   <div class="design-menu-actions"><button type="button" id="design-wallpaper-shortcut" aria-label="Change desktop wallpaper">Wallpaper</button><button type="button" id="design-moon" title="A little moonbeam" aria-label="Discover the moon and star">☾<span aria-hidden="true">✦</span></button><time id="design-clock"></time><a href="#home">Return to manor</a></div>
+  </header>
+  <div id="design-surface" class="design-surface">
+   <div id="design-icons" aria-label="Desktop folders and applications"></div>
+   <aside id="design-sticky-preview" class="design-sticky-preview" aria-label="Sticky notes"></aside>
+   <div id="design-windows" aria-label="Open desktop windows"></div>
+   <p class="design-empty-hint">Open a folder to explore.</p>
+  </div>
+  <footer class="design-taskbar"><button type="button" id="design-launcher" aria-expanded="false" aria-controls="design-launch-menu"><span aria-hidden="true">✦</span> Workspace</button><div id="design-launch-menu" hidden aria-label="All desktop applications"></div><div id="design-tasks" aria-label="Open applications"></div><button type="button" id="design-show-desktop">Show desktop</button><button type="button" id="design-reset-layout" title="Restore default icon and window positions">Reset layout</button></footer>
+  <span id="design-announcement" class="design-sr" role="status" aria-live="polite"></span>
  </div>
 </section>
 
@@ -529,7 +547,7 @@ function route(focus=true){
  const hash=location.hash.slice(1)||"home";
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -692,5 +710,6 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="listening.js?v=11.2"></script>
 <dialog id="darkroom-dialog" aria-labelledby="darkroom-title"><button class="close" type="button" id="darkroom-close" aria-label="Close darkroom experience">×</button><h2 id="darkroom-title"></h2><div id="darkroom-content"></div></dialog>
 <script src="darkroom.js?v=12.2"></script>
+<script src="design.js?v=13"></script>
 </body>
 </html>

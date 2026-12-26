@@ -1,0 +1,23 @@
+{
+  "projects": [
+    {
+      "id": "rosewood",
+      "category": "interactive",
+      "title": "Rosewood Manor",
+      "subtitle": "A living digital self-portrait",
+      "description": "An immersive creative project by Addrienne, developed collaboratively with AI. Explore a virtual manor through visual storytelling, sound, interactive objects and personal memories.",
+      "image": "reading-room-winter-v6.jpg",
+      "alt": "The entrance room of Rosewood Manor, with roses, gothic windows and personal treasures",
+      "link": "#home",
+      "linkLabel": "Explore Rosewood Manor"
+    }
+  ],
+  "notes": [
+    { "text": "Make something beautiful today.", "color": "rose" },
+    { "text": "A little moonbeam keeps a secret.", "color": "cream" }
+  ],
+  "wallpapers": [],
+  "secretTitle": "A little moonbeam",
+  "secretText": "You found a little piece of magic. Keep creating, keep exploring, and never lose your curiosity.",
+  "trash": []
+}

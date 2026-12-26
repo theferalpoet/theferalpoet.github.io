@@ -246,7 +246,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 @media(prefers-reduced-motion:reduce){#atelier-cat-breath,.atelier-book.flipping{animation:none!important}}
 
 </style>
-<link rel="stylesheet" href="writing.css">
+<link rel="stylesheet" href="writing.css?v=10.1">
 </head>
 <body>
 <div class="site">
@@ -365,7 +365,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="writing" hidden>
  <div class="scene-header">
   <div class="scene-heading"><h1>The Writing Room</h1><p>Between the lines, at twilight.</p></div>
-  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button type="button" class="scene-clues" id="writing-motion" aria-pressed="true">Pause motion</button><button type="button" class="scene-clues" id="writing-sound" aria-pressed="false">Typing sound: off</button><label id="writing-volume" class="writing-volume" hidden>Volume <input type="range" min="0" max="100" value="35" aria-label="Typewriter sound volume"></label><button type="button" class="scene-clues" id="writing-clues" aria-pressed="false" aria-controls="writing-scene">✧ &nbsp; Show clues</button></div>
+  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button type="button" class="scene-clues" id="writing-motion" aria-pressed="true">Pause motion</button><button type="button" class="scene-clues" id="writing-sound" aria-pressed="false">Typing sound: off</button><label id="writing-volume" class="writing-volume" hidden>Volume <input type="range" min="0" max="100" value="65" aria-label="Typewriter sound volume"></label><button type="button" class="scene-clues" id="writing-clues" aria-pressed="false" aria-controls="writing-scene">✧ &nbsp; Show clues</button></div>
  </div>
  <div class="scene-shell" aria-label="Explore the writing room">
   <div class="scene" id="writing-scene">
@@ -628,6 +628,6 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
  <button class="close" type="button" id="writing-close" aria-label="Close writing room experience">×</button>
  <h2 id="writing-title"></h2><div id="writing-content"></div>
 </dialog>
-<script src="writing.js"></script>
+<script src="writing.js?v=10.1"></script>
 </body>
 </html>

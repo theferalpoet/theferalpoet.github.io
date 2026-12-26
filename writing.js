@@ -41,12 +41,29 @@ const objects=[
  ["ftcc","Black & gold teaching charm",1042,682,155,116],
  ["stamp","Postage stamp",1423,715,183,166]
 ];
-let found=new Set();
-function drawer(){title.textContent="The secret drawer";paragraph("A little history of me, hidden among the things I keep. Find all twelve treasures to uncover a message. No timer, just curiosity.");const count=make("p");count.setAttribute("aria-live","polite");const hint=make("p","Swipe the drawer sideways to see the full picture.","drawer-mobile-hint"),scroll=make("div",undefined,"writing-drawer-scroll"),board=make("div",undefined,"writing-drawer"),image=make("img");image.src="writing-drawer-v10.jpg";image.alt="An open velvet-lined drawer filled with keepsakes, ribbon, scraps, and twelve hidden treasures.";board.append(image);scroll.append(board);const checklist=make("ul",undefined,"drawer-list"),story=make("div",undefined,"drawer-story"),reward=make("div",undefined,"drawer-reward"),actions=make("div",undefined,"writing-actions");story.setAttribute("aria-live","polite");reward.hidden=true;const targets=new Map(),items=new Map();
-function update(){count.textContent=found.size+" of "+objects.length+" treasures found";for(const [id,label] of objects){const done=found.has(id);const t=targets.get(id),li=items.get(id);t.classList.toggle("found",done);t.setAttribute("aria-label",label+(done?" (found)":""));t.setAttribute("aria-pressed",String(done));li.classList.toggle("found",done);li.textContent=(done?"✓ ":"○ ")+label}reward.hidden=found.size!==objects.length;hintBtn.disabled=found.size===objects.length;if(!reward.hidden){reward.replaceChildren(make("h3","A little note for you"),make("p",data.drawerReward||"Thank you for exploring."))}}
-function reveal(id,label){found.add(id);targets.forEach(t=>t.classList.remove("hinted"));story.replaceChildren(make("h3",label),make("p",data.drawerStories?.[id]||"A little keepsake with a story of its own."));update()}
-for(const [id,label,x,y,w,h] of objects){const t=button("",()=>reveal(id,label),"drawer-target");t.style.setProperty("--x",x/1672*100+"%");t.style.setProperty("--y",y/941*100+"%");t.style.setProperty("--w",w/1672*100+"%");t.style.setProperty("--h",h/941*100+"%");board.append(t);targets.set(id,t);const li=make("li",label);items.set(id,li);checklist.append(li)}
-const hintBtn=button("A little hint",()=>{const missing=objects.find(o=>!found.has(o[0]));if(!missing)return;targets.forEach(t=>t.classList.remove("hinted"));const t=targets.get(missing[0]);t.classList.add("hinted");t.scrollIntoView({block:"nearest",inline:"center",behavior:"auto"});story.replaceChildren(make("p","Look for the highlighted "+missing[1].toLowerCase()+"."))});actions.append(hintBtn,button("Start again",()=>{found.clear();targets.forEach(t=>t.classList.remove("hinted"));story.replaceChildren(make("p","The treasures are waiting to be discovered."));update()}));story.append(make("p","Click a treasure to learn its story. You can revisit treasures you've found."));body.append(count,hint,scroll,checklist,story,actions,reward);update()}
+function drawer(){
+ title.textContent="The secret drawer";
+ paragraph("A few small treasures, each with a story of its own. Touch the things that catch your eye.");
+ const hint=make("p","Swipe the drawer sideways to see the full picture.","drawer-mobile-hint"),
+ scroll=make("div",undefined,"writing-drawer-scroll"),board=make("div",undefined,"writing-drawer"),image=make("img"),
+ story=make("div",undefined,"drawer-story");
+ image.src="writing-drawer-v10.jpg";
+ image.alt="An open velvet-lined walnut drawer with ribbon, stationery, and twelve meaningful keepsakes.";
+ board.append(image);scroll.append(board);story.setAttribute("aria-live","polite");
+ story.append(make("p","Choose a keepsake to discover its story."));
+ for(const [id,label,x,y,w,h] of objects){
+  const t=button("",()=>{
+   story.replaceChildren(make("h3",label),make("p",data.drawerStories?.[id]||"A little keepsake with a story of its own."));
+   // Keep the image unmarked. Bring the story into view if it falls below the dialog.
+   if(story.getBoundingClientRect().bottom>dialog.getBoundingClientRect().bottom)story.scrollIntoView({block:"nearest",behavior:"auto"});
+  },"drawer-target");
+  t.setAttribute("aria-label","Read the story of the "+label);
+  t.style.setProperty("--x",x/1672*100+"%");t.style.setProperty("--y",y/941*100+"%");
+  t.style.setProperty("--w",w/1672*100+"%");t.style.setProperty("--h",h/941*100+"%");
+  board.append(t);
+ }
+ body.append(hint,scroll,story);
+}
 let openToken=0;
 async function open(id){const token=++openToken;await loaded;if(token!==openToken||room.hidden)return;clearTimer();body.replaceChildren();if(sections[id])collection(id);else if(id==="ink")ink();else if(id==="coffee")coffee();else if(id==="playlist")playlist();else if(id==="drawer")drawer();if(dataUnavailable)paragraph("The room's collection could not be loaded. Refresh after the site has deployed.");if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 document.querySelectorAll("[data-writing]").forEach(b=>b.onclick=()=>{const d=b.closest("details");if(d)d.open=false;open(b.dataset.writing)});
@@ -59,8 +76,25 @@ by("writing-motion").onclick=()=>{playing=!playing;motion()};reduced.addEventLis
 // Original procedural mechanical sound: very short filtered, damped percussive impulses.
 // No continuous noise, no music; occasional groups of soft keys, opt-in only.
 const sound=by("writing-sound"),volume=by("writing-volume"),range=volume.querySelector("input");let audio=null,gain=null,timeout=null,token=0;
-function click(time,accent=false){if(!audio||!gain)return;const context=audio,amp=context.createGain(),filter=context.createBiquadFilter();filter.type="lowpass";filter.frequency.value=accent?1800:1450+Math.random()*650;filter.Q.value=.45;const length=Math.floor(context.sampleRate*.045),buffer=context.createBuffer(1,length,context.sampleRate),out=buffer.getChannelData(0);for(let i=0;i<length;i++){let t=i/context.sampleRate;out[i]=(Math.random()*2-1)*Math.exp(-t*140)*.35+Math.sin(2*Math.PI*(accent?230:320)*t)*Math.exp(-t*115)*.23}const source=context.createBufferSource();source.buffer=buffer;amp.gain.value=(accent?.19:.12+Math.random()*.05);source.connect(filter).connect(amp).connect(gain);source.start(time);source.onended=()=>{source.disconnect();filter.disconnect();amp.disconnect()}}
-function burst(){if(!audio||room.hidden||document.hidden)return;let t=audio.currentTime+.02,n=3+Math.floor(Math.random()*6);for(let i=0;i<n;i++){click(t,i===n-1&&Math.random()<.35);t+=.11+Math.random()*.25}timeout=setTimeout(burst,11000+Math.random()*14000)}
+function click(time,accent=false){
+ if(!audio||!gain)return;
+ const context=audio,length=Math.floor(context.sampleRate*.12),buffer=context.createBuffer(1,length,context.sampleRate),out=buffer.getChannelData(0);
+ const pitch=accent?270:390+Math.random()*100;
+ // Sharp key strike, resonating metal and the short release of a mechanical key.
+ for(let i=0;i<length;i++){
+  const t=i/context.sampleRate;
+  let strike=(Math.random()*2-1)*Math.exp(-t*290)*.9;
+  let metal=(Math.sin(2*Math.PI*pitch*t)*.33+Math.sin(2*Math.PI*(pitch*3.37)*t)*.32+Math.sin(2*Math.PI*(pitch*5.1)*t)*.15)*Math.exp(-t*85);
+  const r=t-.035;
+  let release=r>=0?((Math.random()*2-1)*.42+Math.sin(2*Math.PI*610*r)*.21)*Math.exp(-r*180):0;
+  out[i]=Math.max(-1,Math.min(1,strike+metal+release));
+ }
+ const source=context.createBufferSource(),filter=context.createBiquadFilter(),amp=context.createGain();
+ source.buffer=buffer;filter.type="lowpass";filter.frequency.value=accent?3400:3100+Math.random()*900;filter.Q.value=.5;
+ amp.gain.value=accent?.86:.66+Math.random()*.14;source.connect(filter).connect(amp).connect(gain);source.start(time);
+ source.onended=()=>{source.disconnect();filter.disconnect();amp.disconnect()};
+}
+function burst(){if(!audio||room.hidden||document.hidden)return;let t=audio.currentTime+.03,n=5+Math.floor(Math.random()*7);for(let i=0;i<n;i++){click(t,i===n-1&&Math.random()<.5);t+=.09+Math.random()*.22}timeout=setTimeout(burst,6500+Math.random()*9500)}
 function stopSound(){token++;clearTimeout(timeout);timeout=null;const old=audio;audio=null;gain=null;sound.textContent="Typing sound: off";sound.setAttribute("aria-pressed","false");volume.hidden=true;if(old)old.close().catch(()=>{})}
 async function startSound(){if(audio){stopSound();return}const k=++token;try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();const c=new Audio();audio=c;await c.resume();if(k!==token||audio!==c||room.hidden||document.hidden){if(audio===c)stopSound();return}gain=c.createGain();gain.gain.value=Number(range.value)/100;gain.connect(c.destination);sound.textContent="Typing sound: on";sound.setAttribute("aria-pressed","true");volume.hidden=false;burst()}catch{if(k===token){stopSound();sound.textContent="Typing sound unavailable. Try again."}}}
 sound.onclick=startSound;range.oninput=()=>{if(gain&&audio)gain.gain.setTargetAtTime(Number(range.value)/100,audio.currentTime,.05)};

@@ -246,6 +246,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 @media(prefers-reduced-motion:reduce){#atelier-cat-breath,.atelier-book.flipping{animation:none!important}}
 
 </style>
+<link rel="stylesheet" href="writing.css">
 </head>
 <body>
 <div class="site">
@@ -361,7 +362,33 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="photography" hidden><div class="room-head"><div><div class="eyebrow">Through my lens</div><h1>Photography</h1><p>Small moments, extraordinary places, and the things I stop to notice.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>Light and little wonders</h2><p>My original photographs will find their home here.</p></div></section>
 <section class="view" id="cats" hidden><div class="room-head"><div><div class="eyebrow">The creatures of the house</div><h1>The cats</h1><p>Every good library needs its keepers.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>The keepers of the library</h2><p>Photographs, introductions and tales of feline mischief to come.</p></div></section>
 
-<section class="view" id="writing" hidden><div class="room-head"><div><div class="eyebrow">Between the lines</div><h1>The writing room</h1><p>Words that have nowhere else to be.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>Poetry</h2><p>Waiting for the first poem.</p></article><article class="content-card"><h2>Short fiction & prose</h2><p>A space for short stories, fragments and little worlds.</p></article></div></section>
+<section class="view" id="writing" hidden>
+ <div class="scene-header">
+  <div class="scene-heading"><h1>The Writing Room</h1><p>Between the lines, at twilight.</p></div>
+  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button type="button" class="scene-clues" id="writing-motion" aria-pressed="true">Pause motion</button><button type="button" class="scene-clues" id="writing-sound" aria-pressed="false">Typing sound: off</button><label id="writing-volume" class="writing-volume" hidden>Volume <input type="range" min="0" max="100" value="35" aria-label="Typewriter sound volume"></label><button type="button" class="scene-clues" id="writing-clues" aria-pressed="false" aria-controls="writing-scene">✧ &nbsp; Show clues</button></div>
+ </div>
+ <div class="scene-shell" aria-label="Explore the writing room">
+  <div class="scene" id="writing-scene">
+   <img src="writing-room-v10.jpg" width="1672" height="941" alt="A romantic walnut writing desk at twilight, with a green antique typewriter, decorated notebooks and crystals, manuscripts, a tortoiseshell pen, rose-colored headphones, coffee, a sealed letter and a closed drawer.">
+   <div class="writing-curtain" aria-hidden="true"></div><div class="writing-glow writing-glow-one" aria-hidden="true"></div><div class="writing-glow writing-glow-two" aria-hidden="true"></div><div class="writing-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+   <button type="button" class="hotspot" data-writing="typewriter" aria-label="Short stories &amp; prose" style="--x:59%;--y:48%;--w:31%;--h:34%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Short stories &amp; prose</span></button>
+   <button type="button" class="hotspot" data-writing="poetry" aria-label="The poetry journal" style="--x:27%;--y:70%;--w:23%;--h:19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The poetry journal</span></button>
+   <button type="button" class="hotspot" data-writing="manuscripts" aria-label="Manuscripts in progress" style="--x:36%;--y:51%;--w:15%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Manuscripts in progress</span></button>
+   <button type="button" class="hotspot" data-writing="notebooks" aria-label="The notebook shelf" style="--x:71%;--y:15%;--w:53%;--h:26%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The notebook shelf</span></button>
+   <button type="button" class="hotspot" data-writing="ink" aria-label="Writing prompts" style="--x:66%;--y:68%;--w:19%;--h:10%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Writing prompts</span></button>
+   <button type="button" class="hotspot" data-writing="letters" aria-label="Letters never sent" style="--x:64%;--y:78%;--w:20%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Letters never sent</span></button>
+   <button type="button" class="hotspot" data-writing="quotes" aria-label="Literary favorites" style="--x:7.6%;--y:62%;--w:14%;--h:11%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Literary favorites</span></button>
+   <button type="button" class="hotspot" data-writing="playlist" aria-label="Writing playlists" style="--x:89%;--y:57%;--w:22%;--h:19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Writing playlists</span></button>
+   <button type="button" class="hotspot" data-writing="coffee" aria-label="A writing pause" style="--x:17.5%;--y:57%;--w:11%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A writing pause</span></button>
+   <button type="button" class="hotspot writing-secret" data-writing="drawer" aria-label="Desk drawer" style="--x:53%;--y:93%;--w:25%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Desk drawer</span></button>
+  </div>
+ </div>
+ <div class="scene-bottom">
+  <div class="scene-bottom-note"><span class="scene-signature">The Writing Room</span><span class="scene-signature-sub">Words that have nowhere else to be.</span></div>
+  <span class="scene-scroll-hint">Swipe sideways to explore.</span>
+  <details class="room-directory"><summary>Writing room directory</summary><div class="directory-links"><button type="button" data-writing="typewriter">Short stories &amp; prose</button><button type="button" data-writing="poetry">The poetry journal</button><button type="button" data-writing="manuscripts">Manuscripts in progress</button><button type="button" data-writing="notebooks">The notebook shelf</button><button type="button" data-writing="ink">Writing prompts</button><button type="button" data-writing="letters">Letters never sent</button><button type="button" data-writing="quotes">Literary favorites</button><button type="button" data-writing="playlist">Writing playlists</button><button type="button" data-writing="coffee">A writing pause</button><a href="#home">Return to the manor</a></div></details>
+ </div>
+</section>
 <section class="view" id="workshop" hidden><div class="room-head"><div><div class="eyebrow">The art of making</div><h1>The workshop</h1><p>A collection of making, experimenting, and learning by doing.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>Works in progress</h2><p>Experiments, unfinished ideas, process photographs and things learned along the way.</p></article><article class="content-card"><h2>Fiber & needlework</h2><p>Embroidery, sewing and other creations in thread and fabric.</p></article><article class="content-card"><h2>Woodworking & making</h2><p>Projects shaped by hand, materials and tools.</p></article><article class="content-card"><h2>Creative experiments</h2><p>All the other curiosities: crafts, prototypes, new techniques and delightful failures.</p></article></div></section>
 <section class="view" id="about" hidden><div class="room-head"><div><div class="eyebrow">The person behind the pages</div><h1>About me</h1></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>Hi, I'm Addrienne.</h2><p>This is my little corner of the internet, a place for creativity, curiosity, and the beautiful little things in life.</p><p class="tiny">Draft introduction, to be replaced with your own story before publishing.</p></div><div class="content-card" style="margin-top:18px"><h2>Robear</h2><p>A cherished little bear with a story of his own. More to come.</p></div></section>
 <section class="view" id="teaching" hidden><div class="room-head"><div><div class="eyebrow">The art of learning</div><h1>The classroom</h1><p>A space for teaching, learning, creative education and the curiosity that connects them.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>Teaching philosophy</h2><p>Reflections about what it means to teach, learn and design meaningful experiences.</p></article><article class="content-card"><h2>The courses I teach</h2><p>A place to introduce my classes and teaching interests.</p></article><article class="content-card"><h2>Tutorials & resources</h2><p>Creative techniques, walkthroughs and helpful resources to explore.</p></article><article class="content-card"><h2>Mrs. V's Edventures</h2><p>My teaching website and educational work can be connected here.</p><a class="back" href="https://sites.google.com/miamioh.edu/mrs-vs-edventures/home?authuser=0">Visit the teaching website →</a></article></div></section>
@@ -443,7 +470,7 @@ function route(focus=true){
  const hash=location.hash.slice(1)||"home";
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -597,5 +624,10 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 </dialog>
 
 <script src="atelier.js"></script>
+<dialog id="writing-dialog" aria-labelledby="writing-title">
+ <button class="close" type="button" id="writing-close" aria-label="Close writing room experience">×</button>
+ <h2 id="writing-title"></h2><div id="writing-content"></div>
+</dialog>
+<script src="writing.js"></script>
 </body>
 </html>

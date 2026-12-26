@@ -248,6 +248,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 </style>
 <link rel="stylesheet" href="writing.css?v=10.2">
 <link rel="stylesheet" href="listening.css?v=11">
+<link rel="stylesheet" href="darkroom.css?v=12">
 </head>
 <body>
 <div class="site">
@@ -360,7 +361,38 @@ button.hotspot{border:0;background:transparent;padding:0}
  </div>
 </section>
 
-<section class="view" id="photography" hidden><div class="room-head"><div><div class="eyebrow">Through my lens</div><h1>Photography</h1><p>Small moments, extraordinary places, and the things I stop to notice.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>Light and little wonders</h2><p>My original photographs will find their home here.</p></div></section>
+<section class="view" id="photography" hidden>
+ <div class="scene-header">
+  <div class="scene-heading"><h1>The Darkroom</h1><p>In the red light, images become memories.</p></div>
+  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button class="scene-clues" id="darkroom-motion" type="button" aria-pressed="true">Pause motion</button><span id="darkroom-audio-controls"></span><button class="scene-clues" id="darkroom-clues" type="button" aria-pressed="false" aria-controls="darkroom-scene">✧ &nbsp; Show clues</button></div>
+ </div>
+ <div class="scene-shell" aria-label="Explore the red-lit photographic darkroom">
+  <div class="scene" id="darkroom-scene">
+   <img src="darkroom-room-v12.jpg" width="1672" height="941" alt="An intimate darkroom lit in crimson, with damask wallpaper, a velvet curtain, an enlarger, film negatives and four photographs hanging from a line, developing trays, a vintage camera, contact sheets, a loupe, photo albums, roses and a slide projector.">
+   <div class="darkroom-safelight" aria-hidden="true"></div>
+   <button type="button" class="hotspot" data-darkroom="enlarger" aria-label="Under the enlarger" style="--x:17%;--y:29%;--w:20%;--h:49%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Under the enlarger</span></button>
+   <button type="button" class="hotspot" data-darkroom="print0" aria-label="The rose print" style="--x:31%;--y:21.5%;--w:9%;--h:19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The rose print</span></button>
+   <button type="button" class="hotspot" data-darkroom="print1" aria-label="The archway print" style="--x:39.3%;--y:23%;--w:8%;--h:19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The archway print</span></button>
+   <button type="button" class="hotspot" data-darkroom="print2" aria-label="The portrait print" style="--x:47.1%;--y:23%;--w:7.5%;--h:20%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The portrait print</span></button>
+   <button type="button" class="hotspot" data-darkroom="print3" aria-label="The lace print" style="--x:54%;--y:24%;--w:7%;--h:19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The lace print</span></button>
+   <button type="button" class="hotspot" data-darkroom="negatives" aria-label="The hanging negatives" style="--x:61%;--y:22%;--w:7%;--h:27%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The hanging negatives</span></button>
+   <button type="button" class="hotspot" data-darkroom="develop" aria-label="Develop a photograph" style="--x:49.8%;--y:53%;--w:18%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Develop a photograph</span></button>
+   <button type="button" class="hotspot" data-darkroom="timer" aria-label="Darkroom timer" style="--x:34.7%;--y:42.5%;--w:8%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Darkroom timer</span></button>
+   <button type="button" class="hotspot" data-darkroom="projector" aria-label="The slide projector" style="--x:87.4%;--y:13%;--w:13%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The slide projector</span></button>
+   <button type="button" class="hotspot" data-darkroom="camera" aria-label="Through my lens" style="--x:23.4%;--y:82%;--w:16%;--h:24%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Through my lens</span></button>
+   <button type="button" class="hotspot" data-darkroom="film" aria-label="The contact sheets" style="--x:37%;--y:95%;--w:38%;--h:9%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The contact sheets</span></button>
+   <button type="button" class="hotspot" data-darkroom="loupe" aria-label="Look closer" style="--x:48%;--y:83%;--w:7%;--h:10%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Look closer</span></button>
+   <button type="button" class="hotspot" data-darkroom="albums" aria-label="The photograph albums" style="--x:84%;--y:78%;--w:29%;--h:28%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The photograph albums</span></button>
+   <button type="button" class="hotspot" data-darkroom="rose" aria-label="A little secret" style="--x:82%;--y:41%;--w:9%;--h:20%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A little secret</span></button>
+   <button type="button" class="hotspot" data-darkroom="keepsake" aria-label="A portrait in a frame" style="--x:89%;--y:42%;--w:8%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A portrait in a frame</span></button>
+  </div>
+ </div>
+ <div class="scene-bottom">
+  <div class="scene-bottom-note"><span class="scene-signature">The Darkroom</span><span class="scene-signature-sub">Some things only reveal themselves in the dark.</span></div>
+  <span class="scene-scroll-hint">Swipe sideways to explore.</span>
+  <details class="room-directory"><summary>Darkroom directory</summary><div class="directory-links"><button type="button" data-darkroom="camera">Photography portfolio</button><button type="button" data-darkroom="develop">Develop a photograph</button><button type="button" data-darkroom="negatives">View the negatives</button><button type="button" data-darkroom="film">Contact sheets</button><button type="button" data-darkroom="albums">Photograph albums</button><button type="button" data-darkroom="projector">Slide projector</button><button type="button" data-darkroom="loupe">Look closer</button><button type="button" data-darkroom="enlarger">Under the enlarger</button><button type="button" data-darkroom="timer">Darkroom timer</button><button type="button" data-darkroom="print0">The rose print</button><button type="button" data-darkroom="print1">The archway print</button><button type="button" data-darkroom="print2">The portrait print</button><button type="button" data-darkroom="print3">The lace print</button><button type="button" data-darkroom="rose">A little secret</button><button type="button" data-darkroom="keepsake">A portrait in a frame</button><a href="#home">Return to the manor</a></div></details>
+ </div>
+</section>
 <section class="view" id="cats" hidden><div class="room-head"><div><div class="eyebrow">The creatures of the house</div><h1>The cats</h1><p>Every good library needs its keepers.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>The keepers of the library</h2><p>Photographs, introductions and tales of feline mischief to come.</p></div></section>
 
 <section class="view" id="writing" hidden>
@@ -497,7 +529,7 @@ function route(focus=true){
  const hash=location.hash.slice(1)||"home";
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -658,5 +690,7 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="writing.js?v=10.2"></script>
 <dialog id="listening-dialog" aria-labelledby="listening-title"><button class="close" type="button" id="listening-close" aria-label="Close listening room experience">×</button><h2 id="listening-title"></h2><div id="listening-content"></div></dialog>
 <script src="listening.js?v=11.2"></script>
+<dialog id="darkroom-dialog" aria-labelledby="darkroom-title"><button class="close" type="button" id="darkroom-close" aria-label="Close darkroom experience">×</button><h2 id="darkroom-title"></h2><div id="darkroom-content"></div></dialog>
+<script src="darkroom.js?v=12"></script>
 </body>
 </html>

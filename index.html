@@ -398,7 +398,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="music" hidden>
  <div class="scene-header">
   <div class="scene-heading"><h1>The Listening Room</h1><p>Where the music of life lives.</p></div>
-  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button class="scene-clues" id="listening-motion" type="button" aria-pressed="true">Pause motion</button><button class="scene-clues" id="listening-fire-sound" type="button" aria-pressed="false">Fire sound: off</button><label class="listening-volume" id="listening-volume" hidden>Volume <input type="range" min="0" max="100" value="55" aria-label="Fireplace volume"></label><button class="scene-clues" id="listening-clues" type="button" aria-pressed="false" aria-controls="listening-scene">✧ &nbsp; Show clues</button></div>
+  <div class="scene-controls"><a class="room-return" href="#home">← Return to the manor</a><button class="scene-clues" id="listening-motion" type="button" aria-pressed="true">Pause motion</button><button class="scene-clues" id="listening-fire-sound" type="button" aria-pressed="false">Fire sound: off</button><label class="listening-volume" id="listening-volume" hidden>Volume <input type="range" min="0" max="100" value="55" aria-label="Fireplace volume"></label><button class="scene-clues" id="listening-jazz-sound" type="button" aria-pressed="false" data-audio="listening-jazz.mp3">Jazz: off</button><label class="listening-volume" id="listening-jazz-volume" hidden>Jazz volume <input type="range" min="0" max="100" value="25" aria-label="Jazz music volume"></label><button class="scene-clues" id="listening-clues" type="button" aria-pressed="false" aria-controls="listening-scene">✧ &nbsp; Show clues</button></div>
  </div>
  <div class="scene-shell" aria-label="Explore the moonlit listening room">
   <div class="scene" id="listening-scene">
@@ -657,6 +657,6 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 </dialog>
 <script src="writing.js?v=10.2"></script>
 <dialog id="listening-dialog" aria-labelledby="listening-title"><button class="close" type="button" id="listening-close" aria-label="Close listening room experience">×</button><h2 id="listening-title"></h2><div id="listening-content"></div></dialog>
-<script src="listening.js?v=11"></script>
+<script src="listening.js?v=11.2"></script>
 </body>
 </html>

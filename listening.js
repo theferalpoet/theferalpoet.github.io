@@ -50,7 +50,7 @@ async function open(id){await loaded;if(room.hidden)return;body.replaceChildren(
  case "elvis":simple("A little Elvis",[724,57,160,204],data.elvis);body.append(links({title:"Elvis Presley"}));break;
  case "tickets":case "walltickets":collection("memories","Concert memories",[197,599,189,162],"Old ticket stubs, photographs and concert memories will be added here.",false);break;
  case "notebook":collection("soundtrack","The soundtrack of my life",[208,729,327,107],"A place for the songs that have carried me through different seasons of my life.");break;
- case "sax":simple("Jazz corner",[987,365,122,373],data.jazz);break;
+ case "sax":simple("Jazz corner",[987,365,122,373],data.jazz);if(jazzButton){const b=button(jazzOn()?"Turn room jazz off":"Listen to the room jazz",async()=>{await toggleJazz();b.textContent=jazzOn()?"Turn room jazz off":"Listen to the room jazz"});body.append(b)}break;
  case "piano":simple("Piano memories",[49,591,139,135],data.piano);break;
  case "bracelet":simple("A little friendship bracelet",[218,677,101,84],data.bracelet);body.append(links({title:"Taylor Swift"}));break;
  case "fire":fireside(false);break;
@@ -63,40 +63,48 @@ document.querySelectorAll("[data-listening]").forEach(b=>b.onclick=()=>{const d=
 by("listening-close").onclick=()=>dialog.close();
 const clues=by("listening-clues");clues.onclick=()=>{const on=clues.getAttribute("aria-pressed")!=="true";clues.setAttribute("aria-pressed",String(on));clues.textContent=on?"✧  Hide clues":"✧  Show clues";scene.classList.toggle("show-clues",on)};
 
-// Localized motion: only the flame pixels and record label move, never the photograph.
+// Fixed photo: animate the brightness and texture of flame-colored pixels only.
+// Nothing behind the actual fire is translated, scaled, or warped.
 const canvas=by("listening-animation"),ctx=canvas.getContext("2d");
-const flame=document.createElement("canvas");flame.width=204;flame.height=178;const fc=flame.getContext("2d");
+const fx=700,fy=439,fw=178,fh=206;
+const flame=document.createElement("canvas");flame.width=fw;flame.height=fh;const fc=flame.getContext("2d",{willReadFrequently:true});
 const label=document.createElement("canvas");label.width=256;label.height=256;const lc=label.getContext("2d");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");let playing=!reduced.matches,frame=0,last=0,elapsed=0,ready=false;
+let originalFlame=null,animatedFlame=null,fireMask=null;
 function initTexture(){
  if(!art.complete||!art.naturalWidth||!lc||!fc)return;
- // Correct the perspective of the record label before rotation, then convert back to an ellipse.
  lc.drawImage(art,1386,420,98,29,0,0,256,256);
- // Copy nearby label color/texture over the spindle in the texture. The actual stationary spindle
- // is restored from the original photograph after the rotating label is drawn.
  lc.drawImage(art,1437,423,6,13,118,26,19,115);
+ try{
+  fc.drawImage(art,fx,fy,fw,fh,0,0,fw,fh);
+  originalFlame=fc.getImageData(0,0,fw,fh);animatedFlame=fc.createImageData(fw,fh);fireMask=new Float32Array(fw*fh);
+  const source=originalFlame.data;
+  // The high luminance, warm-hued parts of the existing actual flames and embers
+  // are the only pixels eligible for movement; darker bricks and logs stay transparent.
+  for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){
+   const i=(y*fw+x)*4,r=source[i],g=source[i+1],b=source[i+2];
+   const bright=Math.max(0,Math.min(1,(r-166)/68))*Math.max(0,Math.min(1,(g-78)/85));
+   const warm=Math.max(0,Math.min(1,(g-b+5)/45))*Math.max(0,Math.min(1,(r-g+14)/24));
+   const edge=Math.min(1,x/9,(fw-1-x)/9,y/9,(fh-1-y)/9);
+   fireMask[y*fw+x]=bright*warm*Math.max(0,edge);
+  }
+ }catch(e){originalFlame=null;animatedFlame=null;fireMask=null}
  ready=true;
 }
 function fire(t){
- const x=684,y=434,w=204,h=178;fc.clearRect(0,0,w,h);
- for(let row=0;row<h;row+=2){
-  const strength=Math.sin(Math.PI*row/h)*Math.max(0,1-row/h);
-  const dx=strength*(Math.sin(t*6.1+row*.087)*7+Math.sin(t*3.7-row*.052)*4);
-  const dy=strength*Math.sin(t*5.2+row*.043)*2.5;
-  fc.drawImage(art,x-8,y+row+dy,w+16,2,x*0+dx-8,row,w+16,2.2);
+ if(!originalFlame||!animatedFlame||!fireMask)return;
+ const src=originalFlame.data,dst=animatedFlame.data;
+ const a=Math.sin(t*5.2),b=Math.sin(t*8.7+.8),c=Math.sin(t*3.3+1.7);
+ for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){
+  const j=y*fw+x,i=j*4,m=fireMask[j];
+  if(m<.015){dst[i+3]=0;continue}
+  // Unsynchronized points of flicker move upward through the bright flame texture;
+  // no sinusoidal deformation of the scene, and no modification of surrounding masonry.
+  const flicker=.065*a+.032*b+.05*c*Math.sin(x*.087-y*.049)+.065*Math.sin(t*6.4-y*.105+x*.051);
+  const factor=1+flicker;
+  dst[i]=Math.min(255,src[i]*factor);dst[i+1]=Math.min(255,src[i+1]*(factor+.025*Math.sin(t*4.1+x*.06)));dst[i+2]=Math.min(255,src[i+2]*(factor-.015));dst[i+3]=Math.round(m*230);
  }
- // Feather into the untouched original pixels so the firebox edges, log pile and surrounding
- // furniture remain absolutely still.
- fc.globalCompositeOperation="destination-in";
- fc.save();fc.translate(102,85);fc.scale(1,.89);
- const mask=fc.createRadialGradient(0,0,44,0,0,101);mask.addColorStop(0,"rgba(0,0,0,1)");mask.addColorStop(.62,"rgba(0,0,0,.94)");mask.addColorStop(1,"rgba(0,0,0,0)");
- fc.fillStyle=mask;fc.fillRect(-113,-101,226,202);fc.restore();fc.globalCompositeOperation="source-over";
- ctx.drawImage(flame,x,y);
- // A small localized firelight pulse, confined to the burning logs and brick interior.
- const glow=ctx.createRadialGradient(780,555,8,780,555,126);
- const alpha=.055+.035*Math.sin(t*4.7)+.018*Math.sin(t*8.2+.3);
- glow.addColorStop(0,"rgba(255,176,72,"+Math.max(0,alpha)+")");glow.addColorStop(1,"rgba(255,145,36,0)");
- ctx.save();ctx.beginPath();ctx.rect(650,425,276,240);ctx.clip();ctx.fillStyle=glow;ctx.fillRect(650,425,276,240);ctx.restore();
+ fc.putImageData(animatedFlame,0,0);ctx.drawImage(flame,fx,fy);
 }
 function record(t){
  const cx=1435,cy=435,rx=48,ry=13.6;ctx.save();ctx.translate(cx,cy);ctx.scale(rx,ry);
@@ -137,7 +145,30 @@ async function toggleSound(){
  }catch(e){if(k===soundToken){stopSound();sound.textContent="Fire sound unavailable. Try again."}}
 }
 sound.onclick=toggleSound;range.oninput=()=>{if(gain&&audio)gain.gain.setTargetAtTime(Number(range.value)/100,audio.currentTime,.05)};
-window.addEventListener("hashchange",()=>{motion();if(room.hidden){stopSound();if(dialog.open)dialog.close()}});
-document.addEventListener("visibilitychange",()=>{motion();if(document.hidden)stopSound()});
+// Optional music layer: "Late Jazz Piano" by szegvari, CC0 on Freesound.
+// https://freesound.org/people/szegvari/sounds/570347/
+// Downloaded by the user via https://pixabay.com/sound-effects/musical-late-jazz-piano-26155/
+// Wholly independent of the authentic fireplace sound.
+const jazzButton=by("listening-jazz-sound"),jazzVolume=by("listening-jazz-volume"),jazzRange=jazzVolume?.querySelector("input");
+let jazzContext=null,jazzSource=null,jazzGain=null,jazzBuffer=null,jazzToken=0;
+function jazzOn(){return !!jazzSource}
+function jazzState(on){if(!jazzButton)return;jazzButton.textContent=on?"Jazz: on":"Jazz: off";jazzButton.setAttribute("aria-pressed",String(on));jazzVolume.hidden=!on;jazzButton.removeAttribute("aria-label")}
+function stopJazz(){jazzToken++;const c=jazzContext;try{jazzSource?.stop()}catch{}jazzContext=null;jazzSource=null;jazzGain=null;jazzState(false);if(c)c.close().catch(()=>{})}
+async function toggleJazz(){
+ if(!jazzButton)return;
+ if(jazzContext){stopJazz();return}
+ const k=++jazzToken;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)throw Error();const c=new Audio();jazzContext=c;
+  jazzButton.textContent="Loading jazz…";jazzButton.setAttribute("aria-label","Cancel loading jazz");await c.resume();
+  if(!jazzBuffer){const r=await fetch(jazzButton.dataset.audio,{cache:"force-cache"});if(!r.ok)throw Error();jazzBuffer=smoothLoop(c,await c.decodeAudioData(await r.arrayBuffer()))}
+  if(k!==jazzToken||jazzContext!==c||room.hidden||document.hidden){if(jazzContext===c)stopJazz();return}
+  jazzSource=c.createBufferSource();jazzSource.buffer=jazzBuffer;jazzSource.loop=true;jazzGain=c.createGain();jazzGain.gain.value=0;
+  jazzSource.connect(jazzGain).connect(c.destination);jazzSource.start();jazzGain.gain.setTargetAtTime(Number(jazzRange.value)/100,c.currentTime,.18);jazzState(true);
+ }catch(e){if(k===jazzToken){stopJazz();jazzButton.textContent="Jazz unavailable. Try again."}}
+}
+if(jazzButton){jazzButton.onclick=toggleJazz;jazzRange.oninput=()=>{if(jazzGain&&jazzContext)jazzGain.gain.setTargetAtTime(Number(jazzRange.value)/100,jazzContext.currentTime,.08)}}
+window.addEventListener("hashchange",()=>{motion();if(room.hidden){stopSound();stopJazz();if(dialog.open)dialog.close()}});
+document.addEventListener("visibilitychange",()=>{motion();if(document.hidden){stopSound();stopJazz()}});
 initTexture();motion();
 })();

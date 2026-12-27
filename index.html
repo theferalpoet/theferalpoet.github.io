@@ -262,7 +262,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="guestbook.css?v=18">
 <link rel="stylesheet" href="garden.css?v=19.1">
 <link rel="stylesheet" href="kitchen.css?v=20.1">
-<link rel="stylesheet" href="haven.css?v=21">
+<link rel="stylesheet" href="haven.css?v=21.2">
 </head>
 <body>
 <div class="site">
@@ -941,7 +941,14 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="garden.js?v=19.1"></script>
 <script src="kitchen.js?v=20.1"></script>
 <dialog id="haven-dialog" aria-labelledby="haven-title"><button class="close" type="button" id="haven-close" aria-label="Close haven story">×</button><h2 id="haven-title"></h2><div id="haven-content"></div></dialog>
-<script src="haven.js?v=21.1"></script>
+<dialog id="haven-photo-dialog" aria-labelledby="haven-photo-title">
+<button type="button" class="close" id="haven-photo-close" aria-label="Close enlarged photograph">×</button>
+<h2 id="haven-photo-title">Photograph</h2>
+<div id="haven-photo-frame"><img id="haven-photo-image" alt=""></div>
+<p id="haven-photo-caption"></p>
+<div class="haven-photo-controls"><button type="button" id="haven-photo-prev">← Previous</button><span id="haven-photo-count" role="status"></span><button type="button" id="haven-photo-next">Next →</button><button type="button" id="haven-photo-zoom" aria-pressed="false">Actual size</button></div>
+</dialog>
+<script src="haven.js?v=21.2"></script>
 <script src="entrance.js?v=21"></script>
 </body>
 </html>

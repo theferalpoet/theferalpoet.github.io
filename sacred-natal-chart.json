@@ -1,0 +1,208 @@
+{
+  "source": "User-supplied AstroDienst / Placidus chart; house cusp degrees and minutes as displayed; opposing cusps derived from the corresponding displayed cusp. Mean node used as displayed. No birth date, time or location included.",
+  "planets": [
+    {
+      "name": "Sun",
+      "glyph": "\u2609",
+      "sign": "Capricorn",
+      "degree": 17,
+      "minute": 42,
+      "second": 4,
+      "longitude": 287.7011111111111
+    },
+    {
+      "name": "Moon",
+      "glyph": "\u263d",
+      "sign": "Sagittarius",
+      "degree": 17,
+      "minute": 18,
+      "second": 17,
+      "longitude": 257.3047222222222
+    },
+    {
+      "name": "Mercury",
+      "glyph": "\u263f",
+      "sign": "Capricorn",
+      "degree": 3,
+      "minute": 38,
+      "second": 24,
+      "longitude": 273.64
+    },
+    {
+      "name": "Venus",
+      "glyph": "\u2640",
+      "sign": "Capricorn",
+      "degree": 14,
+      "minute": 58,
+      "second": 58,
+      "longitude": 284.98277777777776
+    },
+    {
+      "name": "Mars",
+      "glyph": "\u2642",
+      "sign": "Scorpio",
+      "degree": 15,
+      "minute": 0,
+      "second": 59,
+      "longitude": 225.01638888888888
+    },
+    {
+      "name": "Jupiter",
+      "glyph": "\u2643",
+      "sign": "Aquarius",
+      "degree": 19,
+      "minute": 50,
+      "second": 19,
+      "longitude": 319.8386111111111
+    },
+    {
+      "name": "Saturn",
+      "glyph": "\u2644",
+      "sign": "Sagittarius",
+      "degree": 5,
+      "minute": 54,
+      "second": 6,
+      "longitude": 245.90166666666667
+    },
+    {
+      "name": "Uranus",
+      "glyph": "\u2645",
+      "sign": "Sagittarius",
+      "degree": 19,
+      "minute": 54,
+      "second": 58,
+      "longitude": 259.9161111111111
+    },
+    {
+      "name": "Neptune",
+      "glyph": "\u2646",
+      "sign": "Capricorn",
+      "degree": 3,
+      "minute": 51,
+      "second": 33,
+      "longitude": 273.8591666666667
+    },
+    {
+      "name": "Pluto",
+      "glyph": "\u2647",
+      "sign": "Scorpio",
+      "degree": 7,
+      "minute": 3,
+      "second": 48,
+      "longitude": 217.06333333333333
+    },
+    {
+      "name": "Mean Node",
+      "glyph": "\u260a",
+      "sign": "Taurus",
+      "degree": 5,
+      "minute": 26,
+      "second": 6,
+      "longitude": 35.434999999999995
+    },
+    {
+      "name": "Chiron",
+      "glyph": "\u26b7",
+      "sign": "Gemini",
+      "degree": 10,
+      "minute": 5,
+      "second": 42,
+      "longitude": 70.095
+    },
+    {
+      "name": "Lilith",
+      "glyph": "\u26b8",
+      "sign": "Taurus",
+      "degree": 24,
+      "minute": 25,
+      "second": 48,
+      "longitude": 54.43
+    }
+  ],
+  "houses": [
+    {
+      "house": 1,
+      "sign": "Scorpio",
+      "degree": 4,
+      "minute": 13,
+      "longitude": 214.21666666666667
+    },
+    {
+      "house": 2,
+      "sign": "Sagittarius",
+      "degree": 2,
+      "minute": 59,
+      "longitude": 242.98333333333332
+    },
+    {
+      "house": 3,
+      "sign": "Capricorn",
+      "degree": 4,
+      "minute": 57,
+      "longitude": 274.95
+    },
+    {
+      "house": 4,
+      "sign": "Aquarius",
+      "degree": 8,
+      "minute": 54,
+      "longitude": 308.9
+    },
+    {
+      "house": 5,
+      "sign": "Pisces",
+      "degree": 11,
+      "minute": 38,
+      "longitude": 341.6333333333333
+    },
+    {
+      "house": 6,
+      "sign": "Aries",
+      "degree": 10,
+      "minute": 15,
+      "longitude": 10.25
+    },
+    {
+      "house": 7,
+      "sign": "Taurus",
+      "degree": 4,
+      "minute": 13,
+      "longitude": 34.21666666666667
+    },
+    {
+      "house": 8,
+      "sign": "Gemini",
+      "degree": 2,
+      "minute": 59,
+      "longitude": 62.983333333333334
+    },
+    {
+      "house": 9,
+      "sign": "Cancer",
+      "degree": 4,
+      "minute": 57,
+      "longitude": 94.95
+    },
+    {
+      "house": 10,
+      "sign": "Leo",
+      "degree": 8,
+      "minute": 54,
+      "longitude": 128.9
+    },
+    {
+      "house": 11,
+      "sign": "Virgo",
+      "degree": 11,
+      "minute": 38,
+      "longitude": 161.63333333333333
+    },
+    {
+      "house": 12,
+      "sign": "Libra",
+      "degree": 10,
+      "minute": 15,
+      "longitude": 190.25
+    }
+  ]
+}

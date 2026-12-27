@@ -1,0 +1,94 @@
+/* The Sacred Space | v15 */
+.site.is-home #sacred{min-height:100svh;position:relative;isolation:isolate;background:#190e14}
+.site.is-home #sacred:before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#170b0e75,#170b0ec0),url("sacred-room-v15.jpg") center/cover;filter:blur(22px) brightness(.75)}
+.site.is-home #sacred-scene{width:min(100vw,177.68svh);height:auto;aspect-ratio:1672/941;display:block}
+.site.is-home #sacred-scene>.sacred-art{display:block;width:100%;height:auto;max-height:none}
+.site.is-home #sacred-scene>.sacred-wall-chart{position:absolute;left:43.73%;top:6.6%;width:14.48%;height:26.75%;object-fit:fill;max-height:none;opacity:.93;pointer-events:none;filter:sepia(.22) brightness(.87);z-index:1}
+#sacred-scene .hotspot{z-index:3;background:transparent;border:0;padding:0}
+#sacred-scene .hotspot:hover,#sacred-scene .hotspot:focus-visible{z-index:4}
+#sacred-scene .hotspot-label{max-width:155px;white-space:normal;text-align:center}
+#sacred .scene-controls{gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.sacred-flame-glow,.sacred-incense-glow,.sacred-votive-glow{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sacred-flame-glow{background:radial-gradient(ellipse 2.6% 6% at 9.9% 42.4%,#ffe5a84d,transparent 94%),radial-gradient(ellipse 2.7% 5% at 14.6% 37.4%,#ffb84f55,transparent 91%),radial-gradient(ellipse 2.6% 6% at 16.5% 56.5%,#ffdc7755,transparent 90%),radial-gradient(ellipse 2% 5% at 35% 41.4%,#ffe2a14d,transparent 93%),radial-gradient(ellipse 2.4% 6% at 67.8% 24.7%,#e8b9524d,transparent 91%);animation:sacred-candlelight 5s ease-in-out infinite alternate;opacity:.37}
+@keyframes sacred-candlelight{0%,100%{opacity:.16}25%{opacity:.39}70%{opacity:.24}85%{opacity:.45}}
+.sacred-incense-glow{background:radial-gradient(ellipse 1.15% 7.5% at 72.5% 59.5%,#e4c9bd22,transparent 90%);animation:sacred-smoke 6s ease-in-out infinite alternate}
+@keyframes sacred-smoke{0%,100%{opacity:.14}55%{opacity:.36}}
+.sacred-votive-glow{background:radial-gradient(ellipse 4% 8% at 83.8% 62.4%,#ffca6c65,transparent 80%);animation:sacred-candlelight 5s ease-in-out infinite alternate}
+.sacred-votive-glow[hidden]{display:none}
+#sacred-scene.motion-paused .sacred-flame-glow,#sacred-scene.motion-paused .sacred-incense-glow,#sacred-scene.motion-paused .sacred-votive-glow{animation:none}
+#sacred-dialog{width:min(94vw,850px);max-height:90svh;overflow:auto;background:#321b26;color:#f7e5d1;border:2px solid #ad895d;padding:25px;box-shadow:0 18px 70px #000b}
+#sacred-dialog h2{font-size:clamp(24px,4vw,34px);font-weight:normal;margin:0 0 9px;color:#f2d5be;padding-right:35px}
+#sacred-dialog h3{font-size:21px;font-weight:normal;color:inherit;margin:6px 0}
+#sacred-dialog p{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6}
+#sacred-dialog .close{color:#f7e5d1;border-color:#ba9970;background:#321b26}
+#sacred-dialog button:not(.close),#sacred-dialog select{color:#402630;background:#ecd8b9;border:1px solid #b78f65;border-radius:3px;padding:9px 12px;font:600 13px Georgia,serif;cursor:pointer}
+#sacred-dialog button:hover:not(.close){background:#f6e5c8}
+#sacred-dialog button[aria-pressed="true"]{background:#8e5363;color:#fff1de}
+#sacred-dialog button:focus-visible,#sacred-dialog input:focus-visible,#sacred-dialog textarea:focus-visible,#sacred-dialog select:focus-visible{outline:3px solid #efc78b;outline-offset:2px}
+#sacred-dialog label{display:block;font:13px system-ui,sans-serif;color:#e2cfc0}
+#sacred-dialog textarea{width:100%;min-height:100px;margin-top:7px;background:#f9edf0;color:#462c32;padding:10px;border:1px solid #be9979;resize:vertical}
+#sacred-dialog [hidden]{display:none!important}
+.sacred-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:13px 0}
+.sacred-note,.sacred-placement-detail{background:#e9d3b4;color:#472d32;border:1px solid #bca17a;padding:13px 16px;margin:12px 0;font:15px/1.5 Georgia,serif}
+.sacred-caption{color:#e2c4b2;font:13px/1.5 system-ui,sans-serif}
+.sacred-crop{margin:12px auto;position:relative;overflow:hidden;max-width:100%;background:#291f1d;border:1px solid #aa8862}
+.sacred-crop img{display:block;position:absolute;max-width:none!important;height:auto!important;pointer-events:none}
+.sacred-entries{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.sacred-entries article{background:#f0e0c6;color:#48302d;border:1px solid #ad8663;padding:13px 16px}
+.sacred-entries article h3{color:#713e4b}
+.sacred-entries .sacred-caption{color:#775a49}
+.sacred-entries article p{margin:6px 0 0}
+.sacred-memorial-photo{display:block;max-width:100%;width:auto;max-height:55svh;object-fit:contain;margin:14px auto;border:5px solid #b48d62;box-shadow:0 4px 15px #0006}
+.sacred-memorial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+#sacred-dialog .sacred-memorial-thumb{display:grid;gap:8px;align-content:start;min-width:0;padding:7px;text-align:center}
+.sacred-memorial-thumb img{width:100%;height:140px;object-fit:contain;background:#291e1b}
+.sacred-daily-card,.sacred-card-reveal{max-width:340px;text-align:center;margin:14px auto}
+.sacred-spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.sacred-spread article{min-width:0}
+.sacred-spread article h3{font-size:17px;min-height:40px;display:grid;place-items:center}
+#sacred-dialog .sacred-tarot-back,.sacred-tarot-front{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;min-height:180px;aspect-ratio:2/3;width:min(100%,220px);margin:0 auto;padding:16px;border:3px double #c8a36c;background:radial-gradient(ellipse at center,#7e3f4e,#49252f 75%);color:#f9e4b9;border-radius:7px;box-shadow:0 8px 15px #170e1390;overflow:hidden}
+#sacred-dialog .sacred-tarot-back:hover{background:#754655}
+.sacred-tarot-back:before,.sacred-tarot-front:before{content:"";position:absolute;inset:8px;border:1px solid #cba57588;border-radius:4px;pointer-events:none}
+.sacred-card-moon{font:clamp(25px,5vw,54px)/1.1 Georgia,serif;color:#e5c18b}
+.sacred-tarot-back small{font:12px Georgia,serif;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.sacred-tarot-front{background:radial-gradient(ellipse at center,#eedbc0,#d7b183);color:#613340;animation:sacred-reveal .42s ease both}
+.sacred-tarot-front strong{font:600 clamp(15px,3vw,23px)/1.2 Georgia,serif}
+.sacred-tarot-front small{color:#58402d;font:12px Georgia,serif}
+.sacred-card-symbol{font:clamp(35px,7vw,66px)/1 Georgia,serif}
+.sacred-card-corner{position:absolute;top:12px;left:12px;color:inherit}
+.sacred-card-corner.ending{top:auto;left:auto;bottom:12px;right:12px}
+.sacred-card-message{font:italic 17px/1.5 Georgia,serif;color:#f2dcc6;text-align:center}
+@keyframes sacred-reveal{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.sacred-deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:12px 0}
+#sacred-dialog .sacred-deck-item{display:grid;gap:4px;place-items:center;min-height:76px;padding:9px}
+.sacred-deck-item span{font-size:23px;color:#763b43}
+.sacred-deck-item strong{font:14px Georgia,serif}
+.sacred-chart-large{display:block;width:min(100%,610px);height:auto;max-height:65svh;object-fit:contain;margin:12px auto;border:3px solid #b48d62}
+.sacred-chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:6px}
+#sacred-dialog .sacred-chart-grid button{text-align:left;font-size:12px}
+.sacred-houses{background:#432735;border:1px solid #b48d62;padding:12px}
+.sacred-houses summary{cursor:pointer}
+.sacred-houses table{border-collapse:collapse;margin-top:10px;width:100%;text-align:left;font:13px system-ui,sans-serif}
+.sacred-houses caption{text-align:left;padding:7px}
+.sacred-houses td,.sacred-houses th{border-bottom:1px solid #b48d6250;padding:6px}
+.sacred-candle-illustration{height:100px;width:150px;display:grid;place-items:center;margin:10px auto;background:radial-gradient(ellipse,#8f543141,transparent 72%);color:#ebc685;font-size:38px}
+.sacred-candle-illustration.lit{background:radial-gradient(ellipse,#d89a4d88,transparent 72%);text-shadow:0 0 15px #ffbf64}
+.bell-rung{animation:sacred-bell .4s ease-in-out}
+@keyframes sacred-bell{50%{transform:rotate(2deg)}}
+.motion-paused .sacred-tarot-front,.motion-paused .bell-rung{animation:none}
+@media(max-width:700px) and (orientation:portrait){
+.site.is-home #sacred-scene{width:177.68svh;min-width:100%;height:100svh}
+.site.is-home #sacred-scene>.sacred-art{width:100%;height:100%;object-fit:contain}
+.site.is-home #sacred .scene-header{padding:9px}
+#sacred .scene-controls{gap:4px;max-width:100%}
+#sacred .scene-controls button,#sacred .room-return{font-size:10px;padding:7px}
+#sacred-dialog{padding:15px}
+.sacred-spread{grid-template-columns:1fr}.sacred-spread article h3{min-height:0}
+.sacred-memorial-grid{grid-template-columns:1fr}.sacred-memorial-thumb img{height:200px}
+}
+@media(prefers-reduced-motion:reduce){.sacred-flame-glow,.sacred-incense-glow,.sacred-votive-glow,.sacred-tarot-front,.bell-rung{animation:none!important}}
+
+/* v15.1: soundtrack controls */
+.sacred-volume{display:flex;align-items:center;gap:7px;color:#efd8c5;font-size:.78rem;white-space:nowrap}
+.sacred-volume[hidden]{display:none}
+.sacred-volume input{width:74px;accent-color:#c89b78}

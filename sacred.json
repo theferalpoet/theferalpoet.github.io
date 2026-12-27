@@ -1,0 +1,746 @@
+{
+  "cards": [
+    {
+      "id": "major-0",
+      "name": "The Fool",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Beginnings",
+      "message": "You do not need the whole map to take the first step."
+    },
+    {
+      "id": "major-1",
+      "name": "The Magician",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Resourcefulness",
+      "message": "Notice the tools already within your reach. Begin with what you have."
+    },
+    {
+      "id": "major-2",
+      "name": "The High Priestess",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Intuition",
+      "message": "Make room for the quiet answer beneath the noise."
+    },
+    {
+      "id": "major-3",
+      "name": "The Empress",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Nurturing",
+      "message": "Tend to something beautiful, including yourself."
+    },
+    {
+      "id": "major-4",
+      "name": "The Emperor",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Structure",
+      "message": "A gentle boundary can protect what matters to you."
+    },
+    {
+      "id": "major-5",
+      "name": "The Hierophant",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Tradition",
+      "message": "Keep what nourishes you from the traditions you inherited; question what no longer fits."
+    },
+    {
+      "id": "major-6",
+      "name": "The Lovers",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Alignment",
+      "message": "Choose what feels consistent with your values, not just what feels familiar."
+    },
+    {
+      "id": "major-7",
+      "name": "The Chariot",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Direction",
+      "message": "Give your energy a destination, and take one intentional step."
+    },
+    {
+      "id": "major-8",
+      "name": "Strength",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Gentle courage",
+      "message": "Strength can look like patience, tenderness, and choosing to try again."
+    },
+    {
+      "id": "major-9",
+      "name": "The Hermit",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Solitude",
+      "message": "Let a quiet moment belong entirely to you."
+    },
+    {
+      "id": "major-10",
+      "name": "Wheel of Fortune",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Change",
+      "message": "Life moves in seasons. Consider what is changing and what remains yours to choose."
+    },
+    {
+      "id": "major-11",
+      "name": "Justice",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Balance",
+      "message": "Consider what is fair, and be honest with yourself about what you need."
+    },
+    {
+      "id": "major-12",
+      "name": "The Hanged Man",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Perspective",
+      "message": "Pause before pushing harder. There may be another way to see the situation."
+    },
+    {
+      "id": "major-13",
+      "name": "Death",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Transformation",
+      "message": "Something can end without erasing what it meant. Make space for the next chapter."
+    },
+    {
+      "id": "major-14",
+      "name": "Temperance",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Harmony",
+      "message": "Bring the opposing parts of your life into conversation rather than forcing a choice."
+    },
+    {
+      "id": "major-15",
+      "name": "The Devil",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Attachment",
+      "message": "Notice a habit or expectation that no longer serves you, without judging yourself."
+    },
+    {
+      "id": "major-16",
+      "name": "The Tower",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Disruption",
+      "message": "When a familiar structure changes, ask what you want to rebuild with care."
+    },
+    {
+      "id": "major-17",
+      "name": "The Star",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Hope",
+      "message": "Even the smallest light is worth tending."
+    },
+    {
+      "id": "major-18",
+      "name": "The Moon",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Uncertainty",
+      "message": "You are allowed to move slowly when the path is unclear."
+    },
+    {
+      "id": "major-19",
+      "name": "The Sun",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Joy",
+      "message": "Give yourself permission to enjoy something simply because it delights you."
+    },
+    {
+      "id": "major-20",
+      "name": "Judgement",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Reflection",
+      "message": "Look back with curiosity rather than punishment. What have you learned?"
+    },
+    {
+      "id": "major-21",
+      "name": "The World",
+      "arcana": "Major",
+      "symbol": "✦",
+      "theme": "Completion",
+      "message": "Celebrate the chapter you have made, and honor the work that brought you here."
+    },
+    {
+      "id": "wands-ace",
+      "name": "Ace of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Spark",
+      "message": "Follow the small creative spark that keeps returning to you."
+    },
+    {
+      "id": "wands-two",
+      "name": "Two of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Possibility",
+      "message": "Imagine two possible paths. What would each make room for?"
+    },
+    {
+      "id": "wands-three",
+      "name": "Three of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Expansion",
+      "message": "Take a step beyond the familiar and notice what opens up."
+    },
+    {
+      "id": "wands-four",
+      "name": "Four of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Celebration",
+      "message": "Make time to celebrate the people and places that feel like home."
+    },
+    {
+      "id": "wands-five",
+      "name": "Five of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Creative tension",
+      "message": "Different ideas can create friction and also invite invention."
+    },
+    {
+      "id": "wands-six",
+      "name": "Six of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Recognition",
+      "message": "Let yourself acknowledge something you've done well."
+    },
+    {
+      "id": "wands-seven",
+      "name": "Seven of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Conviction",
+      "message": "Protect the time and energy you need for what matters."
+    },
+    {
+      "id": "wands-eight",
+      "name": "Eight of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Momentum",
+      "message": "When inspiration arrives, try one manageable action before it passes."
+    },
+    {
+      "id": "wands-nine",
+      "name": "Nine of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Resilience",
+      "message": "You can persist and rest; those things are not opposites."
+    },
+    {
+      "id": "wands-ten",
+      "name": "Ten of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Responsibility",
+      "message": "Ask which responsibilities are yours to carry and which can be set down."
+    },
+    {
+      "id": "wands-page",
+      "name": "Page of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Curiosity",
+      "message": "Experiment without needing the result to be perfect."
+    },
+    {
+      "id": "wands-knight",
+      "name": "Knight of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Adventure",
+      "message": "Follow curiosity with care, leaving room to change your mind."
+    },
+    {
+      "id": "wands-queen",
+      "name": "Queen of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Confidence",
+      "message": "Let your creativity take up space without apology."
+    },
+    {
+      "id": "wands-king",
+      "name": "King of Wands",
+      "arcana": "Wands",
+      "symbol": "✦",
+      "theme": "Vision",
+      "message": "Turn your vision into one small, concrete next step."
+    },
+    {
+      "id": "cups-ace",
+      "name": "Ace of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Connection",
+      "message": "Make space for a feeling to arrive without trying to fix it."
+    },
+    {
+      "id": "cups-two",
+      "name": "Two of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Mutuality",
+      "message": "Notice the relationships where care flows both ways."
+    },
+    {
+      "id": "cups-three",
+      "name": "Three of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Friendship",
+      "message": "Find a little joy with someone who makes you feel understood."
+    },
+    {
+      "id": "cups-four",
+      "name": "Four of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Reflection",
+      "message": "Ask what you need before accepting what is offered."
+    },
+    {
+      "id": "cups-five",
+      "name": "Five of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Grief",
+      "message": "Honor what you miss, while leaving room for what is still here."
+    },
+    {
+      "id": "cups-six",
+      "name": "Six of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Nostalgia",
+      "message": "Revisit a memory that reminds you who you have been."
+    },
+    {
+      "id": "cups-seven",
+      "name": "Seven of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Imagination",
+      "message": "Give your dreams room, then choose one to nurture."
+    },
+    {
+      "id": "cups-eight",
+      "name": "Eight of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Leaving",
+      "message": "It is okay to leave something that no longer fits who you are."
+    },
+    {
+      "id": "cups-nine",
+      "name": "Nine of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Contentment",
+      "message": "Name a simple pleasure you can enjoy today."
+    },
+    {
+      "id": "cups-ten",
+      "name": "Ten of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Belonging",
+      "message": "Consider what belonging means to you, beyond expectations."
+    },
+    {
+      "id": "cups-page",
+      "name": "Page of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Sensitivity",
+      "message": "Create something that gives your feelings a gentle voice."
+    },
+    {
+      "id": "cups-knight",
+      "name": "Knight of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Romance",
+      "message": "Let tenderness be a deliberate act, not a performance."
+    },
+    {
+      "id": "cups-queen",
+      "name": "Queen of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Compassion",
+      "message": "Offer yourself the same understanding you offer others."
+    },
+    {
+      "id": "cups-king",
+      "name": "King of Cups",
+      "arcana": "Cups",
+      "symbol": "☽",
+      "theme": "Emotional wisdom",
+      "message": "Feel deeply while choosing what you do with those feelings."
+    },
+    {
+      "id": "swords-ace",
+      "name": "Ace of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Clarity",
+      "message": "Find the clearest sentence for what you need to say."
+    },
+    {
+      "id": "swords-two",
+      "name": "Two of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Choice",
+      "message": "When choices feel tangled, pause and name the values at stake."
+    },
+    {
+      "id": "swords-three",
+      "name": "Three of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Heartache",
+      "message": "Let grief have its own pace. You do not have to rush it."
+    },
+    {
+      "id": "swords-four",
+      "name": "Four of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Rest",
+      "message": "Give your mind a few moments of unclaimed quiet."
+    },
+    {
+      "id": "swords-five",
+      "name": "Five of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Conflict",
+      "message": "Consider whether being understood matters more than winning an argument."
+    },
+    {
+      "id": "swords-six",
+      "name": "Six of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Transition",
+      "message": "Take the next gentle step toward a calmer chapter."
+    },
+    {
+      "id": "swords-seven",
+      "name": "Seven of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Strategy",
+      "message": "Consider which approaches are effective and which deserve reconsideration."
+    },
+    {
+      "id": "swords-eight",
+      "name": "Eight of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Restriction",
+      "message": "Notice whether a limitation is fixed or something you could question."
+    },
+    {
+      "id": "swords-nine",
+      "name": "Nine of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Worry",
+      "message": "A worried thought is not a certainty. Return to the present moment."
+    },
+    {
+      "id": "swords-ten",
+      "name": "Ten of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Closure",
+      "message": "Honor the ending without assuming it defines every beginning."
+    },
+    {
+      "id": "swords-page",
+      "name": "Page of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Inquiry",
+      "message": "Ask a question you have been too busy to explore."
+    },
+    {
+      "id": "swords-knight",
+      "name": "Knight of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Determination",
+      "message": "Let determination and patience work together."
+    },
+    {
+      "id": "swords-queen",
+      "name": "Queen of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Discernment",
+      "message": "Speak plainly, with kindness and respect for your boundaries."
+    },
+    {
+      "id": "swords-king",
+      "name": "King of Swords",
+      "arcana": "Swords",
+      "symbol": "✧",
+      "theme": "Perspective",
+      "message": "Make room for both clear thinking and compassion."
+    },
+    {
+      "id": "pentacles-ace",
+      "name": "Ace of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Opportunity",
+      "message": "Tend a small opportunity that can grow with consistent attention."
+    },
+    {
+      "id": "pentacles-two",
+      "name": "Two of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Balance",
+      "message": "Make a little breathing room between competing priorities."
+    },
+    {
+      "id": "pentacles-three",
+      "name": "Three of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Collaboration",
+      "message": "Notice what becomes possible when different skills meet."
+    },
+    {
+      "id": "pentacles-four",
+      "name": "Four of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Security",
+      "message": "Consider what you can hold lightly while still honoring your need for stability."
+    },
+    {
+      "id": "pentacles-five",
+      "name": "Five of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Support",
+      "message": "Seek connection and practical support when a burden feels heavy."
+    },
+    {
+      "id": "pentacles-six",
+      "name": "Six of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Generosity",
+      "message": "Give and receive care in ways that respect your capacity."
+    },
+    {
+      "id": "pentacles-seven",
+      "name": "Seven of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Patience",
+      "message": "Growth is often quiet. Recognize the progress that takes time."
+    },
+    {
+      "id": "pentacles-eight",
+      "name": "Eight of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Craft",
+      "message": "Practice something you love for the pleasure of getting to know it better."
+    },
+    {
+      "id": "pentacles-nine",
+      "name": "Nine of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Independence",
+      "message": "Enjoy the little sanctuary you have made for yourself."
+    },
+    {
+      "id": "pentacles-ten",
+      "name": "Ten of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Legacy",
+      "message": "Think about what you want to pass on beyond possessions."
+    },
+    {
+      "id": "pentacles-page",
+      "name": "Page of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Learning",
+      "message": "Begin as a learner, without having to prove you already know."
+    },
+    {
+      "id": "pentacles-knight",
+      "name": "Knight of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Steadiness",
+      "message": "Let small steady rituals support a life that feels like yours."
+    },
+    {
+      "id": "pentacles-queen",
+      "name": "Queen of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Care",
+      "message": "Tend to the ordinary things that make you feel at home."
+    },
+    {
+      "id": "pentacles-king",
+      "name": "King of Pentacles",
+      "arcana": "Pentacles",
+      "symbol": "✺",
+      "theme": "Stewardship",
+      "message": "Steward what you have with gratitude, intention, and generosity."
+    }
+  ],
+  "memorials": [
+    {
+      "id": "mother",
+      "title": "My mother",
+      "image": "sacred-mother.jpg",
+      "alt": "A woman in a white wedding gown holding a bouquet, looking to the side.",
+      "note": "A place of remembrance for my mother, whose wedding photograph and ashes have a special place on my altar."
+    },
+    {
+      "id": "grandmother",
+      "title": "My grandmother",
+      "image": "sacred-grandmother.jpg",
+      "alt": "A smiling young girl hugs her grandmother as they sit together.",
+      "note": "A photograph of me with my grandmother."
+    },
+    {
+      "id": "mary",
+      "title": "Mary Lou",
+      "image": "sacred-mary-lou.jpg",
+      "alt": "A smiling woman with long brown hair in a white top.",
+      "note": "In loving remembrance of my dear friend, Mary Lou."
+    }
+  ],
+  "urnNote": "A small place of honor for my mother's memory.",
+  "bible": "The Bible has a place on this altar because it helped shape who I am. There is room here to explore the traditions I grew up with, the questions I have asked, and the ways my own beliefs have evolved.",
+  "mythology": [
+    {
+      "title": "Myths and archetypes",
+      "text": "A place to collect stories, myths and symbols that invite reflection on the human experience."
+    },
+    {
+      "title": "Goddess mythology",
+      "text": "A space to explore the feminine divine through stories and art."
+    }
+  ],
+  "grimoire": [
+    {
+      "title": "A quiet intention",
+      "category": "Ritual",
+      "text": "Starter ritual: Take one slow breath, name something you want to nurture, and decide on one small act that could honor it today."
+    },
+    {
+      "title": "A moment of remembrance",
+      "category": "Ritual",
+      "text": "Starter ritual: Look at a cherished photograph and remember one ordinary, beautiful moment. If you wish, write a sentence about it."
+    },
+    {
+      "title": "Seasonal pages",
+      "category": "Notes",
+      "text": "A space for seasonal observations, recipes, and personal traditions to come."
+    }
+  ],
+  "crystals": [
+    {
+      "title": "Amethyst",
+      "text": "Traditionally associated with peaceful reflection and intuition."
+    },
+    {
+      "title": "Rose quartz",
+      "text": "A symbolic reminder of love, kindness, and gentleness."
+    },
+    {
+      "title": "Smoky quartz",
+      "text": "Often associated in crystal folklore with grounding and steadiness."
+    },
+    {
+      "title": "Clear quartz",
+      "text": "A traditional symbol of clarity and intention."
+    },
+    {
+      "title": "Garnet",
+      "text": "My birthstone; a reminder of warmth, devotion and resilience."
+    }
+  ],
+  "herbs": [
+    {
+      "title": "Rose",
+      "text": "In folklore, associated with love, beauty and remembrance."
+    },
+    {
+      "title": "Lavender",
+      "text": "Traditionally associated with peace, rest and calm."
+    },
+    {
+      "title": "Rosemary",
+      "text": "A historic symbol of remembrance."
+    },
+    {
+      "title": "Chamomile",
+      "text": "Traditionally associated with patience and comfort."
+    }
+  ],
+  "intentions": [
+    {
+      "title": "Renewal",
+      "text": "What is one small act that would welcome a new beginning?"
+    },
+    {
+      "title": "Courage",
+      "text": "What can you do today while still being gentle with yourself?"
+    },
+    {
+      "title": "Gratitude",
+      "text": "Name one ordinary thing that brought you comfort."
+    },
+    {
+      "title": "Release",
+      "text": "What expectation or unfinished task can you set down for a little while?"
+    }
+  ],
+  "symbols": {
+    "moon": "The moon reminds us that change and cycles are natural. The moon and star also hold a personal meaning for me.",
+    "feather": "A feather can be a quiet invitation to notice the natural world.",
+    "key": "Some doors are opened not with certainty, but with curiosity.",
+    "mortar": "A small tool for working with herbs and the craft of the altar.",
+    "bottles": "Collected herbs, petals and oils, each with a story or traditional association.",
+    "incense": "A pause to notice the present moment."
+  }
+}

@@ -74,6 +74,8 @@ body:has(.site.is-home){margin:0;background:#130e0b}
 .site.is-home .directory-links a{color:#f2deba;font-size:12px}
 .site.is-home .hotspot:focus-visible{outline:2px solid #fff0bb;outline-offset:2px}
 .site.is-home .scene.show-clues .hotspot-label{bottom:0}
+/* Keep the chair hotspot caption safely inside the artwork. */
+#home .hotspot[href="#design"] .hotspot-label{bottom:8px;transform:translate(-50%,0)}
 .hidden-compartment:before{border-radius:5px}
 .scene-scroll-hint{display:none}
 .secret-letter{background:#f1e1be;border:1px solid #bd9c66;max-width:590px;padding:32px;margin:22px auto;box-shadow:5px 6px 0 #dabf8e;color:#50372b}
@@ -308,7 +310,7 @@ button.hotspot{border:0;background:transparent;padding:0}
    <a class="hotspot" href="#gallery" aria-label="Explore the painting on the easel: Artwork" style="--x:89.5%;--y:50.6%;--w:13%;--h:25.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Artwork</span></a>
    <a class="hotspot" href="#photography" aria-label="Explore the antique camera: Photography" style="--x:34.3%;--y:47.2%;--w:6.2%;--h:12%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Photography</span></a>
    <a class="hotspot" href="#cats" aria-label="Visit the black cat on the windowsill: The cats" style="--x:25.5%;--y:49.5%;--w:11.5%;--h:9%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The cats</span></a>
-   <a class="hotspot" href="#design" aria-label="Sit at the writing desk chair: The Design Studio" style="--x:45.5%;--y:86.3%;--w:18%;--h:26%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The Design Studio</span></a>
+   <a class="hotspot" href="#design" aria-label="Sit at the writing desk chair: The Design Studio" style="--x:45.5%;--y:83%;--w:18%;--h:21%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The Design Studio</span></a>
       <a class="hotspot" href="#writing" aria-label="Explore the feather quill: The writing room" style="--x:21.7%;--y:61.5%;--w:5.7%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The writing room</span></a>
    <a class="hotspot" href="#music" aria-label="Open the golden music box: The listening room" style="--x:28.6%;--y:64.8%;--w:9%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The listening room</span></a>
    <a class="hotspot" href="#journal" aria-label="Explore the books at the left of the windowsill: The journal" style="--x:17.1%;--y:45.8%;--w:5.8%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The journal</span></a>

@@ -31,7 +31,7 @@
     "page": "guestbook-page.mp3",
     "purr": "cats-purr.mp3"
   },
-  "acceptCommunityRecipes": false,
+  "acceptCommunityRecipes": true,
   "recipes": [],
   "heirlooms": [],
   "herbs": [],

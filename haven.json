@@ -1,0 +1,106 @@
+{
+  "dogs": [
+    {
+      "id": "heidi",
+      "name": "Heidi",
+      "description": "Our gentle giant, a Great Pyrenees with a heart as big as she was.",
+      "arrival": "Heidi was left behind by a military family when they moved to their next duty station. They said she was aggressive and did not want to take her with them. Theo brought her home to us instead. In all the years she was part of our family, she was never once aggressive. She was the sweetest, most loving, gentle giant you could ever meet.",
+      "memories": "Heidi was with our family for more than ten years. She was never much interested in toys or fetch. She was simply happy to be loved and to be near her people.",
+      "journey": "Heidi was fourteen when she passed away. I miss her terribly. Here in Rosewood Manor, her favorite spot is a comfortable bed warmed by the afternoon sun.",
+      "photos": [
+        {
+          "src": "haven-photo-heidi-1.jpg",
+          "alt": "Heidi, our white Great Pyrenees, lying in the grass in golden sunlight."
+        }
+      ],
+      "videos": [],
+      "crop": [
+        160,
+        283,
+        525,
+        425
+      ]
+    },
+    {
+      "id": "ellie",
+      "name": "Ellie",
+      "description": "The tiniest puppy in the litter, and one of the biggest loves of our lives.",
+      "arrival": "Ellie joined our family in Germany at six weeks old. Iverson and I waited patiently to meet the litter. When we arrived, a little puppy was sitting to the side. The woman explained that she was the runt, the smallest of them all. We knew she was the one who had to come home with us. Iverson named her Ellie after the character in Up.",
+      "memories": "The very first photograph I took of Ellie at home was on our green couch. Her green velvet settee in the manor is a little tribute to that beginning. She has never been interested in toys or fetch, and appreciates a little peace and quiet when Reggie gets too enthusiastic. Ellie has never barked, but sometimes she lets out one adorable little howl if I do not give her affection quickly enough when I come home.",
+      "journey": "In 2018, Ellie went missing after a terrifying experience at a groomer. Theo used his military experience with route clearance to help find her. She was injured but was found, and our family was reunited. Her rescue even made the news.",
+      "photos": [
+        {
+          "src": "haven-photo-ellie-1.jpg",
+          "alt": "Tiny puppy Ellie on our green couch just after she joined the family in Germany."
+        },
+        {
+          "src": "haven-photo-ellie-2.jpg",
+          "alt": "Another early photograph of Ellie on the green couch, showing her black and white puppy markings."
+        },
+        {
+          "src": "haven-photo-ellie-3.jpg",
+          "alt": "A portrait of Ellie with her long black ears, white blaze and white chest."
+        },
+        {
+          "src": "haven-photo-ellie-4.jpg",
+          "alt": "Ellie snuggled into a soft cream blanket."
+        },
+        {
+          "src": "haven-photo-ellie-5.jpg",
+          "alt": "Ellie outdoors with her white plume tail."
+        },
+        {
+          "src": "haven-photo-ellie-6.jpg",
+          "alt": "Little Ellie wearing a bright pink sweater."
+        }
+      ],
+      "videos": [],
+      "crop": [
+        1006,
+        221,
+        355,
+        291
+      ]
+    },
+    {
+      "id": "reggie",
+      "name": "Reggie",
+      "description": "Our little stinker, the happiest boy who has never met a stranger.",
+      "arrival": "Reggie was dumped in our neighborhood. When we could not locate his owners, he became part of our family. He still had his baby teeth, so we believe he was only a baby when we found him.",
+      "memories": "As of December 2026, he has been part of our family for around seven or eight years. Reggie shares his time between my home and Theo's. He loves giving affection, riding shotgun with Theo, taking showers, squeaking his toys, and playing fetch. Ellie appreciates her long breaks from his endless enthusiasm!",
+      "journey": "There is always another ball to chase and another person to love.",
+      "photos": [
+        {
+          "src": "haven-photo-reggie-1.jpg",
+          "alt": "Reggie, a little shaggy black dog, resting on a plaid tablecloth."
+        }
+      ],
+      "videos": [],
+      "crop": [
+        1138,
+        535,
+        500,
+        338
+      ]
+    }
+  ],
+  "audio": {
+    "birds": "cats-garden.mp3",
+    "music": "haven-music.mp3",
+    "heidi": "haven-heidi.mp3",
+    "ellie": "haven-ellie.mp3",
+    "reggie": "haven-reggie.mp3",
+    "squeak": "haven-squeak.mp3",
+    "tags": "haven-tags.mp3",
+    "fetch": "haven-fetch.mp3",
+    "treat": "haven-treat.mp3",
+    "page": "entrance-page.mp3",
+    "reggie-pant": "haven-reggie-pant.mp3"
+  },
+  "newsUrl": "https://abc7ny.com/post/10-year-old-dog-lost-by-groomer-found-injured-in-ditch/4853716/",
+  "objects": {
+    "tags": "Three little lives, three different journeys, and one family. Heidi found a home after being left behind. Reggie found a home after being dumped. Ellie was the smallest puppy, waiting off to the side.",
+    "toys": "This basket is Reggie's domain. Heidi and Ellie have always preferred being loved to chasing toys, but Reggie never says no to a squeak or one more game of fetch.",
+    "keepsakes": "Little ordinary things become priceless when they remind us of the ones we love."
+  }
+}

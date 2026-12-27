@@ -254,6 +254,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="sacred.css?v=15.1">
 <link rel="stylesheet" href="cats.css?v=16">
 <link rel="stylesheet" href="beyond.css?v=17">
+<link rel="stylesheet" href="guestbook.css?v=18">
 </head>
 <body>
 <div class="site">
@@ -643,7 +644,23 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="secret" hidden><div class="room-head"><div><div class="eyebrow">For curious souls</div><h1>A hidden compartment</h1><p>Well, hello there. Not everyone thinks to look in the drawer.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>Something tucked away</h2><p>A folded little letter, waiting for someone to find it.</p><button type="button" class="btn btn-dark" id="open-letter" aria-controls="secret-letter" aria-expanded="false">Unfold the letter</button><article id="secret-letter" class="secret-letter" hidden><h2>Dear curious soul,</h2><p>May you always notice the things others walk past, and may the world never run out of small wonders to offer you.</p><p>With a little magic,</p><p><em>The Feral Poet</em></p></article></div></section>
 
 <section class="view" id="currently" hidden><div class="room-head"><div><div class="eyebrow">In this chapter</div><h1>Currently</h1><p>A little snapshot of life right now.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><div class="content-card"><h2>Reading</h2><p>To be updated.</p></div><div class="content-card"><h2>Making</h2><p>To be updated.</p></div><div class="content-card"><h2>Listening</h2><p>To be updated.</p></div><div class="content-card"><h2>Thinking about</h2><p>To be updated.</p></div></div></section>
-<section class="view" id="guestbook" hidden><div class="room-head"><div><div class="eyebrow">You were here</div><h1>The guestbook</h1><p>Leave a thought, a hello, or a little bit of magic.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><div class="content-card"><h2>Sign the book</h2><p class="tiny">Prototype: messages are saved only in this browser when local storage is available. They are not public or shared yet. No account required.</p><form class="form" id="guest-form"><label>Your name<input name="name" maxlength="50" placeholder="A friendly stranger" required></label><label>Your message<textarea name="message" maxlength="500" required placeholder="Write a little note..."></textarea></label><button class="btn btn-dark" type="submit">Leave a note</button><div class="status" id="guest-status" role="status"></div></form></div><div><h2 class="section-title">Notes left behind</h2><div id="guest-list"></div><button class="tab" id="clear-notes" type="button" hidden>Clear local test notes</button></div></div></section>
+<section class="view" id="guestbook" hidden>
+<div class="scene-header"><div class="scene-heading"><h1>The Guestbook</h1><p>A little piece of you, left behind.</p></div><div class="scene-controls">
+<a class="room-return" href="#home">← Return to the manor</a>
+<button type="button" class="scene-clues" id="guest-music" aria-pressed="false">Music: off</button><label class="guest-volume" id="guest-volume" hidden>Music <input type="range" min="0" max="100" value="26" aria-label="Guestbook music volume"></label>
+<button type="button" class="scene-clues" id="guest-effects" aria-pressed="false">Sounds: off</button>
+<button type="button" class="scene-clues" id="guest-clues" aria-pressed="false" aria-controls="guest-scene">✧ Show clues</button></div></div>
+<div class="scene-shell" aria-label="Explore the guestbook nook"><div class="scene" id="guest-scene">
+<img class="guest-art" src="guestbook-room-v18.png" width="1672" height="941" alt="Sunlit vintage scrapbook station with a rose-decorated telephone, instant camera, handwritten card box, pens, open scrapbook and private keepsake box.">
+<button type="button" class="hotspot" data-guest="note" aria-label="Write a little note" style="--x:11%;--y:41%;--w:22%;--h:28%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Write a little note</span></button>
+<button type="button" class="hotspot" data-guest="pen" aria-label="Choose your stationery" style="--x:12%;--y:60%;--w:20%;--h:16%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Choose your stationery</span></button>
+<button type="button" class="hotspot" data-guest="book" aria-label="Read the scrapbook" style="--x:51%;--y:61%;--w:54%;--h:46%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Read the scrapbook</span></button>
+<button type="button" class="hotspot" data-guest="private" aria-label="Just between us" style="--x:52%;--y:27%;--w:17%;--h:20%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Just between us</span></button>
+<button type="button" class="hotspot" data-guest="voice" aria-label="Leave a voice message" style="--x:76%;--y:26%;--w:24%;--h:40%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Leave a voice message</span></button>
+<button type="button" class="hotspot" data-guest="photo" aria-label="Leave a photograph" style="--x:88%;--y:51%;--w:13%;--h:23%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Leave a photograph</span></button>
+</div></div>
+<div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">The Guestbook</span><span class="scene-signature-sub">Every visitor leaves a little trace.</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Guestbook directory</summary><div class="directory-links"><button type="button" data-guest="note">Write a little note</button><button type="button" data-guest="pen">Choose your stationery</button><button type="button" data-guest="book">Read the scrapbook</button><button type="button" data-guest="private">Just between us</button><button type="button" data-guest="voice">Leave a voice message</button><button type="button" data-guest="photo">Leave a photograph</button><a href="#home">Return to the manor</a></div></details></div>
+</section>
 </main>
 <footer class="footer"><span>Made with curiosity and a little magic. © 2026 Addrienne</span><span><button class="cat-button" id="cat-button" aria-expanded="false">Find the house cat</button><span class="cat-message" id="cat-message" hidden> 🐈‍⬛ You found the keeper of the library.</span></span></footer>
 </div>
@@ -670,7 +687,7 @@ function route(focus=true){
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
  document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -794,17 +811,6 @@ const special={
 document.querySelectorAll("[data-library-special]").forEach(b=>b.addEventListener("click",()=>{const d=b.closest("details");if(d)d.open=false;const entry=special[b.dataset.librarySpecial];$("library-special-title").textContent=entry[0];$("library-special-text").textContent=entry[1];$("library-special").showModal()}));
 $("close-library-special").addEventListener("click",()=>$("library-special").close());
 
-let notes=[];let persistent=true;const key="addrienne-guestbook-preview-v1";
-try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))notes=saved.filter(n=>n&&typeof n.name==="string"&&typeof n.message==="string"&&typeof n.date==="string")}catch{persistent=false}
-function drawNotes(){
- const list=$("guest-list");list.replaceChildren();$("clear-notes").hidden=!notes.length;
- if(!notes.length){const p=document.createElement("p");p.className="tiny";p.textContent="No test notes yet. You can be the first!";list.append(p);return;}
- notes.forEach(n=>{const entry=document.createElement("article");entry.className="entry";const name=document.createElement("strong");name.textContent=n.name;const time=document.createElement("time");const d=new Date(n.date);time.dateTime=n.date;time.textContent=Number.isNaN(d.getTime())?"":d.toLocaleDateString();const msg=document.createElement("p");msg.textContent=n.message;entry.append(name,time,msg);list.append(entry)})
-}
-function saveNotes(){try{localStorage.setItem(key,JSON.stringify(notes));persistent=true}catch{persistent=false}}
-$("guest-form").addEventListener("submit",e=>{e.preventDefault();let f=new FormData(e.target);const name=String(f.get("name")).trim(),message=String(f.get("message")).trim();if(!name||!message){$("guest-status").textContent="Please enter a name and message.";return;}notes.unshift({name,message,date:new Date().toISOString()});saveNotes();drawNotes();e.target.reset();$("guest-status").textContent=persistent?"Your test note is saved in this browser.":"Your test note is visible for this session only."});
-$("clear-notes").addEventListener("click",()=>{if(confirm("Clear the test notes stored in this browser?")){notes=[];saveNotes();drawNotes();$("guest-status").textContent="Test notes cleared.";}})
-drawNotes();
 const letter=$("open-letter");
 letter.addEventListener("click",()=>{
  const unfolded=letter.getAttribute("aria-expanded")!=="true";
@@ -840,6 +846,8 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="cats.js?v=16.1"></script>
 <dialog id="beyond-dialog" aria-labelledby="beyond-title"><button class="close" type="button" id="beyond-close" aria-label="Close travel experience">×</button><h2 id="beyond-title"></h2><div id="beyond-content"></div></dialog>
 <script src="beyond.js?v=17.1"></script>
-<script src="entrance.js?v=17"></script>
+<dialog id="guest-dialog" aria-labelledby="guest-title"><button class="close" type="button" id="guest-close" aria-label="Close guestbook">×</button><h2 id="guest-title"></h2><div id="guest-content"></div></dialog>
+<script src="guestbook.js?v=18"></script>
+<script src="entrance.js?v=18"></script>
 </body>
 </html>

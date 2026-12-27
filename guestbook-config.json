@@ -1,7 +1,7 @@
 {
-  "url": "",
-  "publishableKey": "",
-  "acceptSubmissions": false,
-  "musicSrc": "",
-  "phoneSrc": ""
+  "url": "https://zdjmybbadjizxsxfnvih.supabase.co",
+  "publishableKey": "sb_publishable_8lFsqXEV3jwF-szwDcj6iA_urtpsVbA",
+  "acceptSubmissions": true,
+  "musicSrc": "guestbook-music.mp3",
+  "phoneSrc": "guestbook-phone.mp3"
 }

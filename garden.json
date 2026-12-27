@@ -1,0 +1,34 @@
+{
+  "audio": {
+    "fire": "garden-fire.mp3",
+    "purr": "cats-purr.mp3",
+    "music": "garden-music.mp3",
+    "night": "garden-night.mp3",
+    "owl": "garden-owl.mp3",
+    "coin": "garden-coin.mp3",
+    "swing": "garden-swing.mp3",
+    "splash": "garden-splash.mp3"
+  },
+  "journal": {
+    "intro": "These are the pages of a woman who is still becoming.",
+    "entries": []
+  },
+  "ribbons": [
+    {
+      "title": "Courage",
+      "text": "May I find the courage to begin again, even before I know the way."
+    },
+    {
+      "title": "Creativity",
+      "text": "May I make beautiful things without needing them to be perfect."
+    },
+    {
+      "title": "Peace",
+      "text": "May I make a life that feels like somewhere I want to come home to."
+    },
+    {
+      "title": "Wonder",
+      "text": "May I never lose my curiosity for the little things."
+    }
+  ]
+}

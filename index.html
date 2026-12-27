@@ -257,6 +257,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="cats.css?v=16">
 <link rel="stylesheet" href="beyond.css?v=17">
 <link rel="stylesheet" href="guestbook.css?v=18">
+<link rel="stylesheet" href="garden.css?v=19.1">
 </head>
 <body>
 <div class="site">
@@ -318,6 +319,7 @@ button.hotspot{border:0;background:transparent;padding:0}
    <a class="hotspot" href="#about" aria-label="Explore Robear on the burgundy velvet chair: About me" style="--x:59%;--y:60%;--w:21%;--h:29%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">About me</span></a>
    <a class="hotspot" href="#guestbook" aria-label="Explore the sealed letters: The guestbook" style="--x:10%;--y:79.2%;--w:13%;--h:7.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The guestbook</span></a>
          <a class="hotspot" href="#bamberg" aria-label="Explore the framed painting of the old town hall in Bamberg, Germany" style="--x:92.5%;--y:12%;--w:13.5%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Bamberg</span></a>
+   <a class="hotspot" href="#garden" aria-label="Explore the little oval landscape: The Secret Garden" style="--x:91.25%;--y:28.6%;--w:4.6%;--h:9.6%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The Secret Garden</span></a>
    <a class="hotspot" href="#teaching" aria-label="Explore the classical bust: The classroom" style="--x:84.5%;--y:26%;--w:10%;--h:21%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The classroom</span></a>
    <a class="hotspot" href="#ellie" aria-label="Visit Ellie, resting beside the chair" style="--x:66.1%;--y:81.6%;--w:15%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Ellie</span></a>
    <a class="hotspot" href="#currently" aria-label="Explore the cup of tea: Currently" style="--x:73%;--y:58%;--w:8%;--h:8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Currently</span></a>
@@ -333,7 +335,7 @@ button.hotspot{border:0;background:transparent;padding:0}
   <span class="scene-scroll-hint">Swipe sideways to explore.</span>
   <details class="room-directory">
    <summary>Room directory</summary>
-   <div class="directory-links"><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#design">Design Studio</a><a href="#journal">Journal</a><a href="#workshop">Workshop</a><a href="#about">About me</a><a href="#guestbook">Guestbook</a><a href="#currently">Currently</a><a href="#teaching">The classroom</a><a href="#ellie">Ellie</a><a href="#music">Music</a><a href="#reflections">Reflections</a><a href="#things-i-love">Things I love</a><a href="#beyond">Beyond these walls</a><a href="#bamberg">Bamberg</a><a href="#sacred">The sacred space</a><a href="#secret">Hidden compartment</a></div>
+   <div class="directory-links"><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#design">Design Studio</a><a href="#journal">Journal</a><a href="#workshop">Workshop</a><a href="#about">About me</a><a href="#guestbook">Guestbook</a><a href="#currently">Currently</a><a href="#teaching">The classroom</a><a href="#ellie">Ellie</a><a href="#music">Music</a><a href="#reflections">Reflections</a><a href="#things-i-love">Things I love</a><a href="#beyond">Beyond these walls</a><a href="#garden">The Secret Garden</a><a href="#bamberg">Bamberg</a><a href="#sacred">The sacred space</a><a href="#secret">Hidden compartment</a></div>
   </details>
  </div>
 </section>
@@ -646,6 +648,35 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="secret" hidden><div class="room-head"><div><div class="eyebrow">For curious souls</div><h1>A hidden compartment</h1><p>Well, hello there. Not everyone thinks to look in the drawer.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>Something tucked away</h2><p>A folded little letter, waiting for someone to find it.</p><button type="button" class="btn btn-dark" id="open-letter" aria-controls="secret-letter" aria-expanded="false">Unfold the letter</button><article id="secret-letter" class="secret-letter" hidden><h2>Dear curious soul,</h2><p>May you always notice the things others walk past, and may the world never run out of small wonders to offer you.</p><p>With a little magic,</p><p><em>The Feral Poet</em></p></article></div></section>
 
 <section class="view" id="currently" hidden><div class="room-head"><div><div class="eyebrow">In this chapter</div><h1>Currently</h1><p>A little snapshot of life right now.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><div class="content-card"><h2>Reading</h2><p>To be updated.</p></div><div class="content-card"><h2>Making</h2><p>To be updated.</p></div><div class="content-card"><h2>Listening</h2><p>To be updated.</p></div><div class="content-card"><h2>Thinking about</h2><p>To be updated.</p></div></div></section>
+<section class="view" id="garden" hidden>
+<div class="scene-header"><div class="scene-heading"><h1>The Secret Garden</h1><p>Here, I am not finished. Here, I am still becoming.</p></div><div class="scene-controls">
+<a class="room-return" href="#home">← Return to the manor</a>
+<label class="garden-season-label">Season <select id="garden-season" aria-label="Garden season"><option value="auto">Current season</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option></select></label>
+<button type="button" class="scene-clues" id="garden-music" aria-pressed="false" disabled>Music: pending</button><label class="garden-volume" id="garden-music-volume" hidden>Music <input type="range" min="0" max="100" value="26" aria-label="Garden music volume"></label>
+<button type="button" class="scene-clues" id="garden-sound" aria-pressed="false">Garden sounds: off</button><label class="garden-volume" id="garden-sound-volume" hidden>Sounds <input type="range" min="0" max="100" value="35" aria-label="Garden sounds volume"></label>
+<button type="button" class="scene-clues" id="garden-motion" aria-pressed="true">Pause motion</button>
+<button type="button" class="scene-clues" id="garden-clues" aria-pressed="false" aria-controls="garden-scene">✧ Show clues</button></div></div>
+<div class="scene-shell" aria-label="Explore the garden"><div class="scene" id="garden-scene">
+<img class="garden-art" id="garden-art" src="garden-summer-v19.png" width="1672" height="941" alt="A romantic garden at blue hour, framed by a stone moon gate, with a crescent moon, fairy lights, roses, a tree swing, a wishing well, fire pit, journal and cats.">
+<div class="garden-glow" aria-hidden="true"></div><div class="garden-fireflies" aria-hidden="true"></div>
+<button type="button" class="hotspot" data-garden="gate" aria-label="The moon gate" style="--x:8%;--y:48%;--w:12%;--h:33%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The moon gate</span></button>
+<button type="button" class="hotspot" data-garden="swing" aria-label="The tree swing" style="--x:31.5%;--y:44%;--w:13%;--h:32%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The tree swing</span></button>
+<button type="button" class="hotspot" data-garden="ribbons" aria-label="The wish ribbons" style="--x:44.4%;--y:20.5%;--w:14%;--h:19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The wish ribbons</span></button>
+<button type="button" class="hotspot" data-garden="well" aria-label="The wishing well" style="--x:71%;--y:40%;--w:21%;--h:52%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The wishing well</span></button>
+<button type="button" class="hotspot" data-garden="fire" aria-label="Release at the fire pit" style="--x:44.0%;--y:71%;--w:17%;--h:23%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Release at the fire pit</span></button>
+<button type="button" class="hotspot" data-garden="journal" aria-label="The garden journal" style="--x:20%;--y:73%;--w:11%;--h:10%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The garden journal</span></button>
+<button type="button" class="hotspot" data-garden="tea" aria-label="A quiet cup of tea" style="--x:26.5%;--y:69%;--w:7%;--h:7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A quiet cup of tea</span></button>
+<button type="button" class="hotspot" data-garden="red" aria-label="Seasonal flowers by the well" style="--x:60%;--y:40%;--w:8%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Seasonal flowers by the well</span></button>
+<button type="button" class="hotspot" data-garden="lavender" aria-label="Seasonal flowers beside the path" style="--x:69%;--y:83%;--w:14%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Seasonal flowers beside the path</span></button>
+<button type="button" class="hotspot" data-garden="pink" aria-label="Seasonal flowers at the moon gate" style="--x:84%;--y:68%;--w:12%;--h:13%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Seasonal flowers at the moon gate</span></button>
+<button type="button" class="hotspot" data-garden="violets" aria-label="Seasonal woodland flowers" style="--x:15%;--y:87%;--w:12%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Seasonal woodland flowers</span></button>
+<button type="button" class="hotspot" data-garden="cat" aria-label="A little feline companion" style="--x:54%;--y:53%;--w:7%;--h:7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A little feline companion</span></button>
+<button type="button" class="hotspot" data-garden="cat2" aria-label="A quiet feline companion" style="--x:77%;--y:68%;--w:7.5%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A quiet feline companion</span></button>
+<button type="button" class="hotspot" data-garden="path" aria-label="The winding path" style="--x:56%;--y:89%;--w:19%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The winding path</span></button>
+<button type="button" class="hotspot" data-garden="moon" aria-label="The moon and the stars" style="--x:78%;--y:12%;--w:7%;--h:8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The moon and the stars</span></button>
+</div></div>
+<div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">The Secret Garden</span><span class="scene-signature-sub">A place to become.</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Garden directory</summary><div class="directory-links"><button type="button" data-garden="gate">The moon gate</button><button type="button" data-garden="swing">The tree swing</button><button type="button" data-garden="ribbons">The wish ribbons</button><button type="button" data-garden="well">The wishing well</button><button type="button" data-garden="fire">Release at the fire pit</button><button type="button" data-garden="journal">The garden journal</button><button type="button" data-garden="tea">A quiet cup of tea</button><button type="button" data-garden="red">Seasonal flowers by the well</button><button type="button" data-garden="lavender">Seasonal flowers beside the path</button><button type="button" data-garden="pink">Seasonal flowers at the moon gate</button><button type="button" data-garden="violets">Seasonal woodland flowers</button><button type="button" data-garden="cat">A little feline companion</button><button type="button" data-garden="cat2">A quiet feline companion</button><button type="button" data-garden="path">The winding path</button><button type="button" data-garden="moon">The moon and the stars</button><a href="#home">Return to the manor</a></div></details></div>
+</section>
 <section class="view" id="guestbook" hidden>
 <div class="scene-header"><div class="scene-heading"><h1>The Guestbook</h1><p>A little piece of you, left behind.</p></div><div class="scene-controls">
 <a class="room-return" href="#home">← Return to the manor</a>
@@ -689,7 +720,7 @@ function route(focus=true){
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
  document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook","garden"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -850,6 +881,8 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="beyond.js?v=17.1"></script>
 <dialog id="guest-dialog" aria-labelledby="guest-title"><button class="close" type="button" id="guest-close" aria-label="Close guestbook">×</button><h2 id="guest-title"></h2><div id="guest-content"></div></dialog>
 <script src="guestbook.js?v=18"></script>
-<script src="entrance.js?v=18"></script>
+<dialog id="garden-dialog" aria-labelledby="garden-title"><button class="close" type="button" id="garden-close" aria-label="Close garden experience">×</button><h2 id="garden-title"></h2><div id="garden-content"></div></dialog>
+<script src="garden.js?v=19.1"></script>
+<script src="entrance.js?v=19"></script>
 </body>
 </html>

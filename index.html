@@ -252,6 +252,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="design.css?v=13.2">
 <link rel="stylesheet" href="entrance.css?v=14">
 <link rel="stylesheet" href="sacred.css?v=15.1">
+<link rel="stylesheet" href="cats.css?v=16">
 </head>
 <body>
 <div class="site">
@@ -444,7 +445,32 @@ button.hotspot{border:0;background:transparent;padding:0}
   <details class="room-directory"><summary>Darkroom directory</summary><div class="directory-links"><button type="button" data-darkroom="camera">Photography portfolio</button><button type="button" data-darkroom="develop">Develop a photograph</button><button type="button" data-darkroom="negatives">View the negatives</button><button type="button" data-darkroom="film">Contact sheets</button><button type="button" data-darkroom="albums">Photograph albums</button><button type="button" data-darkroom="projector">Slide projector</button><button type="button" data-darkroom="loupe">Look closer</button><button type="button" data-darkroom="enlarger">Under the enlarger</button><button type="button" data-darkroom="timer">Darkroom timer</button><button type="button" data-darkroom="print0">The rose print</button><button type="button" data-darkroom="print1">The archway print</button><button type="button" data-darkroom="print2">The portrait print</button><button type="button" data-darkroom="print3">The lace print</button><button type="button" data-darkroom="rose">A little secret</button><button type="button" data-darkroom="keepsake">A portrait in a frame</button><a href="#home">Return to the manor</a></div></details>
  </div>
 </section>
-<section class="view" id="cats" hidden><div class="room-head"><div><div class="eyebrow">The creatures of the house</div><h1>The cats</h1><p>Every good library needs its keepers.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>The keepers of the library</h2><p>Photographs, introductions and tales of feline mischief to come.</p></div></section>
+<section class="view" id="cats" hidden>
+<div class="scene-header"><div class="scene-heading"><h1>The Cat Conservatory</h1><p>Every little soul is home.</p></div><div class="scene-controls">
+<a class="room-return" href="#home">← Return to the manor</a>
+<button type="button" class="scene-clues" id="cats-sound" aria-pressed="false" data-garden="cats-garden.mp3" data-purr="cats-purr.mp3" data-meow="cats-meow-1.mp3,cats-meow-2.mp3,cats-meow-3.mp3">Garden sound: off</button>
+<label class="cats-volume" id="cats-volume" hidden>Volume <input type="range" min="0" max="100" value="38" aria-label="Conservatory garden volume"></label>
+<button type="button" class="scene-clues" id="cats-motion" aria-pressed="true">Pause motion</button>
+<button type="button" class="scene-clues" id="cats-clues" aria-pressed="false" aria-controls="cats-scene">✧ Show clues</button></div></div>
+<div class="scene-shell" id="cats-scroll" aria-label="Explore the cat conservatory"><div class="scene" id="cats-scene">
+<img class="cats-art" src="cats-room-v16.png" width="1672" height="941" alt="Nine beloved cats lounge among roses, orchids, ferns, rose velvet chairs and wicker furniture in a sunlit Victorian glass conservatory.">
+<div class="cats-sunlight" aria-hidden="true"></div>
+<button type="button" class="hotspot" data-cats="raven" aria-label="Raven" style="--x:16.90%;--y:61.11%;--w:19.44%;--h:47.82%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Raven</span></button>
+<button type="button" class="hotspot" data-cats="max" aria-label="Max" style="--x:17.79%;--y:28.16%;--w:9.27%;--h:20.19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Max</span></button>
+<button type="button" class="hotspot" data-cats="darkie" aria-label="Darkie" style="--x:37.17%;--y:47.08%;--w:20.63%;--h:28.06%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Darkie</span></button>
+<button type="button" class="hotspot" data-cats="dandi" aria-label="Dandi Lion" style="--x:68.63%;--y:41.39%;--w:15.13%;--h:16.90%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Dandi Lion</span></button>
+<button type="button" class="hotspot" data-cats="zoey" aria-label="Zoey" style="--x:71.05%;--y:59.83%;--w:12.80%;--h:14.88%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Zoey</span></button>
+<button type="button" class="hotspot" data-cats="window" aria-label="The windowsill cat" style="--x:81.16%;--y:26.51%;--w:14.00%;--h:23.49%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The windowsill cat</span></button>
+<button type="button" class="hotspot" data-cats="rug" aria-label="The little black kitten" style="--x:60.41%;--y:65.41%;--w:10.77%;--h:32.20%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The little black kitten</span></button>
+<button type="button" class="hotspot" data-cats="planter" aria-label="The kitten by the planter" style="--x:86.15%;--y:55.37%;--w:8.43%;--h:26.57%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The kitten by the planter</span></button>
+<button type="button" class="hotspot" data-cats="sleeping" aria-label="The sleeping kitten" style="--x:85.20%;--y:83.58%;--w:27.45%;--h:29.86%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The sleeping kitten</span></button>
+<button type="button" class="hotspot" data-cats="toys" aria-label="Toy basket" style="--x:80.56%;--y:65.46%;--w:11.24%;--h:17.00%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Toy basket</span></button>
+<button type="button" class="hotspot" data-cats="figurine" aria-label="Little orange cat" style="--x:14.86%;--y:13.66%;--w:4.72%;--h:6.91%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Little orange cat</span></button>
+<button type="button" class="hotspot" data-cats="butterfly" aria-label="Butterfly outside" style="--x:93.99%;--y:13.50%;--w:4.49%;--h:6.38%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Butterfly outside</span></button>
+</div></div>
+<div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">The Cat Conservatory</span><span class="scene-signature-sub">Always a little more room in the sunlight.</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Conservatory directory</summary><div class="directory-links">
+<button type="button" data-cats="raven">Raven</button><button type="button" data-cats="max">Max</button><button type="button" data-cats="darkie">Darkie</button><button type="button" data-cats="dandi">Dandi Lion</button><button type="button" data-cats="zoey">Zoey</button><button type="button" data-cats="window">The windowsill cat</button><button type="button" data-cats="rug">The little black kitten</button><button type="button" data-cats="planter">The kitten by the planter</button><button type="button" data-cats="sleeping">The sleeping kitten</button><button type="button" data-cats="toys">Toy basket</button><button type="button" data-cats="figurine">Little orange cat</button><button type="button" data-cats="butterfly">Butterfly outside</button><a href="#ellie">Visit Ellie</a><a href="#home">Return to the manor</a></div></details></div>
+</section>
 
 <section class="view" id="writing" hidden>
  <div class="scene-header">
@@ -615,7 +641,7 @@ function route(focus=true){
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
  document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -781,6 +807,8 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="design.js?v=13.2"></script>
 <dialog id="sacred-dialog" aria-labelledby="sacred-title"><button class="close" type="button" id="sacred-close" aria-label="Close altar experience">×</button><h2 id="sacred-title"></h2><div id="sacred-content"></div></dialog>
 <script src="sacred.js?v=15.1"></script>
-<script src="entrance.js?v=15.1"></script>
+<dialog id="cats-dialog" aria-labelledby="cats-title"><button class="close" type="button" id="cats-close" aria-label="Close cat experience">×</button><h2 id="cats-title"></h2><div id="cats-content"></div></dialog>
+<script src="cats.js?v=16.1"></script>
+<script src="entrance.js?v=16"></script>
 </body>
 </html>

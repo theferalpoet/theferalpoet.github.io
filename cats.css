@@ -1,0 +1,32 @@
+/* The Cat Conservatory */
+.site.is-home #cats{min-height:100svh;position:relative;isolation:isolate;background:#3b4534}
+.site.is-home #cats:before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#1f321c45,#34271b85),url("cats-room-v16.png") center/cover;filter:blur(22px) brightness(.78)}
+.site.is-home #cats-scene{width:min(100vw,177.68svh);height:auto;aspect-ratio:1672/941;display:block}
+.site.is-home #cats-scene>.cats-art{display:block;width:100%;height:auto;max-height:none}
+#cats .scene-controls{gap:6px;justify-content:flex-end;flex-wrap:wrap}
+#cats-scene .hotspot{z-index:3;background:transparent;border:0;padding:0}
+#cats-scene .hotspot:hover,#cats-scene .hotspot:focus-visible{z-index:4}
+#cats-scene .hotspot-label{max-width:155px;white-space:normal;text-align:center}
+.cats-sunlight{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 21% 15% at 66% 69%,#fff0c040,transparent 100%),radial-gradient(ellipse 23% 24% at 79% 15%,#fff0c025,transparent 95%);animation:cats-light 10s ease-in-out infinite alternate}
+@keyframes cats-light{0%,100%{opacity:.2}45%{opacity:.65}70%{opacity:.35}}
+.motion-paused .cats-sunlight,.motion-paused .cats-butterfly{animation:none}
+.cats-volume{display:flex;align-items:center;gap:7px;color:#f5e7d1;font-size:.78rem;white-space:nowrap}.cats-volume[hidden]{display:none}.cats-volume input{width:75px;accent-color:#b3a078}
+#cats-dialog{width:min(92vw,760px);max-height:90svh;overflow:auto;padding:25px;background:#f4eadc;color:#3f4431;border:2px solid #9a8758;box-shadow:0 18px 65px #121e11b0}
+#cats-dialog h2{font-size:clamp(25px,4vw,34px);font-weight:normal;margin:0 0 12px;padding-right:32px;color:#414d34}
+#cats-dialog h3{font:normal 21px Georgia,serif;color:#4b503a;margin:18px 0 4px}
+#cats-dialog p{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#cats-dialog .close{color:#4b503a;border-color:#99895e;background:#f4eadc}
+#cats-dialog button:not(.close){border:1px solid #797957;border-radius:4px;background:#e5dec8;color:#37422c;padding:9px 15px;font:600 14px Georgia,serif;cursor:pointer}
+#cats-dialog button:hover:not(.close){background:#d7ceb6}
+#cats-dialog button:disabled{opacity:.6;cursor:default}
+#cats-dialog [hidden]{display:none!important}
+.cats-crop{position:relative;overflow:hidden;max-width:100%;margin:0 auto 14px;border:1px solid #b49f78;border-radius:4px;background:#d9c4a9}
+.cats-crop img{position:absolute;display:block;max-width:none;max-height:none;height:auto}
+.cats-photo{display:block;max-width:100%;max-height:340px;object-fit:contain;margin:10px auto;border:1px solid #b49f78;border-radius:4px}
+.cats-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.cats-status{font-size:.9rem;color:#566344}
+.cats-butterfly-stage{position:relative;height:110px;overflow:hidden;background:radial-gradient(ellipse at center,#faf1c4,#dae4c1);border-radius:5px}
+.cats-butterfly{position:absolute;left:45%;top:34%;font-size:30px;animation:cats-flight 7s ease-in-out infinite alternate}
+@keyframes cats-flight{0%{transform:translate(-85px,15px) rotate(-12deg)}40%{transform:translate(22px,-20px) rotate(10deg)}100%{transform:translate(85px,14px) rotate(-10deg)}}
+@media(max-width:780px){.site.is-home #cats-scene{width:max(100vw,177.68svh);min-width:100%}.site.is-home #cats .scene-shell{overflow-x:auto;max-width:100vw}.site.is-home #cats .scene-scroll-hint{display:block}}
+@media(prefers-reduced-motion:reduce){.cats-sunlight,.cats-butterfly{animation:none!important}}

@@ -1,0 +1,145 @@
+{
+  "cats": [
+    {
+      "id": "raven",
+      "name": "Raven",
+      "description": "Tuxedo with big, bright eyes; Max’s mother.",
+      "journey": "",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        120,
+        350,
+        325,
+        450
+      ]
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "description": "Raven’s son, my baby. A tuxedo with a little uneven white marking on his face.",
+      "journey": "Max went missing. Here in Rosewood Manor, he is safely home.",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        220,
+        170,
+        155,
+        190
+      ]
+    },
+    {
+      "id": "darkie",
+      "name": "Darkie",
+      "description": "Brown tabby with an extra thumb.",
+      "journey": "",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        449,
+        311,
+        345,
+        264
+      ]
+    },
+    {
+      "id": "dandi",
+      "name": "Dandi Lion",
+      "description": "Long-haired tabby with a white chest and white paws.",
+      "journey": "Dandi Lion passed away a few years ago. Here, he still has a favorite sunny spot.",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        1021,
+        310,
+        253,
+        159
+      ]
+    },
+    {
+      "id": "zoey",
+      "name": "Zoey",
+      "description": "Grey-and-white cat.",
+      "journey": "Zoey passed away about two years before this room was created. Here, she is forever enjoying the sunshine.",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        1081,
+        493,
+        214,
+        140
+      ]
+    },
+    {
+      "id": "window",
+      "name": "The windowsill cat",
+      "description": "An all-black cat with a half-length tail, about two years old in December 2026.",
+      "journey": "",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        1240,
+        139,
+        234,
+        221
+      ]
+    },
+    {
+      "id": "rug",
+      "name": "The little black kitten",
+      "description": "One of the three black kittens. About eight months old in December 2026.",
+      "journey": "",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        920,
+        464,
+        180,
+        303
+      ]
+    },
+    {
+      "id": "planter",
+      "name": "The kitten by the planter",
+      "description": "One of the three black kittens. About eight months old in December 2026.",
+      "journey": "",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        1370,
+        396,
+        141,
+        250
+      ]
+    },
+    {
+      "id": "sleeping",
+      "name": "The sleeping kitten",
+      "description": "An all-black young cat with a full-length tail.",
+      "journey": "",
+      "arrival": "",
+      "memories": "",
+      "photos": [],
+      "crop": [
+        1195,
+        646,
+        459,
+        281
+      ]
+    }
+  ],
+  "objects": {
+    "toys": "The little treasures of the conservatory. A feather, a ball of yarn, and whatever the cats have decided belongs to them today.",
+    "figurine": "A little orange cat, tucked away in a corner of the room. Orange cats have always held a very special place in my heart.",
+    "butterfly": "A tiny visitor to the garden. A moment of quiet observation, from the other side of the glass."
+  },
+  "audio": {}
+}

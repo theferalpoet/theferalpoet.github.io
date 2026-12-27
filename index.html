@@ -111,9 +111,8 @@ body:has(.site.is-home){margin:0;background:#130e0b}
 /* Season artwork is clipped to the window, preserving the personal room pixel-for-pixel outside it. */
 .site.is-home .scene .season-layer{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;pointer-events:none;z-index:0;clip-path:polygon(15.4% 0%,37.4% 0%,37.4% 42.2%,31.2% 42.2%,31.2% 45.2%,20.4% 45.2%,20.4% 48.5%,19.8% 48.5%,19.8% 40.2%,15.4% 40.2%)}
 .site.is-home .scene .season-layer[hidden]{display:none!important}
-/* Reuse the approved garden artwork inside the existing oval frame, without
-   changing the original Home artwork or the seasonal window overlays. */
-#room-scene .garden-miniature{position:absolute;left:91.35%;top:28.65%;width:2.75%;height:7.05%;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(120deg,#a77b3b30,#21190e20 55%,#1c140a4d),url("garden-summer-v19.png") 72% center/auto 100% no-repeat;box-shadow:inset 0 0 5px 2px #211709b0;filter:saturate(.76) brightness(.87);pointer-events:none;z-index:0}
+/* Antique miniature inside the original gilt frame. */
+#room-scene .garden-miniature{position:absolute;left:91.35%;top:28.65%;width:2.75%;height:7.05%;transform:translate(-50%,-50%);border-radius:50%;background:url("home-garden-miniature-v20.jpg") center/cover no-repeat;box-shadow:inset 0 0 4px 1px #211709a0;filter:brightness(.90);pointer-events:none;z-index:0}
 .hotspot{z-index:1}
 .hotspot:hover,.hotspot:focus-visible{z-index:4}
 
@@ -262,6 +261,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="beyond.css?v=17">
 <link rel="stylesheet" href="guestbook.css?v=18">
 <link rel="stylesheet" href="garden.css?v=19.1">
+<link rel="stylesheet" href="kitchen.css?v=20.1">
 </head>
 <body>
 <div class="site">
@@ -654,7 +654,35 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="secret" hidden><div class="room-head"><div><div class="eyebrow">For curious souls</div><h1>A hidden compartment</h1><p>Well, hello there. Not everyone thinks to look in the drawer.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>Something tucked away</h2><p>A folded little letter, waiting for someone to find it.</p><button type="button" class="btn btn-dark" id="open-letter" aria-controls="secret-letter" aria-expanded="false">Unfold the letter</button><article id="secret-letter" class="secret-letter" hidden><h2>Dear curious soul,</h2><p>May you always notice the things others walk past, and may the world never run out of small wonders to offer you.</p><p>With a little magic,</p><p><em>The Feral Poet</em></p></article></div></section>
 
 <section class="view" id="currently" hidden><div class="room-head"><div><div class="eyebrow">In this chapter</div><h1>Currently</h1><p>A little snapshot of life right now.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><div class="content-card"><h2>Reading</h2><p>To be updated.</p></div><div class="content-card"><h2>Making</h2><p>To be updated.</p></div><div class="content-card"><h2>Listening</h2><p>To be updated.</p></div><div class="content-card"><h2>Thinking about</h2><p>To be updated.</p></div></div></section>
-<section class="view" id="kitchen" hidden><div class="room-head"><div><div class="eyebrow">A little taste of home</div><h1>The Kitchen</h1><p>Recipes, little rituals, and the comforts of home.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><p>The kitchen is still being put together. Come back soon for something delicious.</p></div></section>
+<section class="view" id="kitchen" hidden>
+<div class="scene-header"><div class="scene-heading"><h1>The Kitchen</h1><p>A little taste of home.</p></div><div class="scene-controls">
+<a class="room-return" href="#home">← Return to the manor</a>
+<button class="scene-clues" type="button" id="kitchen-radio-power" aria-pressed="false">Radio: pending</button>
+<button class="scene-clues" type="button" id="kitchen-tune">Tune radio</button><label class="kitchen-volume" id="kitchen-radio-volume" hidden>Radio <input aria-label="Radio volume" type="range" min="0" max="100" value="28"></label>
+<button class="scene-clues" type="button" id="kitchen-sounds" aria-pressed="false">Kitchen sounds: off</button><label class="kitchen-volume" id="kitchen-effects-volume" hidden>Sounds <input aria-label="Kitchen sound volume" type="range" min="0" max="100" value="40"></label>
+<button class="scene-clues" type="button" id="kitchen-motion" aria-pressed="true">Pause motion</button><button class="scene-clues" type="button" id="kitchen-clues" aria-pressed="false" aria-controls="kitchen-scene">✧ Show clues</button></div></div>
+<div class="scene-shell" aria-label="Explore the illustrated cottage kitchen"><div class="scene" id="kitchen-scene">
+<img class="kitchen-art" src="kitchen-room-v20.png" alt="A warm cottage kitchen with four wooden chairs at a round table, stained-glass rose window, vintage radio, cookbook, teapot, cream refrigerator and a sleeping black cat." width="1672" height="941">
+<div class="kitchen-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+<button type="button" class="hotspot" data-kitchen="radio" aria-label="The vintage radio" style="--x:29.8%;--y:44.7%;--w:9%;--h:8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The vintage radio</span></button>
+<button type="button" class="hotspot" data-kitchen="book" aria-label="The family cookbook" style="--x:47.7%;--y:68.3%;--w:13%;--h:7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The family cookbook</span></button>
+<button type="button" class="hotspot" data-kitchen="cards" aria-label="From Your Kitchen to Mine" style="--x:53.7%;--y:61.2%;--w:6.4%;--h:8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">From Your Kitchen to Mine</span></button>
+<button type="button" class="hotspot" data-kitchen="tea" aria-label="Brew a cup of tea" style="--x:61.6%;--y:61.5%;--w:9%;--h:10%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Brew a cup of tea</span></button>
+<button type="button" class="hotspot" data-kitchen="bread" aria-label="A taste of home" style="--x:38.3%;--y:63.8%;--w:8%;--h:8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A taste of home</span></button>
+<button type="button" class="hotspot" data-kitchen="stove" aria-label="Something simmering" style="--x:13.7%;--y:50%;--w:6%;--h:9%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Something simmering</span></button>
+<button type="button" class="hotspot" data-kitchen="kettle" aria-label="The kettle" style="--x:8%;--y:50%;--w:5.5%;--h:10%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The kettle</span></button>
+<button type="button" class="hotspot" data-kitchen="herbs" aria-label="Herbs from the garden" style="--x:70.9%;--y:42.7%;--w:9%;--h:12%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Herbs from the garden</span></button>
+<button type="button" class="hotspot" data-kitchen="pantry" aria-label="The pantry shelves" style="--x:75.2%;--y:28.6%;--w:12%;--h:10%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The pantry shelves</span></button>
+<button type="button" class="hotspot" data-kitchen="china" aria-label="The heirloom china" style="--x:25.9%;--y:21.2%;--w:12%;--h:14%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The heirloom china</span></button>
+<button type="button" class="hotspot" data-kitchen="fridge" aria-label="Play with fridge magnets" style="--x:91.9%;--y:58.4%;--w:10.6%;--h:57%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Play with fridge magnets</span></button>
+<button type="button" class="hotspot" data-kitchen="cat" aria-label="A sleeping companion" style="--x:79.2%;--y:46.3%;--w:8.5%;--h:8%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A sleeping companion</span></button>
+<button type="button" class="hotspot" data-kitchen="window" aria-label="The stained-glass window" style="--x:52.5%;--y:25%;--w:19%;--h:29%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The stained-glass window</span></button>
+<button type="button" class="hotspot" data-kitchen="butterflies" aria-label="A little flutter of whimsy" style="--x:73.3%;--y:7.6%;--w:5%;--h:7%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A little flutter of whimsy</span></button>
+<button type="button" class="hotspot kitchen-secret" data-kitchen="drawer" aria-label="A hidden junk drawer" style="--x:29.2%;--y:54%;--w:10%;--h:5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A hidden junk drawer</span></button>
+</div></div>
+<div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">The Kitchen</span><span class="scene-signature-sub">A little taste of home.</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Kitchen directory</summary><div class="directory-links"><button type="button" data-kitchen="radio">The vintage radio</button><button type="button" data-kitchen="book">The family cookbook</button><button type="button" data-kitchen="cards">From Your Kitchen to Mine</button><button type="button" data-kitchen="tea">Brew a cup of tea</button><button type="button" data-kitchen="bread">A taste of home</button><button type="button" data-kitchen="stove">Something simmering</button><button type="button" data-kitchen="kettle">The kettle</button><button type="button" data-kitchen="herbs">Herbs from the garden</button><button type="button" data-kitchen="pantry">The pantry shelves</button><button type="button" data-kitchen="china">The heirloom china</button><button type="button" data-kitchen="fridge">Play with fridge magnets</button><button type="button" data-kitchen="cat">A sleeping companion</button><button type="button" data-kitchen="window">The stained-glass window</button><button type="button" data-kitchen="butterflies">A little flutter of whimsy</button><a href="#home">Return to the manor</a></div></details></div>
+<dialog id="kitchen-dialog" aria-labelledby="kitchen-title"><button type="button" class="close" id="kitchen-close" aria-label="Close kitchen discovery">×</button><h2 id="kitchen-title"></h2><div id="kitchen-content"></div></dialog>
+</section>
 <section class="view" id="garden" hidden>
 <div class="scene-header"><div class="scene-heading"><h1>The Secret Garden</h1><p>Here, I am not finished. Here, I am still becoming.</p></div><div class="scene-controls">
 <a class="room-return" href="#home">← Return to the manor</a>
@@ -727,7 +755,7 @@ function route(focus=true){
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
  document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook","garden"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook","garden","kitchen"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -890,6 +918,7 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="guestbook.js?v=18"></script>
 <dialog id="garden-dialog" aria-labelledby="garden-title"><button class="close" type="button" id="garden-close" aria-label="Close garden experience">×</button><h2 id="garden-title"></h2><div id="garden-content"></div></dialog>
 <script src="garden.js?v=19.1"></script>
-<script src="entrance.js?v=19"></script>
+<script src="kitchen.js?v=20.1"></script>
+<script src="entrance.js?v=20"></script>
 </body>
 </html>

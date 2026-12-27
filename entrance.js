@@ -67,7 +67,7 @@ knocker.onclick=knock;knockButton.onclick=knock;enterButton.onclick=enter;
 // remembered for this visit, and browsers may still require a local gesture.
 const soundControls={
  gallery:["atelier-sound"],writing:["writing-sound"],music:["listening-fire-sound","listening-jazz-sound"],
- photography:["darkroom-effects-auto","darkroom-music-auto"],design:["design-music-auto"],sacred:["sacred-music"],cats:["cats-sound"],beyond:["beyond-music","beyond-sound"],guestbook:["guest-music","guest-effects"],garden:["garden-music","garden-sound"]
+ photography:["darkroom-effects-auto","darkroom-music-auto"],design:["design-music-auto"],sacred:["sacred-music"],cats:["cats-sound"],beyond:["beyond-music","beyond-sound"],guestbook:["guest-music","guest-effects"],garden:["garden-music","garden-sound"],kitchen:["kitchen-radio-power","kitchen-sounds"]
 };
 const dark=by("darkroom-audio-controls")?.querySelectorAll("button")||[];
 if(dark[0])dark[0].id="darkroom-effects-auto";if(dark[1])dark[1].id="darkroom-music-auto";

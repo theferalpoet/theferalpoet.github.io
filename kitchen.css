@@ -1,0 +1,49 @@
+.site.is-home #kitchen{min-height:100svh;position:relative;isolation:isolate;background:#30231a}
+.site.is-home #kitchen:before{content:"";position:absolute;inset:-30px;z-index:-1;background:url("kitchen-room-v20.png") center/cover;filter:blur(26px) brightness(.55)}
+.site.is-home #kitchen-scene{width:min(100vw,177.68svh);height:auto;aspect-ratio:1672/941;display:block}
+.site.is-home #kitchen-scene>.kitchen-art{width:100%;height:auto;max-height:none}
+#kitchen-scene .hotspot{border:0;background:transparent;padding:0;z-index:3}#kitchen-scene .hotspot:hover,#kitchen-scene .hotspot:focus-visible{z-index:4}
+#kitchen-scene .hotspot-label{max-width:155px;white-space:normal;text-align:center}
+#kitchen-scene [data-kitchen="fridge"] .hotspot-label{left:45%;bottom:15%;transform:translate(-60%,0)}
+#kitchen-scene .kitchen-secret .hotspot-dot,#kitchen-scene .kitchen-secret:before,#kitchen-scene .kitchen-secret .hotspot-label{opacity:0}
+#kitchen-scene .kitchen-secret:hover:before,#kitchen-scene .kitchen-secret:focus-visible:before,#kitchen-scene .kitchen-secret:hover .hotspot-label,#kitchen-scene .kitchen-secret:focus-visible .hotspot-label{opacity:1}
+.kitchen-volume{display:flex;align-items:center;gap:4px;font:12px var(--sans);color:#f8ead3}.kitchen-volume[hidden]{display:none}.kitchen-volume input{width:60px;accent-color:#c8a56c}
+.kitchen-steam{position:absolute;left:11.5%;top:37%;width:5%;height:12%;pointer-events:none;z-index:2;overflow:hidden}
+.kitchen-steam i{position:absolute;bottom:0;left:40%;width:20%;height:42%;border-radius:50%;background:#fff3df;filter:blur(6px);animation:kitchen-steam 4s ease-out infinite;opacity:0}
+.kitchen-steam i:nth-child(2){left:60%;animation-delay:1.3s}.kitchen-steam i:nth-child(3){left:22%;animation-delay:2.6s}
+@keyframes kitchen-steam{0%{opacity:0;transform:translate(0,10px) scale(.5)}30%{opacity:.24}100%{opacity:0;transform:translate(8px,-65px) scale(1.5)}}
+.motion-paused .kitchen-steam{display:none}
+#kitchen-dialog{width:min(93vw,760px);max-height:92svh;overflow:auto;background:#f4e8d3;color:#493829;border:2px solid #a2875e;padding:clamp(15px,3vw,28px);box-shadow:0 18px 65px #211509c0}
+#kitchen-dialog h2{font:normal clamp(25px,4vw,35px) Georgia,serif;color:#623d35;padding-right:30px;margin:0 0 12px}
+#kitchen-dialog h3{font:normal 22px Georgia,serif;color:#623d35}#kitchen-dialog p{line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#kitchen-dialog button:not(.close):not(.kitchen-magnet){background:#e8d6bb;border:1px solid #ae9270;color:#493829;border-radius:4px;padding:9px 13px;font:600 14px Georgia,serif;cursor:pointer}
+#kitchen-dialog button:disabled{opacity:.5;cursor:default}
+#kitchen-dialog button[aria-pressed="true"]{background:#69704c;color:#fff8e5}
+#kitchen-dialog label{display:grid;gap:5px;margin:8px 0}#kitchen-dialog input:not([type=checkbox]),#kitchen-dialog textarea,#kitchen-dialog select{width:100%;padding:9px;border:1px solid #a99578;background:#fff9ed;color:#493829;border-radius:4px;font:inherit;box-sizing:border-box}
+#kitchen-dialog .kitchen-consent{display:flex;align-items:flex-start;gap:8px}
+.kitchen-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.kitchen-crop{position:relative;overflow:hidden;margin:0 auto 12px;max-width:100%;border:1px solid #aa8f69;border-radius:4px}
+.kitchen-crop img{position:absolute;display:block;max-width:none;max-height:none;height:auto}
+.kitchen-note{font-size:.9rem;color:#6c5744}.kitchen-recipe{background:#fff8e8;padding:16px;margin:12px 0;border:1px solid #c1a780;box-shadow:2px 3px 5px #7e593320}
+.kitchen-recipe img,.kitchen-preview{display:block;max-width:100%;max-height:300px;margin:8px auto;border:6px solid #fffdf5;box-shadow:0 2px 5px #3b302c50}
+.kitchen-radio{background:linear-gradient(115deg,#724b2b,#3d271a);color:#ffecd1;border:3px double #b18a51;border-radius:18px;padding:18px;text-align:center;box-shadow:inset 0 0 12px #1f1409}
+.kitchen-radio-display{padding:10px;background:#2e281d;border:2px inset #b29969;color:#ffe4a2;letter-spacing:.06em}
+.kitchen-radio .kitchen-actions{justify-content:center}.kitchen-radio input{accent-color:#caa75d}
+.kitchen-fridge{position:relative;max-width:320px;width:100%;aspect-ratio:245/635;background:url("kitchen-room-v20.png") 98.1% 76.8%/682.45% 148.19% no-repeat;border:4px solid #94795c;border-radius:22px;box-shadow:inset 0 0 12px #68482455,0 6px 15px #53402b40;margin:12px auto;overflow:hidden}
+.kitchen-magnet{position:absolute;transform:translate(-50%,-50%);background:#f9df9f;border:2px solid #91653e;border-radius:7px;box-shadow:2px 3px 4px #452c2399;width:42px;height:42px;font:24px Georgia,serif;cursor:grab;touch-action:none;padding:0;color:#793e35}
+.kitchen-magnet:active{cursor:grabbing}.kitchen-magnet:focus-visible{outline:3px solid #783b35;outline-offset:2px}
+.kitchen-drawer{background:#aa7848;padding:11px;box-shadow:inset 0 0 10px #563919;border-radius:5px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kitchen-drawer button{min-height:70px}
+@media(max-width:700px) and (orientation:portrait){.site.is-home #kitchen-scene{width:177.68svh;min-width:100%;height:100svh}.site.is-home #kitchen-scene>.kitchen-art{width:100%;height:100%;object-fit:contain}.site.is-home #kitchen .scene-header{padding:8px}.site.is-home #kitchen .scene-controls{gap:4px}.site.is-home #kitchen .scene-controls button,.site.is-home #kitchen .room-return{font-size:10px;padding:7px}}
+@media(prefers-reduced-motion:reduce){.kitchen-steam{display:none}}
+
+#kitchen-dialog.kitchen-drawer-open{width:min(95vw,1050px)}
+.kitchen-drawer-scroll{overflow-x:auto;border:2px solid #9a784e;background:#614326;scrollbar-color:#b4946c #4b3523}
+.kitchen-drawer-board{position:relative;width:100%;min-width:650px;aspect-ratio:1672/941}
+.kitchen-drawer-board img{display:block;width:100%;height:auto}
+#kitchen-dialog .kitchen-drawer-board .kitchen-drawer-spot{position:absolute;transform:translate(-50%,-50%);background:transparent;border:1px solid transparent;box-shadow:none;border-radius:12px;padding:0;outline-offset:2px}
+#kitchen-dialog .kitchen-drawer-board .kitchen-drawer-spot:hover,#kitchen-dialog .kitchen-drawer-board .kitchen-drawer-spot:focus-visible,#kitchen-dialog .kitchen-drawer-board .kitchen-drawer-spot[aria-pressed="true"]{border-color:#fae6ae;background:#ffe3a91a;box-shadow:inset 0 0 14px #ffedac66,0 0 7px #422a1e}
+.kitchen-drawer-story{padding:12px 16px;background:#fff7e5;border:1px solid #c7ae88;min-height:90px;margin-top:8px}
+.kitchen-drawer-story h3{margin:4px 0 6px}
+
+.kitchen-drawer-hint{display:none}@media(max-width:720px){.kitchen-drawer-hint{display:block}}

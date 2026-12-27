@@ -1,0 +1,110 @@
+{
+  "audio": {
+    "oldies": [
+      {
+        "title": "Moonlight Serenade",
+        "artist": "Playlistsons",
+        "src": "kitchen-oldies-1.mp3"
+      },
+      {
+        "title": "Broken Hearts and Blue Moons",
+        "artist": "kaazoom",
+        "src": "kitchen-oldies-2.mp3"
+      }
+    ],
+    "country": [
+      {
+        "title": "The Stars Still Shine for You",
+        "artist": "drubaldo",
+        "src": "kitchen-country-1.mp3"
+      },
+      {
+        "title": "Whiskey and Wildflowers",
+        "artist": "lokenwarrior",
+        "src": "kitchen-country-2.mp3"
+      }
+    ],
+    "simmer": "kitchen-simmer.mp3",
+    "pour": "kitchen-pour.mp3",
+    "kettle": "kitchen-kettle.mp3",
+    "drawer": "kitchen-drawer.mp3",
+    "page": "guestbook-page.mp3",
+    "purr": "cats-purr.mp3"
+  },
+  "acceptCommunityRecipes": false,
+  "recipes": [],
+  "heirlooms": [],
+  "herbs": [],
+  "drawer": [
+    {
+      "id": "candles",
+      "title": "Four birthday candles",
+      "text": "Four little lights, for four women who have shared a kitchen table. May there always be something worth celebrating."
+    },
+    {
+      "id": "key",
+      "title": "The mystery key",
+      "text": "Every junk drawer has one. It must have opened something once. What do you suppose it might open now?"
+    },
+    {
+      "id": "recipe",
+      "title": "A stack of old recipe cards",
+      "text": "A splash of flour, a smudge of butter, a recipe that has been made and made again. The best recipes carry the evidence of being loved."
+    },
+    {
+      "id": "tape",
+      "title": "The floral measuring tape",
+      "text": "For measuring fabric, hems, and all the things a woman decides she can make herself."
+    },
+    {
+      "id": "buttons",
+      "title": "The stray buttons",
+      "text": "Saved for a future mending project, just in case. There is always another thing waiting to be given a second life."
+    },
+    {
+      "id": "ties",
+      "title": "Rubber bands and twist ties",
+      "text": "The little things nobody buys on purpose but somehow every kitchen drawer has in abundance."
+    },
+    {
+      "id": "twine",
+      "title": "A spool of twine",
+      "text": "Tie a parcel, bind some herbs, wrap a little gift. Even the smallest things can be made beautiful."
+    },
+    {
+      "id": "list",
+      "title": "A grocery list",
+      "text": "Milk, bread, something for dinner, and probably the one thing that was forgotten. The poetry of ordinary life."
+    },
+    {
+      "id": "spoon",
+      "title": "The mismatched spoon",
+      "text": "A spoon that belongs to no matching set, yet somehow remains a perfectly good spoon."
+    },
+    {
+      "id": "butterfly",
+      "title": "A little butterfly magnet",
+      "text": "A tiny reminder of how lovely it is to become something new."
+    },
+    {
+      "id": "note",
+      "title": "A note tucked away",
+      "text": "May your table always have room for the people you love."
+    },
+    {
+      "id": "cat-charm",
+      "title": "A tiny black cat",
+      "text": "Even in the junk drawer, there is a little feline guardian. A reminder that home is always better with cats."
+    },
+    {
+      "id": "tools",
+      "title": "A screwdriver and spare batteries",
+      "text": "The tools of a woman who cannot resist fixing things herself. Eventually, the right batteries and the right screw will turn up."
+    },
+    {
+      "id": "coin",
+      "title": "A forgotten coin",
+      "text": "Perhaps there is a wish waiting for you in the garden."
+    }
+  ]
+}

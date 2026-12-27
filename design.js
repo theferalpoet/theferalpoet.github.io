@@ -5,12 +5,14 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefine
 const button=(label,fn,cls)=>{const b=el("button",label,cls);b.type="button";b.onclick=fn;return b};
 const para=(parent,text,cls)=>{if(text)parent.append(el("p",text,cls))};
 const apps=[
+ {id:"manorproject",name:"Rosewood Manor",glyph:"R",style:"app rose"},
  {id:"digital",name:"Digital Art",glyph:"✿",style:"folder rose",description:"Illustrations, digital paintings and visual experiments."},
  {id:"graphic",name:"Graphic Design",glyph:"A",style:"folder",description:"Branding, typography, editorial design and other graphic work."},
  {id:"photoshop",name:"Photo Editing",glyph:"◐",style:"folder violet",description:"Image manipulation, compositing and before-and-after studies."},
  {id:"learning",name:"Learning Design",glyph:"L",style:"folder olive",description:"Learning experiences, instructional design and educational projects."},
  {id:"interactive",name:"Interactive Projects",glyph:"✦",style:"folder rose",description:"Interactive worlds, experiences and playful experiments."},
  {id:"progress",name:"Works in Progress",glyph:"…",style:"folder",description:"Sketches, beginnings, unfinished ideas and future projects."},
+ {id:"reel",name:"Studio Reel",glyph:"▷",style:"app violet"},
  {id:"notes",name:"Sticky Notes",glyph:"≋",style:"note"},
  {id:"wallpaper",name:"Wallpapers",glyph:"❋",style:"app olive"},
  {id:"trash",name:"Trash",glyph:"×",style:"trash"},
@@ -26,6 +28,7 @@ const presets=[
 ];
 const defaults={projects:[],wallpapers:[],notes:[{text:"Make something beautiful today.",color:"rose"},{text:"A little moonbeam keeps a secret.",color:"cream"}],secretTitle:"A little moonbeam",secretText:"Curiosity is a little form of magic.",trash:[]};
 let data=defaults,loaded=false,failed=false,secret=false,wallpaperId="rosewood",customWall=null,customUrl="",positions={},notes=[],notesEdited=false,stack=10,active=null;
+let workspaceOffered=false;
 const instances=new Map(),iconsById=new Map(),appBy=id=>apps.find(a=>a.id===id);
 const KEY="rosewood-design-desktop-v1";
 function readLocal(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch{return {}}}
@@ -61,20 +64,20 @@ launcher.onclick=()=>toggleLauncher(launch.hidden);
 desktop.addEventListener("pointerdown",e=>{if(!launch.hidden&&!launch.contains(e.target)&&!launcher.contains(e.target))toggleLauncher(false)});
 desktop.addEventListener("keydown",e=>{if(e.key==="Escape"&&!launch.hidden){toggleLauncher(false);launcher.focus()}});
 function activate(id,focus=false){const item=instances.get(id);if(!item)return;item.node.hidden=false;item.minimized=false;active=id;item.node.style.zIndex=String(++stack);for(const [k,v] of instances)v.node.classList.toggle("active",k===id);renderTasks();if(focus)item.node.focus({preventScroll:true})}
-function minimize(id){const itm=instances.get(id);if(!itm)return;itm.minimized=true;itm.node.hidden=true;if(active===id){active=null;topWindow()}renderTasks();tasks.querySelector('[data-task="'+id+'"]')?.focus()}
-function closeWindow(id){const itm=instances.get(id);if(!itm)return;itm.node.remove();instances.delete(id);if(active===id){active=null;topWindow()}renderTasks();iconsById.get(id)?.focus({preventScroll:true})}
+function minimize(id){const itm=instances.get(id);if(!itm)return;itm.cleanup?.();itm.minimized=true;itm.node.hidden=true;if(active===id){active=null;topWindow()}renderTasks();tasks.querySelector('[data-task="'+id+'"]')?.focus()}
+function closeWindow(id){const itm=instances.get(id);if(!itm)return;itm.cleanup?.();itm.node.remove();instances.delete(id);if(active===id){active=null;topWindow()}renderTasks();iconsById.get(id)?.focus({preventScroll:true})}
 function topWindow(){const list=[...instances.entries()].filter(([,r])=>!r.minimized).sort((a,b)=>Number(b[1].node.style.zIndex)-Number(a[1].node.style.zIndex));if(list.length)activate(list[0][0])}
 function renderTasks(){tasks.replaceChildren();for(const [id,w] of instances){const b=button(appBy(id).name,()=>{if(active===id&&!w.minimized)minimize(id);else activate(id,true)},w.minimized?"minimized":"");b.dataset.task=id;b.setAttribute("aria-pressed",String(active===id&&!w.minimized));b.setAttribute("aria-label",(w.minimized?"Restore ":"Switch to ")+appBy(id).name);tasks.append(b)}}
 function positionWindow(w,index=0){const W=surface.clientWidth,H=surface.clientHeight,width=Math.min(670,W-16),height=Math.min(536,H-14);w.style.width=Math.max(260,width)+"px";w.style.height=Math.max(220,height)+"px";w.style.left=Math.max(0,Math.min(W-width,Math.round(W*.24)+index*19))+"px";w.style.top=Math.max(0,Math.min(H-height,28+index*19))+"px"}
 function maximize(item){const w=item.node,on=!w.classList.contains("maximized");w.classList.toggle("maximized",on);item.max.setAttribute("aria-label",on?"Restore window size":"Maximize window");item.max.textContent=on?"❐":"□"}
 function moveWindow(item,bar){let drag=null;bar.addEventListener("pointerdown",e=>{if(e.button!==0||e.target.closest("button")||item.node.classList.contains("maximized")||surface.clientWidth<=700)return;const w=item.node;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:w.offsetLeft,top:w.offsetTop};bar.setPointerCapture(e.pointerId);activate(item.id)});bar.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const w=item.node;w.style.left=Math.max(0,Math.min(surface.clientWidth-w.offsetWidth,drag.left+e.clientX-drag.x))+"px";w.style.top=Math.max(0,Math.min(surface.clientHeight-w.offsetHeight,drag.top+e.clientY-drag.y))+"px"});bar.addEventListener("pointerup",()=>drag=null);bar.addEventListener("pointercancel",()=>drag=null)}
-function openApp(id){
+function openApp(id,focus=true){
  const app=appBy(id);if(!app||room.hidden||id==="secret"&&!secret)return;
- if(instances.has(id)){activate(id,true);return}
+ if(instances.has(id)){activate(id,focus);return}
  const node=el("section",undefined,"design-window"),bar=el("header",undefined,"design-titlebar"),h=el("h2",app.name),ctls=el("div",undefined,"design-window-controls"),body=el("div",undefined,"design-window-body");
  node.tabIndex=-1;node.setAttribute("role","region");node.setAttribute("aria-label",app.name+" window");
  const min=button("−",()=>minimize(id)),max=button("□",()=>maximize(item)),close=button("×",()=>closeWindow(id));min.setAttribute("aria-label","Minimize "+app.name);max.setAttribute("aria-label","Maximize window");close.setAttribute("aria-label","Close "+app.name);
- const item={id,node,body,max,minimized:false};ctls.append(min,max,close);bar.append(h,ctls);node.append(bar,body);windows.append(node);instances.set(id,item);positionWindow(node,Math.min(instances.size-1,4));node.addEventListener("pointerdown",()=>activate(id));moveWindow(item,bar);renderApp(item);activate(id,true)
+ const item={id,node,body,max,minimized:false};ctls.append(min,max,close);bar.append(h,ctls);node.append(bar,body);windows.append(node);instances.set(id,item);positionWindow(node,Math.min(instances.size-1,4));if(id==="manorproject"){body.classList.add("design-workspace-body");if(surface.clientWidth>1000){node.style.width=Math.min(790,surface.clientWidth-250)+"px";node.style.left=Math.min(Math.round(surface.clientWidth*.235),surface.clientWidth-Math.min(790,surface.clientWidth-250))+"px"}node.style.height=Math.min(590,surface.clientHeight-14)+"px"}node.addEventListener("pointerdown",()=>activate(id));moveWindow(item,bar);renderApp(item);activate(id,focus)
 }
 function safeLink(url){if(typeof url!=="string")return "";if(/^#[a-z]+(?:-[a-z]+)*$/.test(url)&&document.getElementById(url.slice(1)))return url;try{const u=new URL(url);return u.protocol==="https:"?u.href:""}catch{return ""}}
 function actionRow(parent,...nodes){const row=el("div",undefined,"design-actions");row.append(...nodes);parent.append(row);return row}
@@ -103,14 +106,62 @@ function renderWallpapers(item){
  const label=el("label","Try an image from your own device (session only)","design-file-picker"),input=el("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.onchange=()=>{const file=input.files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>12*1024*1024){announce.textContent="Choose a JPG, PNG or WebP below 12 MB.";return}if(customUrl)URL.revokeObjectURL(customUrl);customUrl=URL.createObjectURL(file);customWall={id:"custom",title:"My local wallpaper",image:customUrl,alt:"Your selected local wallpaper"};applyWallpaper("custom");renderWallpapers(item)};label.append(input);body.append(label);actionRow(body,button("Restore Rosewood wallpaper",()=>{applyWallpaper("rosewood");renderWallpapers(item)}))
 }
 function renderTrash(item){const body=item.body;body.replaceChildren();body.append(el("h2","The creative cutting room"));para(body,"Not every idea makes the final cut. Sometimes the rejected concepts tell the best stories.","design-muted");const entries=Array.isArray(data.trash)?data.trash:[];if(!entries.length)para(body,"No discarded projects have been added yet.");else for(const p of entries){const e=el("article",undefined,"design-note-row");e.append(el("h3",p.title||"An abandoned idea"));if(imageAllowed(p.image))e.append(image(p.image,p.alt||p.title,"design-feature-image"));para(e,p.description);body.append(e)}}
-function renderApp(item){if(item.id==="notes")renderNotes(item);else if(item.id==="wallpaper")renderWallpapers(item);else if(item.id==="trash")renderTrash(item);else if(item.id==="secret"){item.body.replaceChildren();item.body.append(el("h2",data.secretTitle||"A little moonbeam"));para(item.body,data.secretText)}else renderPortfolio(item);if(!loaded)para(item.body,"Loading the studio collection…","design-muted");else if(failed)para(item.body,"Could not load the personal collection. Refresh to try again.","design-muted")}
+const studies=[
+ {name:"The Darkroom",before:"design-process-darkroom.jpg",after:"darkroom-room-v12.jpg",note:"The red safelight was the starting point. Romantic wallpaper, velvet and richer textures brought an intimate, seductive atmosphere to the room.",route:"#photography"},
+ {name:"The Atelier",before:"design-process-atelier.jpg",after:"atelier-room-v9.jpg",note:"A flower garden, rainy window and a glass palette inspired by a cherished graduation gift make this a personal creative retreat.",route:"#gallery"},
+ {name:"The Listening Room",before:"design-process-listening.jpg",after:"listening-room-v11.jpg",note:"The warm leather chair and fireplace stayed. A moonlit garden, vintage music keepsakes, a saxophone and a piano photograph made the room more personal.",route:"#music"}
+];
+const palette=[["Oxblood","#65353D"],["Dusty rose","#B77C80"],["Antique brass","#C7A16B"],["Sage","#707560"],["Parchment","#F4EAD9"],["Midnight","#241C19"]];
+const reducedMotion=()=>typeof window.matchMedia==="function"&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function renderWorkspace(item){
+ const body=item.body;item.cleanup?.();body.replaceChildren();body.classList.add("design-workspace-body");
+ const brand=el("div",undefined,"design-workspace-heading");brand.append(el("div","Rosewood Manor","design-workspace-name"),el("span","Living design project","design-workspace-status"));body.append(brand);
+ const layout=el("div",undefined,"design-workspace-layout"),side=el("aside",undefined,"design-workspace-sidebar"),canvas=el("section",undefined,"design-workspace-canvas");
+ side.append(el("h3","Room studies"));const tabs=el("div",undefined,"design-study-tabs");side.append(tabs);side.append(el("h3","Color palette"));const colors=el("div",undefined,"design-swatches");
+ for(const [name,hex] of palette){const sw=el("div",undefined,"design-swatch");const chip=el("span");chip.style.backgroundColor=hex;chip.setAttribute("aria-hidden","true");sw.append(chip,el("span",name),el("small",hex));colors.append(sw)}side.append(colors);
+ side.append(el("h3","Type study"),el("p","Aa · Rosewood","design-type-sample"),el("small","Georgia / romantic serif","design-muted"));
+ layout.append(side,canvas);body.append(layout);
+ const select=(i)=>{item.study=i;const study=studies[i];canvas.replaceChildren();for(let j=0;j<tabs.children.length;j++)tabs.children[j].setAttribute("aria-pressed",String(i===j));
+ const title=el("h3",study.name);canvas.append(title);
+ const views=el("div",undefined,"design-study-views");for(const [label,src] of [["Early concept",study.before],["Approved artwork",study.after]]){const fig=el("figure");fig.append(image(src,study.name+" — "+label),el("figcaption",label));views.append(fig)}canvas.append(views);para(canvas,study.note,"design-process-note");const actions=actionRow(canvas,button("Open studio reel",()=>openApp("reel")));if(document.getElementById(study.route.slice(1)))link(actions,study.route,"Visit room");
+ const note=el("div",undefined,"design-studio-memo"),prompt=button("Unfold a studio reminder",()=>{let timer;const msg="A work of art is allowed to keep becoming.";prompt.disabled=true;const output=el("p","","design-memo-text");output.setAttribute("aria-label",msg);note.append(output);let n=0;const stop=()=>{if(timer!==undefined){clearInterval(timer);timer=undefined}output.textContent=msg};item.cleanup=stop;if(reducedMotion()){stop();return}timer=setInterval(()=>{output.textContent=msg.slice(0,++n);if(n>=msg.length)stop()},45)});note.append(prompt);canvas.append(note)
+ };
+ studies.forEach((study,i)=>{const tab=button(study.name,()=>{item.cleanup?.();item.cleanup=null;select(i)},"design-study-tab");tabs.append(tab)});item.cleanup=null;select(item.study??0);
+}
+const reelFrames=[["The Manor","reading-room-winter-v6.jpg"],["The Inner Sanctum","reflections-room-v8.jpg"],["The Atelier","atelier-room-v9.jpg"],["The Writing Room","writing-room-v10.jpg"],["The Listening Room","listening-room-v11.jpg"],["The Darkroom","darkroom-room-v12.jpg"]];
+function renderReel(item){
+ const body=item.body;item.cleanup?.();body.replaceChildren();body.append(el("h2","A moment at Rosewood"));para(body,"A quiet, silent slideshow of the manor's rooms.","design-muted");const frame=el("figure",undefined,"design-reel-frame"),picture=image(reelFrames[0][1],reelFrames[0][0]),caption=el("figcaption",reelFrames[0][0]);frame.append(picture,caption);body.append(frame);
+ let i=item.frame??0,timer;function show(next){i=(next+reelFrames.length)%reelFrames.length;item.frame=i;picture.src=reelFrames[i][1];picture.alt=reelFrames[i][0];caption.textContent=reelFrames[i][0]+" · "+(i+1)+" / "+reelFrames.length}
+ const play=button("Play slideshow",()=>{if(timer!==undefined){stop();return}play.textContent="Pause slideshow";play.setAttribute("aria-pressed","true");timer=setInterval(()=>show(i+1),6500)});
+ function stop(){if(timer!==undefined){clearInterval(timer);timer=undefined}play.textContent="Play slideshow";play.setAttribute("aria-pressed","false")}
+ item.cleanup=stop;play.setAttribute("aria-pressed","false");actionRow(body,button("← Previous",()=>show(i-1)),play,button("Next →",()=>show(i+1)));show(i)
+}
+function renderApp(item){if(item.id==="manorproject")renderWorkspace(item);else if(item.id==="reel")renderReel(item);else if(item.id==="notes")renderNotes(item);else if(item.id==="wallpaper")renderWallpapers(item);else if(item.id==="trash")renderTrash(item);else if(item.id==="secret"){item.body.replaceChildren();item.body.append(el("h2",data.secretTitle||"A little moonbeam"));para(item.body,data.secretText)}else renderPortfolio(item);if(!loaded)para(item.body,"Loading the studio collection…","design-muted");else if(failed)para(item.body,"Could not load the personal collection. Refresh to try again.","design-muted")}
 by("design-wallpaper-shortcut").onclick=()=>openApp("wallpaper");
 by("design-moon").onclick=()=>{if(!secret){secret=true;rebuildIcons();announce.textContent="A secret folder appeared."}openApp("secret")};
-by("design-show-desktop").onclick=()=>{for(const r of instances.values()){r.minimized=true;r.node.hidden=true}active=null;renderTasks();announce.textContent="All windows minimized."};
+by("design-show-desktop").onclick=()=>{for(const r of instances.values()){r.cleanup?.();r.minimized=true;r.node.hidden=true}active=null;renderTasks();announce.textContent="All windows minimized."};
 by("design-reset-layout").onclick=()=>{positions={};saveLocal();layoutIcons(true);let i=0;for(const item of instances.values()){item.node.classList.remove("maximized");item.max.textContent="□";item.max.setAttribute("aria-label","Maximize window");positionWindow(item.node,i++)}announce.textContent="Desktop layout restored."};
 function tickClock(){if(room.hidden)return;const d=new Date(),clock=by("design-clock");clock.dateTime=d.toISOString();clock.textContent=new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}).format(d)}
 function fit(){if(room.hidden)return;layoutIcons();for(const item of instances.values()){const w=item.node;if(!w.hidden&&!w.classList.contains("maximized")&&surface.clientWidth>700){w.style.left=Math.max(0,Math.min(w.offsetLeft,surface.clientWidth-w.offsetWidth))+"px";w.style.top=Math.max(0,Math.min(w.offsetTop,surface.clientHeight-w.offsetHeight))+"px"}}tickClock()}
-function enter(){if(room.hidden){toggleLauncher(false);return}requestAnimationFrame(fit)}
+function enter(){if(room.hidden){stopMusic();toggleLauncher(false);for(const r of instances.values())r.cleanup?.();return}requestAnimationFrame(()=>{fit();if(!workspaceOffered){workspaceOffered=true;if(surface.clientWidth>=920&&surface.clientHeight>=435)openApp("manorproject",false)}})}
+// User-selected soundtrack, independent of the desktop and the silent reel.
+const music=new Audio("design-music.mp3");music.preload="none";music.loop=true;
+const musicWrap=by("design-audio-controls"),musicButton=button("Music: off",()=>musicEnabled?stopMusic():startMusic());
+musicButton.title="Rose by SoulProdMusic";musicButton.setAttribute("aria-pressed","false");
+const musicVolume=el("label","Volume","design-music-volume"),musicRange=el("input");
+musicRange.type="range";musicRange.min=0;musicRange.max=100;musicRange.value=28;musicRange.setAttribute("aria-label","Design Studio music volume");musicVolume.append(musicRange);musicVolume.hidden=true;
+let musicEnabled=false,musicToken=0;
+function updateMusic(){musicButton.textContent=musicEnabled?"Music: on":"Music: off";musicButton.setAttribute("aria-pressed",String(musicEnabled));musicVolume.hidden=!musicEnabled}
+function stopMusic(){musicToken++;musicEnabled=false;music.pause();updateMusic()}
+async function startMusic(){
+ if(room.hidden)return;const token=++musicToken;musicEnabled=true;music.volume=Number(musicRange.value)/100;updateMusic();musicButton.textContent="Loading music…";
+ try{await music.play();if(token!==musicToken||!musicEnabled||room.hidden){if(!musicEnabled||room.hidden)music.pause();return}updateMusic()}
+ catch{if(token!==musicToken)return;stopMusic();musicButton.textContent="Music unavailable. Try again."}
+}
+musicRange.oninput=()=>{music.volume=Number(musicRange.value)/100};
+music.addEventListener("error",()=>{if(musicEnabled){stopMusic();musicButton.textContent="Music unavailable. Try again."}});
+musicWrap.append(musicButton,musicVolume);
+window.addEventListener("pagehide",stopMusic);
 window.addEventListener("resize",fit);window.addEventListener("hashchange",enter);setInterval(tickClock,30000);
 rebuildIcons();if(!notesEdited)resetNotes();else renderSticky();applyWallpaper(wallpaperId);enter();
 fetch("design.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{data={...defaults,...d};loaded=true;if(!notesEdited)resetNotes();applyWallpaper(saved.wallpaper&&wallpaperId==="rosewood"?saved.wallpaper:wallpaperId);for(const item of instances.values())renderApp(item)}).catch(()=>{loaded=true;failed=true;for(const item of instances.values())renderApp(item)});

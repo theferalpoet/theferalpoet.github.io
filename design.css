@@ -110,3 +110,53 @@
 }
 @media(max-height:550px) and (orientation:landscape){.design-menubar{min-height:44px;padding:5px 12px}.design-identity h1{font-size:17px}.design-taskbar{min-height:42px;padding:5px 10px}.design-icon{height:72px;width:90px}.design-sticky-preview{top:10px;width:150px}.design-sticky{font-size:13px!important;min-height:70px}}
 @media(prefers-reduced-motion:reduce){.design-desktop *{scroll-behavior:auto!important;transition:none!important}}
+
+/* The open Rosewood project: an original, lived-in art workspace. */
+.design-window-body.design-workspace-body{padding:0;background:#322827;color:#f4e6d6;scrollbar-color:#aa8b6b #372b28}
+.design-workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#473536;border-bottom:1px solid #a6876960}
+.design-workspace-name{font:italic 25px/1.2 Georgia,serif;color:#f9e7d1}
+.design-workspace-status{font:11px system-ui,sans-serif;color:#e4c9a4;text-align:right}
+.design-workspace-layout{display:grid;grid-template-columns:minmax(145px,180px) minmax(0,1fr);min-height:350px}
+.design-workspace-sidebar{padding:16px 12px;background:#3b302d;border-right:1px solid #a6876955}
+.design-workspace-body h3{font:normal 17px/1.2 Georgia,serif;color:#f3d9bc;margin:0 0 10px}
+.design-workspace-sidebar h3:not(:first-child){margin-top:20px}
+.design-study-tabs{display:grid;gap:5px}
+.design-workspace-body .design-study-tab{width:100%;text-align:left;background:#514039!important;color:#eddfcc!important;border-color:#b1977755!important;padding:8px!important}
+.design-workspace-body .design-study-tab[aria-pressed=true]{background:#824c54!important;border-color:#d9b18b!important;color:#fff5e6!important}
+.design-swatches{display:grid;gap:5px}
+.design-swatch{display:grid;grid-template-columns:22px 1fr;column-gap:8px;align-items:center;font:11px system-ui,sans-serif}
+.design-swatch>span:first-child{width:22px;height:28px;grid-row:span 2;border:1px solid #f7ead16b;border-radius:2px}
+.design-swatch small{font:10px ui-monospace,monospace;color:#cfbca9}
+.design-workspace-body .design-type-sample{font:italic 18px Georgia;color:#f3d9bc;margin:0 0 4px}
+.design-workspace-body .design-muted{color:#cbb9a7}
+.design-workspace-canvas{padding:17px 15px 15px;min-width:0;background:#2d2423}
+.design-workspace-canvas>h3{font-size:22px}
+.design-study-views{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.design-study-views figure,.design-reel-frame{margin:0;min-width:0}
+.design-study-views img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#1d1817;border:1px solid #a1866966;border-radius:2px}
+.design-study-views figcaption{font:11px system-ui,sans-serif;color:#e3c6a3;margin:6px 0 1px}
+.design-workspace-body .design-process-note{color:#e4d3bf;font:13px/1.55 Georgia,serif;margin:14px 0}
+.design-workspace-body .design-actions{margin:12px 0}
+.design-workspace-body .design-actions button,.design-workspace-body .design-actions a.design-action,.design-workspace-body .design-studio-memo button{background:#4a3834;color:#f0dcc0;border-color:#aa8969}
+.design-workspace-body .design-actions button:hover,.design-workspace-body .design-actions a.design-action:hover,.design-workspace-body .design-studio-memo button:hover{background:#795058}
+.design-studio-memo{border-top:1px solid #9e82624d;padding-top:11px}
+.design-workspace-body .design-memo-text{font:italic 18px/1.4 Georgia;color:#dfbcaa;margin:10px 0;min-height:26px}
+.design-reel-frame{background:#251916;border:1px solid #b29a75}
+.design-reel-frame img{width:100%;aspect-ratio:16/10;max-height:345px;display:block;object-fit:contain}
+.design-reel-frame figcaption{padding:9px 12px;text-align:center;color:#f2e1cf;font:12px system-ui,sans-serif}
+@media(max-width:700px){
+ .design-workspace-heading{padding:12px}.design-workspace-name{font-size:21px}.design-workspace-status{font-size:10px}
+ .design-workspace-layout{grid-template-columns:1fr}
+ .design-workspace-sidebar{border-right:0;border-bottom:1px solid #a6876955;padding:12px}
+ .design-study-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.design-study-tabs .design-study-tab{font-size:10px;padding:7px!important}
+ .design-swatches{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.design-swatch{font-size:10px;column-gap:5px}
+ .design-workspace-sidebar h3:not(:first-child){margin-top:14px}
+ .design-workspace-canvas{padding:13px}
+}
+
+/* Quiet, independent studio music, available beside the wallpaper controls. */
+.design-audio-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.design-audio-controls button[aria-pressed=true]{background:#694248;border-color:#cea784}
+.design-music-volume{display:flex;align-items:center;gap:4px;font:11px system-ui,sans-serif;color:#ebd9c2;white-space:nowrap}
+.design-music-volume input{width:68px;max-width:18vw;accent-color:#c9988a}
+@media(max-width:700px){.design-audio-controls{gap:3px}.design-music-volume{font-size:9px}.design-music-volume input{width:48px}}

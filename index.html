@@ -253,6 +253,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="entrance.css?v=14">
 <link rel="stylesheet" href="sacred.css?v=15.1">
 <link rel="stylesheet" href="cats.css?v=16">
+<link rel="stylesheet" href="beyond.css?v=17">
 </head>
 <body>
 <div class="site">
@@ -573,7 +574,35 @@ button.hotspot{border:0;background:transparent;padding:0}
 </section>
 
 <section class="view" id="things-i-love" hidden><div class="room-head"><div><div class="eyebrow">A bouquet of little joys</div><h1>Things I love</h1><p>The ordinary treasures, favorite things, and little moments that make a life feel like one's own.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="empty"><h2>Collected with love</h2><p>Little joys and treasured discoveries will bloom here.</p></div></section>
-<section class="view" id="beyond" hidden><div class="room-head"><div><div class="eyebrow">Through the window</div><h1>Beyond these walls</h1><p>Journeys near and far, trails taken, and places that call me back.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><article class="content-card"><h2>Bamberg, Germany</h2><p>Memories from a place I once called home.</p><a class="back" href="#bamberg">Explore Bamberg →</a></article><article class="content-card"><h2>North Carolina</h2><p>Dogwoods, the coast, and memories of life in the South.</p></article><article class="content-card"><h2>Georgia & Florida</h2><p>Family roots, summers, and the places that helped shape me.</p></article><article class="content-card"><h2>Paths not yet taken</h2><p>A place to dream up future adventures.</p></article></div></section>
+<section class="view" id="beyond" hidden>
+<div class="scene-header"><div class="scene-heading"><h1>Beyond These Walls</h1><p>Little treasures from a life well lived.</p></div><div class="scene-controls">
+<a class="room-return" href="#home">← Return to the manor</a>
+<button type="button" class="scene-clues" id="beyond-music" aria-pressed="false" data-src="beyond-music.mp3">Music: off</button><label class="beyond-volume" id="beyond-music-volume" hidden>Music <input type="range" min="0" max="100" value="30" aria-label="Attic music volume"></label>
+<button type="button" class="scene-clues" id="beyond-sound" aria-pressed="false" data-tick="beyond-ticking.mp3" data-creak="beyond-creak.mp3" data-cuckoo="beyond-cuckoo.mp3">Attic sounds: off</button><label class="beyond-volume" id="beyond-sound-volume" hidden>Sounds <input type="range" min="0" max="100" value="35" aria-label="Attic ambience volume"></label>
+<button type="button" class="scene-clues" id="beyond-motion" aria-pressed="true">Pause motion</button>
+<button type="button" class="scene-clues" id="beyond-clues" aria-pressed="false" aria-controls="beyond-scene">✧ Show clues</button></div></div>
+<div class="scene-shell" id="beyond-scroll" aria-label="Explore the attic trunk"><div class="scene" id="beyond-scene">
+<img class="beyond-art" src="beyond-room-v17.png" width="1672" height="941" alt="Antique open travel trunk in a sunlit attic, filled with a hiking journal, maps, postcards, pressed flowers, photographs and little treasures. A carved German cuckoo clock hangs nearby.">
+<div class="beyond-sunlight" aria-hidden="true"></div>
+<button type="button" class="hotspot" data-beyond="globe" aria-label="Places I have called home" style="--x:8.52%;--y:62.27%;--w:15.61%;--h:37.19%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Places I have called home</span></button>
+<button type="button" class="hotspot" data-beyond="clock" aria-label="The cuckoo clock · Bamberg" style="--x:88.25%;--y:26.46%;--w:21.83%;--h:52.92%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The cuckoo clock · Bamberg</span></button>
+<button type="button" class="hotspot" data-beyond="map" aria-label="Explore the maps" style="--x:34.60%;--y:50.21%;--w:28.41%;--h:12.43%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Explore the maps</span></button>
+<button type="button" class="hotspot" data-beyond="postcards" aria-label="Postcards and memories" style="--x:32.98%;--y:61.48%;--w:16.45%;--h:16.05%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Postcards and memories</span></button>
+<button type="button" class="hotspot" data-beyond="journal" aria-label="The hiking journal" style="--x:53.35%;--y:66.37%;--w:24.52%;--h:22.21%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The hiking journal</span></button>
+<button type="button" class="hotspot" data-beyond="compass" aria-label="Adventures still to come" style="--x:65.91%;--y:72.53%;--w:8.97%;--h:13.07%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Adventures still to come</span></button>
+<button type="button" class="hotspot" data-beyond="flowers" aria-label="Pressed wildflowers" style="--x:54.61%;--y:51.86%;--w:11.84%;--h:13.82%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Pressed wildflowers</span></button>
+<button type="button" class="hotspot" data-beyond="wildlife" aria-label="Wildlife and little wonders" style="--x:71.59%;--y:64.45%;--w:10.77%;--h:14.77%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Wildlife and little wonders</span></button>
+<button type="button" class="hotspot" data-beyond="camera" aria-label="Travel photography" style="--x:62.38%;--y:45.86%;--w:11.48%;--h:17.75%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Travel photography</span></button>
+<button type="button" class="hotspot" data-beyond="tickets" aria-label="Ticket stubs and journeys" style="--x:72.58%;--y:74.07%;--w:7.12%;--h:8.50%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Ticket stubs and journeys</span></button>
+<button type="button" class="hotspot" data-beyond="envelope" aria-label="A letter to future generations" style="--x:29.43%;--y:74.92%;--w:10.89%;--h:11.05%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A letter to future generations</span></button>
+<button type="button" class="hotspot" data-beyond="souvenirs" aria-label="Little treasures" style="--x:39.86%;--y:72.00%;--w:9.03%;--h:15.20%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Little treasures</span></button>
+<button type="button" class="hotspot" data-beyond="pouch" aria-label="A collection of keepsakes" style="--x:73.77%;--y:52.98%;--w:9.27%;--h:11.80%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A collection of keepsakes</span></button>
+<button type="button" class="hotspot" data-beyond="trunk" aria-label="The travel trunk" style="--x:59.36%;--y:88.26%;--w:8.67%;--h:11.80%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">The travel trunk</span></button>
+<button type="button" class="hotspot" data-beyond="photos" aria-label="Photographs of places" style="--x:42.82%;--y:37.46%;--w:33.97%;--h:17.96%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Photographs of places</span></button>
+</div></div>
+<div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">Beyond These Walls</span><span class="scene-signature-sub">Some journeys never really end.</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Trunk directory</summary><div class="directory-links">
+<button type="button" data-beyond="globe">Places I have called home</button><button type="button" data-beyond="clock">The cuckoo clock · Bamberg</button><button type="button" data-beyond="map">Explore the maps</button><button type="button" data-beyond="postcards">Postcards and memories</button><button type="button" data-beyond="journal">The hiking journal</button><button type="button" data-beyond="compass">Adventures still to come</button><button type="button" data-beyond="flowers">Pressed wildflowers</button><button type="button" data-beyond="wildlife">Wildlife and little wonders</button><button type="button" data-beyond="camera">Travel photography</button><button type="button" data-beyond="tickets">Ticket stubs and journeys</button><button type="button" data-beyond="envelope">A letter to future generations</button><button type="button" data-beyond="souvenirs">Little treasures</button><button type="button" data-beyond="pouch">A collection of keepsakes</button><button type="button" data-beyond="trunk">The travel trunk</button><button type="button" data-beyond="photos">Photographs of places</button><a href="#bamberg">Visit Bamberg</a><a href="#home">Return to the manor</a></div></details></div>
+</section>
 <section class="view" id="bamberg" hidden><div class="room-head"><div><div class="eyebrow">Beyond these walls</div><h1>Bamberg, Germany</h1><p>One of the places I once called home.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>A piece of Bamberg</h2><p>The picture above the bust is inspired by a painting of the bridge and old town hall that I bought while living in Bamberg. It is a reminder of a chapter of my life and a place I have carried with me.</p><a class="back" href="#beyond">Explore more places →</a></div></section>
 
 <section class="view" id="sacred" hidden>
@@ -641,7 +670,7 @@ function route(focus=true){
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
  document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -809,6 +838,8 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="sacred.js?v=15.1"></script>
 <dialog id="cats-dialog" aria-labelledby="cats-title"><button class="close" type="button" id="cats-close" aria-label="Close cat experience">×</button><h2 id="cats-title"></h2><div id="cats-content"></div></dialog>
 <script src="cats.js?v=16.1"></script>
-<script src="entrance.js?v=16"></script>
+<dialog id="beyond-dialog" aria-labelledby="beyond-title"><button class="close" type="button" id="beyond-close" aria-label="Close travel experience">×</button><h2 id="beyond-title"></h2><div id="beyond-content"></div></dialog>
+<script src="beyond.js?v=17.1"></script>
+<script src="entrance.js?v=17"></script>
 </body>
 </html>

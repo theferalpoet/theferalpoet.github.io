@@ -1,0 +1,34 @@
+/* Beyond These Walls, the attic */
+.site.is-home #beyond{min-height:100svh;position:relative;isolation:isolate;background:#3f2d20}
+.site.is-home #beyond:before{content:"";position:absolute;inset:-30px;z-index:-1;background:linear-gradient(#21160d50,#21160d90),url("beyond-room-v17.png") center/cover;filter:blur(22px) brightness(.78)}
+.site.is-home #beyond-scene{width:min(100vw,177.68svh);height:auto;aspect-ratio:1672/941;display:block}
+.site.is-home #beyond-scene>.beyond-art{display:block;width:100%;height:auto;max-height:none}
+#beyond .scene-controls{gap:5px;justify-content:flex-end;flex-wrap:wrap}
+#beyond-scene .hotspot{z-index:3;background:transparent;border:0;padding:0}
+#beyond-scene .hotspot:hover,#beyond-scene .hotspot:focus-visible{z-index:4}
+#beyond-scene .hotspot-label{max-width:155px;white-space:normal;text-align:center}
+.beyond-sunlight{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 20% 17% at 42% 20%,#ffdf9f35,transparent 95%),radial-gradient(ellipse 24% 13% at 42% 54%,#ffdfa82b,transparent 95%);animation:beyond-sun 12s ease-in-out infinite alternate}
+@keyframes beyond-sun{0%,100%{opacity:.12}46%{opacity:.7}75%{opacity:.3}}
+.motion-paused .beyond-sunlight{animation:none}
+.beyond-volume{display:flex;align-items:center;gap:5px;color:#f5e7d1;font-size:.74rem;white-space:nowrap}.beyond-volume[hidden]{display:none}.beyond-volume input{width:64px;accent-color:#bda06f}
+#beyond-dialog{width:min(94vw,850px);max-height:90svh;overflow:auto;padding:25px;background:#f3e4cb;color:#52392a;border:2px solid #a17c4d;box-shadow:0 18px 65px #25170fb0}
+#beyond-dialog h2{font-size:clamp(25px,4vw,34px);font-weight:normal;margin:0 0 12px;padding-right:30px;color:#603e29}
+#beyond-dialog h3{font:normal 22px Georgia,serif;color:#603e29;margin:12px 0 5px}
+#beyond-dialog p{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+#beyond-dialog .close{color:#5c3c2b;border-color:#a58a62;background:#f3e4cb}
+#beyond-dialog button:not(.close),#beyond-dialog a.beyond-link{background:#e4d1af;color:#513a2b;border:1px solid #ad8d60;border-radius:4px;padding:9px 14px;font:600 14px Georgia,serif;cursor:pointer;text-decoration:none}
+#beyond-dialog button:hover:not(.close),#beyond-dialog a.beyond-link:hover{background:#d9bf94}
+#beyond-dialog button:disabled{opacity:.6;cursor:default}
+#beyond-dialog [hidden]{display:none!important}
+.beyond-crop{position:relative;overflow:hidden;max-width:100%;margin:0 auto 15px;border:1px solid #b49b72;border-radius:4px;background:#d9c4a9}
+.beyond-crop img{position:absolute;display:block;max-width:none;max-height:none;height:auto}
+.beyond-photo{display:block;max-width:100%;max-height:400px;object-fit:contain;margin:12px auto;border:1px solid #b49b72;border-radius:4px}
+.beyond-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.beyond-status{font-size:.9rem;color:#715d42}
+.beyond-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:15px 0}
+.beyond-grid>button{text-align:left;min-height:66px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.beyond-grid small{font-weight:normal;font-size:.8em}
+.beyond-letter{background:#fff5dd;border:1px solid #bca277;padding:20px;margin:15px 0;border-radius:2px;box-shadow:0 5px 10px #593b2020}
+.beyond-letter p{font-size:1.04rem}
+@media(max-width:700px) and (orientation:portrait){.site.is-home #beyond-scene{width:177.68svh;min-width:100%;height:100svh}.site.is-home #beyond-scene>.beyond-art{width:100%;height:100%;object-fit:contain}.site.is-home #beyond .scene-header{padding:9px}#beyond .scene-controls{gap:4px;max-width:100%}#beyond .scene-controls button,#beyond .room-return{font-size:10px;padding:7px}#beyond-dialog{padding:15px}.beyond-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.beyond-sunlight{animation:none!important}}

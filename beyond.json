@@ -1,0 +1,59 @@
+{
+  "places": [
+    {
+      "title": "Appalachia",
+      "category": "Roots",
+      "text": "Where I was born, and the roots that inspired the sound of this room.",
+      "photos": []
+    },
+    {
+      "title": "North Carolina",
+      "category": "Home and memories",
+      "text": "Dogwoods, the coast, and a chapter of my life in the South.",
+      "photos": []
+    },
+    {
+      "title": "Georgia",
+      "category": "Life in the South",
+      "text": "A place that has been part of my story.",
+      "photos": []
+    },
+    {
+      "title": "Florida",
+      "category": "Life in the South",
+      "text": "A place that has been part of my story.",
+      "photos": []
+    },
+    {
+      "title": "Bamberg, Germany",
+      "category": "A place I once called home",
+      "text": "A cuckoo clock brought back from Germany holds a special place among my treasures.",
+      "photos": [],
+      "route": "#bamberg"
+    },
+    {
+      "title": "Ohio",
+      "category": "Home",
+      "text": "The chapter in which Rosewood Manor began.",
+      "photos": []
+    }
+  ],
+  "postcards": [],
+  "hikes": [],
+  "dreams": [],
+  "flowers": [],
+  "wildlife": [],
+  "photos": [],
+  "tickets": [],
+  "souvenirs": [],
+  "letterTitle": "To those who come after me",
+  "letter": "",
+  "clockNote": "I bought a cuckoo clock while living in Germany. It is a little piece of the place I once called home.",
+  "objects": {
+    "trunk": "These are the things a woman might collect across a lifetime. Each little treasure opens onto a place, a memory, or an adventure yet to come.",
+    "map": "The world is full of roads already traveled, and the ones still waiting.",
+    "ribbon": "A small collection of journeys, tied together to keep them close.",
+    "camera": "A place to collect photographs from the world beyond these walls.",
+    "pouch": "A collection of little souvenirs to add throughout my life."
+  }
+}

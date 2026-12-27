@@ -250,6 +250,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="listening.css?v=11">
 <link rel="stylesheet" href="darkroom.css?v=12">
 <link rel="stylesheet" href="design.css?v=13.2">
+<link rel="stylesheet" href="entrance.css?v=14">
 </head>
 <body>
 <div class="site">
@@ -259,10 +260,41 @@ button.hotspot{border:0;background:transparent;padding:0}
 <a href="#home">Home</a><a href="#journal">Journal</a><a href="#library">Library</a><a href="#gallery">Artwork</a><a href="#photography">Photography</a><a href="#cats">Cats</a><a href="#writing">Writing room</a><a href="#design">Design Studio</a><a href="#workshop">Workshop</a><a href="#about">About</a><a href="#guestbook">Guestbook</a>
 </nav>
 <main id="main" tabindex="-1">
-<section class="view" id="home">
+<section class="view" id="entrance" hidden>
+ <div class="entrance-stage" id="entrance-stage">
+  <div class="entrance-scene" id="entrance-scene" hidden>
+   <div class="entrance-art" id="entrance-art">
+    <img src="entrance-door.jpg" alt="A weathered arched oak doorway framed by pink and burgundy climbing roses, glowing antique lanterns and a crescent-moon-and-star brass knocker.">
+    <div class="entrance-doorway" aria-hidden="true"><div class="entrance-door-interior"></div><div class="entrance-door-leaf"></div></div>
+    <button type="button" class="entrance-knocker" id="entrance-knocker" aria-label="Knock on the crescent moon and star door knocker" title="Knock on the door"></button>
+   </div>
+   <div class="entrance-top"><button type="button" id="entrance-sound" aria-pressed="false">Sound: off</button><button type="button" id="entrance-back">Return to the story</button></div>
+   <div class="entrance-invitation" id="entrance-invitation">
+    <p id="entrance-status" role="status" aria-live="polite">Knock gently. You are welcome here.</p>
+    <button type="button" id="entrance-knock-button">Knock on the door</button>
+    <button type="button" id="entrance-enter" hidden>Come inside</button>
+   </div>
+  </div>
+  <div class="entrance-page" id="entrance-page">
+   <div class="entrance-paper">
+    <p class="entrance-byline">The Feral Poet presents</p>
+    <h1>Once upon a time<span aria-hidden="true">...</span></h1>
+    <p class="entrance-verse">Beyond this door, a thousand things,<br>Of whispered words and hidden wings.<br>Bring curiosity, leave haste behind,<br>And wander through the rooms of my mind.</p>
+    <span class="entrance-ornament" aria-hidden="true">❦</span>
+    <div class="entrance-options">
+     <button type="button" id="entrance-with-sound">Begin with sound</button>
+     <button type="button" id="entrance-without-sound">Begin in silence</button>
+    </div>
+    <a class="entrance-skip-story" href="#home" id="entrance-skip">Skip the entrance</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="home" hidden>
  <div class="scene-header">
   <div class="scene-heading"><h1>The Feral Poet</h1><p>Explore the room. Every treasure has a story.</p></div>
-  <div class="scene-controls"><button type="button" class="scene-clues" id="clue-toggle" aria-pressed="false" aria-controls="room-scene">✧ &nbsp; Show clues</button></div>
+  <div class="scene-controls home-entrance-controls"><a class="room-return" href="#entrance">← Front door</a><button class="scene-clues" type="button" id="manor-sound" aria-pressed="false">Manor sound: off</button><button class="scene-clues" type="button" id="home-music" aria-pressed="false">Music box: off</button><label id="home-music-volume" class="home-music-volume" hidden>Volume <input type="range" min="0" max="100" value="28" aria-label="Music box volume"></label><button type="button" class="scene-clues" id="clue-toggle" aria-pressed="false" aria-controls="room-scene">✧ &nbsp; Show clues</button></div>
  </div>
  <div class="scene-shell" id="scene-scroll" aria-label="Explore the illustrated room">
   <div class="scene" id="room-scene">
@@ -544,9 +576,10 @@ button.hotspot{border:0;background:transparent;padding:0}
 const $=id=>document.getElementById(id);
 const views=[...document.querySelectorAll(".view")];
 function route(focus=true){
- const hash=location.hash.slice(1)||"home";
+ const hash=location.hash.slice(1)||"entrance";
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
+ document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
  document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
@@ -711,5 +744,6 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <dialog id="darkroom-dialog" aria-labelledby="darkroom-title"><button class="close" type="button" id="darkroom-close" aria-label="Close darkroom experience">×</button><h2 id="darkroom-title"></h2><div id="darkroom-content"></div></dialog>
 <script src="darkroom.js?v=12.2"></script>
 <script src="design.js?v=13.2"></script>
+<script src="entrance.js?v=14"></script>
 </body>
 </html>

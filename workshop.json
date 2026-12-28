@@ -1,0 +1,25 @@
+{
+  "audio": {
+    "page": "entrance-page.mp3",
+    "drawer": "kitchen-drawer.mp3",
+    "lake": "workshop-lake.mp3",
+    "sewing": "workshop-sewing.mp3",
+    "scissors": "workshop-scissors.mp3",
+    "music": "workshop-music.mp3",
+    "rattle": "workshop-rattle.mp3",
+    "jar": "workshop-jar.mp3"
+  },
+  "journal": "The Workshop is a place for experiments, unfinished projects, and creative discoveries. More of my real projects and their stories will find a home here over time.",
+  "business": "This little elf was a model for my digital embroidery business, Dream Catcher Designs. I made clothing for the elf to model, and I have always kept my little elf in my craft room.",
+  "lake": "My favorite craft room ever had enormous windows overlooking a lake. This view is a little nod to a place where I loved to create.",
+  "challenges": [
+    "Make a collage from three scraps and one unexpected color.",
+    "Choose a favorite flower and stitch a small version of it.",
+    "Design a postcard to send to your future self.",
+    "Make a tiny keepsake from something you might normally throw away.",
+    "Create an artwork using only shades of one color.",
+    "Make a little card for someone who makes your life brighter.",
+    "Choose five colors from the room and turn them into a pattern.",
+    "Combine something floral with something geometric."
+  ]
+}

@@ -17,10 +17,10 @@ const sound=by("cats-sound"),volumeLabel=by("cats-volume"),range=volumeLabel.que
 function audio(src,loop=false){if(!src)return null;const a=new Audio(src);a.preload="none";a.loop=loop;return a}
 const garden=audio(sound.dataset.garden,true),meows=(sound.dataset.meow||"").split(",").map(s=>audio(s.trim())).filter(Boolean),purr=audio(sound.dataset.purr);
 let lastMeow=-1;
-let soundOn=false,generation=0,timer=0,purrActive=false,purrButton=null,purrStatus=null;
+let birdFailed=false,soundOn=false,generation=0,timer=0,purrActive=false,purrButton=null,purrStatus=null;
 const level=()=>Number(range.value)/100;
 function levels(){if(garden)garden.volume=level()*(purrActive?.45:1);meows.forEach(a=>a.volume=level()*.85);if(purr)purr.volume=level()*.85}
-function updateSound(){sound.disabled=!garden&&!meows.length;sound.textContent=sound.disabled?"Garden sound: pending":soundOn?"Garden sound: on":"Garden sound: off";sound.setAttribute("aria-pressed",String(soundOn));volumeLabel.hidden=!soundOn}
+function updateSound(){sound.disabled=!garden&&!meows.length;sound.textContent=sound.disabled?"Garden sound: pending":soundOn?(birdFailed?"Garden sound: meows only":"Garden sound: on"):"Garden sound: off";sound.setAttribute("aria-pressed",String(soundOn));volumeLabel.hidden=!soundOn;sound.title=birdFailed?"Birdsong could not load. Toggle sound off and back on to retry.":""}
 function play(a){try{return Promise.resolve(a.play()).then(()=>true,()=>false)}catch{return Promise.resolve(false)}}
 function halt(a){if(a){a.pause();try{a.currentTime=0}catch{}}}
 function stopMeows(){meows.forEach(halt)}
@@ -31,9 +31,9 @@ function scheduleMeow(delay){clearTimeout(timer);if(!soundOn||!meows.length||roo
  if(soundOn&&!room.hidden&&token===generation)scheduleMeow();
  },delay??(24000+Math.random()*40000))}
 function stopSound(){generation++;soundOn=false;clearTimeout(timer);halt(garden);stopMeows();stopPurr();updateSound()}
-async function startSound(){if(soundOn||room.hidden||(!garden&&!meows.length))return;const token=++generation;soundOn=true;levels();updateSound();if(garden&&!await play(garden)){if(token===generation){stopSound();sound.textContent="Garden sound: retry"}return}if(token!==generation){if(!soundOn)halt(garden);return}scheduleMeow(9000+Math.random()*14000)}
+async function startSound(){if(soundOn||room.hidden||(!garden&&!meows.length))return;const token=++generation;birdFailed=false;soundOn=true;levels();updateSound();scheduleMeow(9000+Math.random()*14000);if(garden){if(garden.error)garden.load();if(!await play(garden)&&token===generation){birdFailed=true;updateSound()}}if(token!==generation){if(!soundOn)halt(garden);return}}
 sound.onclick=()=>soundOn?stopSound():startSound();range.oninput=levels;
-if(garden)garden.addEventListener("error",()=>{if(soundOn){stopSound();sound.textContent="Garden sound: retry"}});
+if(garden)garden.addEventListener("error",()=>{if(soundOn){birdFailed=true;updateSound();if(!meows.length){stopSound();sound.textContent="Garden sound: retry"}}});
 updateSound();
 function stopPurr(){purrActive=false;halt(purr);levels();if(purrButton)purrButton.textContent="Pet the cat";if(purrStatus)purrStatus.textContent=""}
 if(purr){purr.addEventListener("ended",()=>{stopPurr();if(purrStatus)purrStatus.textContent="A little purr, just for you."});purr.addEventListener("error",()=>{stopPurr();if(purrStatus)purrStatus.textContent="The purr could not play. Try again."})}

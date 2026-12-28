@@ -264,6 +264,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <link rel="stylesheet" href="kitchen.css?v=20.1">
 <link rel="stylesheet" href="haven.css?v=21.2">
 <link rel="stylesheet" href="workshop.css?v=22.1">
+<link rel="stylesheet" href="secret.css?v=23">
 </head>
 <body>
 <div class="site">
@@ -462,7 +463,7 @@ button.hotspot{border:0;background:transparent;padding:0}
 <section class="view" id="cats" hidden>
 <div class="scene-header"><div class="scene-heading"><h1>The Cat Conservatory</h1><p>Every little soul is home.</p></div><div class="scene-controls">
 <a class="room-return" href="#home">← Return to the manor</a>
-<button type="button" class="scene-clues" id="cats-sound" aria-pressed="false" data-garden="cats-garden.mp3" data-purr="cats-purr.mp3" data-meow="cats-meow-1.mp3,cats-meow-2.mp3,cats-meow-3.mp3">Garden sound: off</button>
+<button type="button" class="scene-clues" id="cats-sound" aria-pressed="false" data-garden="cats-garden.mp3?v=23" data-purr="cats-purr.mp3" data-meow="cats-meow-1.mp3,cats-meow-2.mp3,cats-meow-3.mp3">Garden sound: off</button>
 <label class="cats-volume" id="cats-volume" hidden>Volume <input type="range" min="0" max="100" value="38" aria-label="Conservatory garden volume"></label>
 <button type="button" class="scene-clues" id="cats-motion" aria-pressed="true">Pause motion</button>
 <button type="button" class="scene-clues" id="cats-clues" aria-pressed="false" aria-controls="cats-scene">✧ Show clues</button></div></div>
@@ -712,7 +713,25 @@ button.hotspot{border:0;background:transparent;padding:0}
  </div>
  <div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">The Sacred Space</span><span class="scene-signature-sub">There is magic in remembering.</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Altar directory</summary><div class="directory-links"><button type="button" data-sacred="candle">Light a candle</button><button type="button" data-sacred="chart">Birth chart</button><button type="button" data-sacred="tarot">Draw a tarot card</button><button type="button" data-sacred="deck">Explore the tarot deck</button><button type="button" data-sacred="grimoire">Open the grimoire</button><button type="button" data-sacred="book">Book of shadows</button><button type="button" data-sacred="cauldron">Set an intention</button><button type="button" data-sacred="herbs">Herbs and botanicals</button><button type="button" data-sacred="crystals">Crystals</button><button type="button" data-sacred="mortar">Mortar and pestle</button><button type="button" data-sacred="incense">Incense</button><button type="button" data-sacred="bell">Ring the bell</button><button type="button" data-sacred="mother">Mother's photograph</button><button type="button" data-sacred="mary">Mary Lou</button><button type="button" data-sacred="grandmother">Grandmother and me</button><button type="button" data-sacred="urn">Mother's memorial</button><button type="button" data-sacred="votive">Light a remembrance candle</button><button type="button" data-sacred="bible">The Bible</button><button type="button" data-sacred="mythology">Mythology</button><button type="button" data-sacred="moon">Moon and pentacle</button><button type="button" data-sacred="feather">Feathers and symbols</button><button type="button" data-sacred="key">The little brass key</button><button type="button" data-sacred="bottles">An apothecary collection</button><a href="#home">Return to the manor</a></div></details></div>
 </section>
-<section class="view" id="secret" hidden><div class="room-head"><div><div class="eyebrow">For curious souls</div><h1>A hidden compartment</h1><p>Well, hello there. Not everyone thinks to look in the drawer.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-card"><h2>Something tucked away</h2><p>A folded little letter, waiting for someone to find it.</p><button type="button" class="btn btn-dark" id="open-letter" aria-controls="secret-letter" aria-expanded="false">Unfold the letter</button><article id="secret-letter" class="secret-letter" hidden><h2>Dear curious soul,</h2><p>May you always notice the things others walk past, and may the world never run out of small wonders to offer you.</p><p>With a little magic,</p><p><em>The Feral Poet</em></p></article></div></section>
+<section class="view" id="secret" hidden>
+<div class="scene-header"><div class="scene-heading"><h1>A hidden compartment</h1><p>Not everyone thinks to look in the drawer.</p></div><div class="scene-controls">
+<a class="room-return" href="#home">← Close the drawer</a>
+<button type="button" class="scene-clues" id="secret-effects" aria-pressed="false">Drawer sound: off</button>
+<button type="button" class="scene-clues" id="secret-music" aria-pressed="false">Music box: off</button>
+<button type="button" class="scene-clues" id="secret-clues" aria-pressed="false" aria-controls="secret-scene">✧ Show clues</button>
+</div></div>
+<div class="scene-shell" aria-label="Explore the hidden compartment"><div class="scene" id="secret-scene">
+<img src="secret-drawer-v23.jpg" width="1672" height="941" alt="An old velvet-lined desk drawer containing a folded invitation, a small membership card, a certificate, a cat council report, a crossed-out note, a craft receipt, a brass key and a pink sealed envelope.">
+<button type="button" class="hotspot" data-secret="membership" aria-label="Too Many Hobbies membership card" style="--x:23%;--y:23%;--w:15%;--h:15%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Too Many Hobbies membership card</span></button>
+<button type="button" class="hotspot" data-secret="certificate" aria-label="Jane of All Trades certificate" style="--x:20.5%;--y:47.1%;--w:17%;--h:20%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Jane of All Trades certificate</span></button>
+<button type="button" class="hotspot" data-secret="invitation" aria-label="A curious invitation" style="--x:50.4%;--y:48%;--w:29.4%;--h:36%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A curious invitation</span></button>
+<button type="button" class="hotspot" data-secret="review" aria-label="Confidential human performance review" style="--x:79.1%;--y:35.6%;--w:25.5%;--h:31%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Confidential human performance review</span></button>
+<button type="button" class="hotspot" data-secret="promise" aria-label="A crumpled promise" style="--x:18.5%;--y:72.3%;--w:14.8%;--h:22%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A crumpled promise</span></button>
+<button type="button" class="hotspot" data-secret="receipt" aria-label="A suspicious receipt" style="--x:31.5%;--y:64.9%;--w:9.2%;--h:25.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A suspicious receipt</span></button>
+<button type="button" class="hotspot" data-secret="key" aria-label="A mysterious key" style="--x:57.1%;--y:78.9%;--w:15.2%;--h:12.5%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">A mysterious key</span></button>
+<button type="button" class="hotspot" data-secret="envelope" aria-label="Emergency envelope" style="--x:81%;--y:72.5%;--w:25.8%;--h:28%"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label" aria-hidden="true">Emergency envelope</span></button>
+</div></div><div class="scene-bottom"><div class="scene-bottom-note"><span class="scene-signature">A hidden compartment</span><span class="scene-signature-sub">Curiosity is highly encouraged.</span><span id="secret-progress" role="status">0 of 8 treasures discovered</span></div><span class="scene-scroll-hint">Swipe sideways to explore.</span><details class="room-directory"><summary>Drawer discoveries</summary><div class="directory-links"><button type="button" data-secret="membership">Too Many Hobbies membership card</button><button type="button" data-secret="certificate">Jane of All Trades certificate</button><button type="button" data-secret="invitation">A curious invitation</button><button type="button" data-secret="review">Confidential human performance review</button><button type="button" data-secret="promise">A crumpled promise</button><button type="button" data-secret="receipt">A suspicious receipt</button><button type="button" data-secret="key">A mysterious key</button><button type="button" data-secret="envelope">Emergency envelope</button><a href="#home">Close the drawer</a></div></details></div>
+</section>
 
 <section class="view" id="currently" hidden><div class="room-head"><div><div class="eyebrow">In this chapter</div><h1>Currently</h1><p>A little snapshot of life right now.</p></div><a class="back" href="#home">Return to the room ←</a></div><div class="content-grid"><div class="content-card"><h2>Reading</h2><p>To be updated.</p></div><div class="content-card"><h2>Making</h2><p>To be updated.</p></div><div class="content-card"><h2>Listening</h2><p>To be updated.</p></div><div class="content-card"><h2>Thinking about</h2><p>To be updated.</p></div></div></section>
 <section class="view" id="kitchen" hidden>
@@ -816,7 +835,7 @@ function route(focus=true){
  const active=views.find(v=>v.id===hash)||$("home");
  views.forEach(v=>v.hidden=v!==active);
  document.querySelector(".site").classList.toggle("is-entrance",active.id==="entrance");
- document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook","garden","kitchen","ellie","workshop"].includes(active.id));
+ document.querySelector(".site").classList.toggle("is-home",["home","library","reflections","gallery","writing","music","photography","design","sacred","cats","beyond","guestbook","garden","kitchen","ellie","workshop","secret"].includes(active.id));
  document.querySelectorAll(".nav a").forEach(a=>a.getAttribute("href")==="#"+active.id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  
  if(focus){window.scrollTo(0,0);$("main").focus({preventScroll:true});}
@@ -940,13 +959,6 @@ const special={
 document.querySelectorAll("[data-library-special]").forEach(b=>b.addEventListener("click",()=>{const d=b.closest("details");if(d)d.open=false;const entry=special[b.dataset.librarySpecial];$("library-special-title").textContent=entry[0];$("library-special-text").textContent=entry[1];$("library-special").showModal()}));
 $("close-library-special").addEventListener("click",()=>$("library-special").close());
 
-const letter=$("open-letter");
-letter.addEventListener("click",()=>{
- const unfolded=letter.getAttribute("aria-expanded")!=="true";
- letter.setAttribute("aria-expanded",String(unfolded));
- letter.textContent=unfolded?"Fold the letter":"Unfold the letter";
- $("secret-letter").hidden=!unfolded;
-});
 document.querySelectorAll(".directory-links a").forEach(a=>a.addEventListener("click",()=>{a.closest("details").open=false;}));
 
 $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden;$("cat-message").hidden=!show;$("cat-button").setAttribute("aria-expanded",String(show))});
@@ -972,7 +984,7 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <dialog id="sacred-dialog" aria-labelledby="sacred-title"><button class="close" type="button" id="sacred-close" aria-label="Close altar experience">×</button><h2 id="sacred-title"></h2><div id="sacred-content"></div></dialog>
 <script src="sacred.js?v=15.1"></script>
 <dialog id="cats-dialog" aria-labelledby="cats-title"><button class="close" type="button" id="cats-close" aria-label="Close cat experience">×</button><h2 id="cats-title"></h2><div id="cats-content"></div></dialog>
-<script src="cats.js?v=16.1"></script>
+<script src="cats.js?v=23"></script>
 <dialog id="beyond-dialog" aria-labelledby="beyond-title"><button class="close" type="button" id="beyond-close" aria-label="Close travel experience">×</button><h2 id="beyond-title"></h2><div id="beyond-content"></div></dialog>
 <script src="beyond.js?v=17.1"></script>
 <dialog id="guest-dialog" aria-labelledby="guest-title"><button class="close" type="button" id="guest-close" aria-label="Close guestbook">×</button><h2 id="guest-title"></h2><div id="guest-content"></div></dialog>
@@ -991,6 +1003,8 @@ $("cat-button").addEventListener("click",()=>{const show=$("cat-message").hidden
 <script src="haven.js?v=21.2"></script>
 <dialog id="workshop-dialog" aria-labelledby="workshop-title"><button class="close" type="button" id="workshop-close" aria-label="Close workshop activity">×</button><h2 id="workshop-title"></h2><div id="workshop-content"></div></dialog>
 <script src="workshop.js?v=22.1"></script>
-<script src="entrance.js?v=22"></script>
+<dialog id="secret-dialog" aria-labelledby="secret-title"><button type="button" class="close" id="secret-close" aria-label="Put this treasure back">×</button><h2 id="secret-title"></h2><div id="secret-content"></div></dialog>
+<script src="secret.js?v=23"></script>
+<script src="entrance.js?v=23"></script>
 </body>
 </html>

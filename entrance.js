@@ -5,7 +5,7 @@ const room=by("entrance"),home=by("home"),page=by("entrance-page"),scene=by("ent
 const knocker=by("entrance-knocker"),knockButton=by("entrance-knock-button"),enterButton=by("entrance-enter"),status=by("entrance-status"),entranceSound=by("entrance-sound"),manorSound=by("manor-sound"),homeMusic=by("home-music"),homeVolume=by("home-music-volume"),homeRange=homeVolume.querySelector("input");
 const makeAudio=(src,loop=false)=>{const a=new Audio(src);a.preload="none";a.loop=loop;return a};
 const ambient=makeAudio("entrance-ambience.mp3",true),pageFlip=makeAudio("entrance-page.mp3"),knocking=makeAudio("entrance-knock.mp3"),door=makeAudio("entrance-door.mp3"),music=makeAudio("home-music-box.mp3",true);
-const KEY="rosewood-manor-sound-v1";
+const KEY="rosewood-manor-sound-v1",secretMusic=by("secret-music");
 let preference=false;try{preference=sessionStorage.getItem(KEY)==="on"}catch{}
 let phase="page",transition=0,fadeTimer=0,musicOn=false,musicToken=0,activeView=null;
 const overrides=new Map();
@@ -16,7 +16,7 @@ function play(a,volume,restart=false){a.volume=volume;if(restart)try{a.currentTi
 function stopEntrance(){[ambient,pageFlip,knocking,door].forEach(a=>stop(a,true))}
 function state(){entranceSound.textContent=preference?"Sound: on":"Sound: off";entranceSound.setAttribute("aria-pressed",String(preference));manorSound.textContent=preference?"Manor sound: on":"Manor sound: off";manorSound.setAttribute("aria-pressed",String(preference))}
 function setPreference(on,clear=true){preference=!!on;if(clear)overrides.clear();try{sessionStorage.setItem(KEY,preference?"on":"off")}catch{}state()}
-function musicState(){homeMusic.textContent=musicOn?"Music box: on":"Music box: off";homeMusic.setAttribute("aria-pressed",String(musicOn));homeVolume.hidden=!musicOn}
+function musicState(){homeMusic.textContent=musicOn?"Music box: on":"Music box: off";homeMusic.setAttribute("aria-pressed",String(musicOn));homeVolume.hidden=!musicOn;if(secretMusic){secretMusic.textContent=homeMusic.textContent;secretMusic.setAttribute("aria-pressed",String(musicOn))}}
 function stopMusic(){++musicToken;clearInterval(fadeTimer);fadeTimer=0;stop(music,true);musicOn=false;musicState()}
 function startMusic(fade=false){
  if(musicOn)return;
@@ -29,6 +29,7 @@ function startMusic(fade=false){
 }
 homeRange.oninput=()=>{if(musicOn&&!fadeTimer)music.volume=Number(homeRange.value)/100};
 homeMusic.onclick=()=>{overrides.set("home-music",!musicOn);if(musicOn)stopMusic();else startMusic()};
+if(secretMusic)secretMusic.onclick=()=>homeMusic.click();
 manorSound.onclick=()=>{setPreference(!preference);if(preference)startMusic();else stopMusic()};
 function startAmbient(){if(preference&&!room.hidden)play(ambient,.3).then(ok=>{if(!preference||room.hidden||phase==="opening")stop(ambient);else if(!ok)status.textContent="Sound unavailable. You can still enter the manor."})}
 function resetPage(){
@@ -82,7 +83,7 @@ function onRoute(){
  const previous=activeView;activeView=id;
  if(id==="entrance"){stopMusic();resetPage();return}
  cancelTransition();stopEntrance();
- if(id==="home"){if((overrides.has("home-music")?overrides.get("home-music"):preference)&&!musicOn)startMusic();return}
+ if(id==="home"||id==="secret"){if((overrides.has("home-music")?overrides.get("home-music"):preference)&&!musicOn)startMusic();return}
  stopMusic();autoRoom(id);
 }
 window.addEventListener("hashchange",onRoute);
